@@ -1,0 +1,13 @@
+---
+description: A Claude Code session listed by the Claude Compliance API was not ingested because the email address Anthropic returned matches more than one confirmed GitLab user
+internal_events: true
+action: drop_claude_code_session_ambiguous_match
+identifiers:
+- namespace
+product_group: ai_governance
+product_categories:
+- ai_governance
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263844
+tiers:
+- ultimate

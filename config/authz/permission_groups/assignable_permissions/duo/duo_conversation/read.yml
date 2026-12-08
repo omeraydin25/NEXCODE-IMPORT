@@ -1,0 +1,9 @@
+---
+name: read_duo_conversation
+description: Grants the ability to read GitLab Duo conversations and their messages
+available_for:
+  - granular_access_token
+permissions:
+  - read_duo_conversation
+boundaries:
+  - user

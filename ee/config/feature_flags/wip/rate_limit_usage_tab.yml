@@ -1,0 +1,11 @@
+---
+name: rate_limit_usage_tab
+description: Show the Requests tab with rate limit usage on the group Usage Quotas
+  page
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644147
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276899
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644182
+milestone: '19.7'
+group: group::entitlements
+type: wip
+default_enabled: false

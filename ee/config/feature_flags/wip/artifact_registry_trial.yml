@@ -1,0 +1,10 @@
+---
+name: artifact_registry_trial
+description: Expose the Artifact Registry product trial of an organization
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641098
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272740
+rollout_issue_url:
+milestone: '19.7'
+group: group::container registry
+type: wip
+default_enabled: false

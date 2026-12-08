@@ -1,0 +1,151 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe WebHooks::CreateService, feature_category: :webhooks do
+  let_it_be(:current_user) { create(:user) }
+
+  describe '#execute' do
+    let_it_be(:project) { create(:project) }
+    let_it_be(:relation) { ProjectHook.none }
+    let(:hook_params) { { url: 'https://example.com/hook', project_id: project.id } }
+
+    subject(:webhook_created) { described_class.new(current_user) }
+
+    context 'when creating a new project hook' do
+      it 'creates a new hook' do
+        expect do
+          response = webhook_created.execute(hook_params, relation)
+
+          expect(response).to be_success
+          expect(response[:hook].organization_id).to be_nil
+          expect(response[:async]).to be(false)
+        end.to change { ProjectHook.count }.by(1)
+      end
+
+      context 'when creating a new system hook' do
+        let_it_be(:system_hook_relation) { SystemHook }
+        let(:hook_params) { { url: 'https://example.com/hook' } }
+        let(:organization) { create(:organization) }
+
+        it 'creates a new hook with an organization_id' do
+          expect do
+            response = webhook_created.execute(hook_params, system_hook_relation, organization)
+
+            expect(response).to be_success
+            expect(response[:hook].organization_id).to eq(organization.id)
+            expect(response[:async]).to be(false)
+          end.to change { SystemHook.count }.by(1)
+        end
+
+        context 'when the organization is at the organization hooks limit' do
+          before do
+            create(:plan_limits, :default_plan, organization_hooks: 1)
+            create(:system_hook, organization: organization)
+          end
+
+          it 'returns an error response' do
+            expect do
+              response = webhook_created.execute(hook_params, system_hook_relation, organization)
+
+              expect(response).not_to be_success
+              expect(response[:message]).to eq('Maximum number of organization hooks (1) exceeded')
+              expect(response[:http_status]).to eq(422)
+            end.not_to change { SystemHook.count }
+          end
+        end
+      end
+    end
+
+    describe 'successful-deliveries logging default' do
+      let(:system_hook_params) { { url: 'https://example.com/hook' } }
+      let(:organization) { create(:organization) }
+
+      def stored_value(response)
+        response[:hook].reload.read_attribute(:log_successful_deliveries)
+      end
+
+      it 'leaves the column NULL for a project hook when no value is supplied' do
+        response = webhook_created.execute(hook_params, relation)
+
+        expect(stored_value(response)).to be_nil
+      end
+
+      it 'leaves the column NULL for a system hook when no value is supplied' do
+        response = webhook_created.execute(system_hook_params, SystemHook, organization)
+
+        expect(stored_value(response)).to be_nil
+      end
+
+      where(supplied: [true, false])
+
+      with_them do
+        it 'stores the supplied value' do
+          response = webhook_created.execute(hook_params.merge(log_successful_deliveries: supplied), relation)
+
+          expect(stored_value(response)).to eq(supplied)
+        end
+      end
+    end
+
+    context 'when the URL is invalid' do
+      it 'returns an error response' do
+        hook_params[:url] = 'invalid_url'
+
+        response = webhook_created.execute(hook_params, relation)
+
+        expect(response).not_to be_success
+        expect(response[:message]).to eq("Invalid url given")
+        expect(response[:http_status]).to eq(422)
+      end
+    end
+
+    context 'when the branch filter is invalid' do
+      let(:invalid_params) { hook_params.merge(push_events_branch_filter: 'bad branch name') }
+
+      it 'returns an error response' do
+        response = webhook_created.execute(invalid_params, relation)
+
+        expect(response).not_to be_success
+        expect(response[:message]).to eq("Invalid branch filter given")
+        expect(response[:http_status]).to eq(422)
+      end
+    end
+
+    context 'when the custom header key is invalid' do
+      let(:invalid_params) { hook_params.merge(custom_headers: { "Content-Length: 3 %0D%0A a " => "GET http://redis:1234/ HTTP/1.1  " }) }
+
+      it 'returns an error response' do
+        response = webhook_created.execute(invalid_params, relation)
+
+        expect(response).not_to be_success
+        expect(response[:message]).to eq("Custom headers validation failed: must be a valid json schema")
+        expect(response[:http_status]).to eq(422)
+      end
+    end
+
+    context 'when the custom header value is invalid' do
+      let(:invalid_params) { hook_params.merge(custom_headers: { "Content-Length" => "\n  %0D%0A a " }) }
+
+      it 'returns an error response' do
+        response = webhook_created.execute(invalid_params, relation)
+
+        expect(response).not_to be_success
+        expect(response[:message]).to eq("Custom headers validation failed: must be a valid json schema")
+        expect(response[:http_status]).to eq(422)
+      end
+    end
+
+    context 'when the project is not provided' do
+      let(:invalid_params) { hook_params.merge(project_id: nil) }
+
+      it 'returns an error response for missing project' do
+        response = webhook_created.execute(invalid_params, relation)
+
+        expect(response).not_to be_success
+        expect(response[:message]).to eq("Project can't be blank")
+        expect(response.reason).to eq(WebHooks::ValidationErrors::GENERIC_VALIDATION_FAILURE)
+      end
+    end
+  end
+end

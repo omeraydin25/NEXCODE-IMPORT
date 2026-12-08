@@ -1,0 +1,1 @@
+export { I18N_LOADING_WORKSPACES_FAILED, WORKSPACES_LIST_PAGE_SIZE } from '../common/constants';

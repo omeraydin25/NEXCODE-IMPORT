@@ -1,0 +1,19 @@
+- title_text = s_('DuoUserMemory|Memory')
+- page_title title_text
+- breadcrumb_title title_text
+
+= render ::Layouts::PageHeadingComponent.new(title_text) do |c|
+  - c.with_heading do
+    = title_text
+    = gl_badge_tag _('Beta'), { variant: :neutral }, { class: 'gl-ml-2 gl-align-middle' }
+  - c.with_description do
+    = s_('DuoUserMemory|What GitLab Duo remembers about how you work. You have a separate memory for each top-level group.')
+
+- if @show_group_selector || @organization
+  #js-user-memory-app{ data: { max_length: Ai::UserMemoryable::MAX_CONTENT_LENGTH,
+    show_group_selector: @show_group_selector.to_s,
+    organization_id: @organization&.to_global_id,
+    default_group_id: @default_group&.to_global_id } }
+- else
+  = render Pajamas::EmptyStateComponent.new(title: s_("DuoUserMemory|Memory isn't available in this organization"),
+    header_level: 2)

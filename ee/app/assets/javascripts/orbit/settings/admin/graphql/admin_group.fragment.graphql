@@ -1,0 +1,18 @@
+fragment OrbitAdminGroup on Group {
+  id
+  name
+  fullPath
+  webPath
+  avatarUrl
+  orbit {
+    enabled
+    enabledAt
+    indexing {
+      state
+      areas {
+        name
+        state
+      }
+    }
+  }
+}

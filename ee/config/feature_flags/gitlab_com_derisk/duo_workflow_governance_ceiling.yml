@@ -1,0 +1,11 @@
+---
+name: duo_workflow_governance_ceiling
+description: Caps Duo Workflow pre-approvals from the workflow row at the admin tool allow list
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/608968
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262032
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/630713
+milestone: '19.6'
+group: group::ai control plane
+type: gitlab_com_derisk
+default_enabled: false
+log_state_changes: true

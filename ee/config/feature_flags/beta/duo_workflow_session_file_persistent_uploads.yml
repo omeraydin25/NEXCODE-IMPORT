@@ -1,0 +1,11 @@
+---
+name: duo_workflow_session_file_persistent_uploads
+description: Upload Duo Agentic Chat attachments as persistent session files instead
+  of sending them as base64
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632837
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263192
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634486
+milestone: '19.6'
+group: group::duo chat
+type: beta
+default_enabled: true

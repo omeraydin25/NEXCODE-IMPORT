@@ -1,0 +1,11 @@
+---
+name: ai_model_catalog
+description: Serve the model catalog that AI Gateway and the Duo Workflow Service read from their configured
+  storage, instead of the catalog files shipped in their image, while the new storage is rolled out on GitLab.com.
+feature_issue_url: https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/3897
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275242
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645428
+milestone: '19.7'
+group: group::ai core infra
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,11 @@
+---
+name: chatops_slack_threaded_replies
+description: Post ChatOps job results from the GitLab for Slack app in a thread under
+  a status message
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638845
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268848
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638889
+milestone: '19.7'
+group: group::ai catalog
+type: gitlab_com_derisk
+default_enabled: false

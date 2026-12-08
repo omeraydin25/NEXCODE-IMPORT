@@ -1,0 +1,94 @@
+.preflight-job-base:
+  stage: preflight
+  extends:
+    - .default-retry
+
+rails-boot:
+  description: "Catches production-only boot failures in initializers and files that no spec loads"
+  extends:
+    - .preflight-job-base
+    - .default-before_script
+    - .production
+    - .ruby-cache
+    - .use-pg17
+    - .preflight:rules:rails-production-server-boot
+    - .repo-from-artifacts
+  needs:
+    - !reference [.repo-from-artifacts, needs]
+    - job: cache:ruby-gems
+      optional: true
+  script:
+    - bin/rails boot --environment=production
+
+ruby_syntax:
+  description: "Catches Ruby syntax errors and warnings on the default and next Ruby versions"
+  extends:
+    - .preflight-job-base
+    - .repo-from-artifacts
+    - .preflight:rules:ruby_syntax
+  before_script:
+    - source scripts/utils.sh
+  image: ${GITLAB_DEPENDENCY_PROXY_ADDRESS}ruby:${RUBY_VERSION}
+  parallel:
+    matrix:
+      - RUBY_VERSION: ["${RUBY_VERSION_DEFAULT}", "${RUBY_VERSION_NEXT}"]
+  script:
+    - fail_on_warnings scripts/lint/check_ruby_syntax.rb
+
+no-ee-check:
+  extends:
+    - .preflight-job-base
+    - .repo-from-artifacts
+    - .preflight:rules:no-ee-check
+  script:
+    - scripts/no-dir-check ee
+
+no-jh-check:
+  description: "Blocks a committed jh directory that would silently change Gitlab.jh? behavior"
+  extends:
+    - .preflight-job-base
+    - .repo-from-artifacts
+    - .preflight:rules:no-jh-check
+  script:
+    - scripts/no-dir-check jh
+
+unique-by-index-check:
+  description: "Warns about upsert unique_by indexes missing or created only by a post-deploy migration, which breaks deploys"
+  extends:
+    - .preflight-job-base
+    - .repo-from-artifacts
+    - .preflight:rules:unique-by-index-check
+  image: ${GITLAB_DEPENDENCY_PROXY_ADDRESS}ruby:${RUBY_VERSION_DEFAULT}
+  allow_failure: true
+  script:
+    - source scripts/utils.sh
+    - diff_base="$(fetch_merge_request_diff_base)"
+    - scripts/lint/check_unique_by_indexes.rb "${diff_base}"
+
+.pipeline-tier-base:
+  needs: []
+  extends:
+    - .preflight-job-base
+  image: ${GITLAB_DEPENDENCY_PROXY_ADDRESS}alpine:latest
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "${CI_JOB_NAME}"
+
+pipeline-tier-1:
+  description: "Marks the pipeline as tier 1 so the pipeline name and merge train checks read the tier"
+  extends:
+    - .pipeline-tier-base
+    - .preflight:rules:pipeline-tier-1
+
+pipeline-tier-2:
+  description: "Marks the pipeline as tier 2 so the pipeline name and merge train checks read the tier"
+  extends:
+    - .pipeline-tier-base
+    - .preflight:rules:pipeline-tier-2
+
+pipeline-tier-3:
+  description: "Marks the pipeline as tier 3 so the pipeline name and merge train checks read the tier"
+  extends:
+    - .pipeline-tier-base
+    - .preflight:rules:pipeline-tier-3

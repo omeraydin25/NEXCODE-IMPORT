@@ -1,0 +1,3 @@
+%p{ style: 'font-size:18px; text-align:center;  line-height:30px;' }
+  - group_link = link_to(@group.name, group_url(@group), style: "display:block;")
+  = safe_format(s_("ComplianceStandardsAdherence|Your standards adherence CSV export for the group %{group_link} is attached to this email."), group_link: group_link)

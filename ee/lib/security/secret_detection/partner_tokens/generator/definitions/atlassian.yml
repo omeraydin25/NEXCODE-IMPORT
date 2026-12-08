@@ -1,0 +1,29 @@
+---
+token_type: "AtlassianApiKey"
+class_name: "AtlassianClient"
+partner_name: "atlassian"
+# The rule matches organization admin API keys and Bitbucket Cloud access tokens, which share a
+# format. Live keys and repository access tokens get 200 on the Atlassian host. The Bitbucket host
+# confirms a 401: it answers 403 to a live access token, which reports unknown instead of inactive.
+endpoints:
+  - "https://api.atlassian.com/admin/v1/orgs"
+  - "https://api.bitbucket.org/2.0/user/workspaces"
+http_method: "get"
+auth_style: "bearer"
+token_pattern: '\AATCTT3xFfGN0[0-9A-Za-z_-]{171}=[0-9A-F]{8}\z'
+# Filler characters only, never a real credential.
+sample_token: "ATCTT3xFfGN0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\
+  aaaaaaaaaaaaaaaaaaaaaaa=AAAAAAAA"
+rate_limit_key: "partner_atlassian_api"
+doc_url: "https://developer.atlassian.com/cloud/admin/organization/rest/api-group-orgs/#api-v1-orgs-get"
+status_map:
+  "200": "active"
+  "401": "inactive"
+  # A live token the host refuses, such as an access token on the Bitbucket route.
+  "403": "unknown"
+  "429": "rate_limit"
+  "500": "network_error"
+  "502": "network_error"
+  "503": "network_error"
+  "504": "network_error"

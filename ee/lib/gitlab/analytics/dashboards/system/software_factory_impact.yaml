@@ -1,0 +1,21 @@
+---
+title: Software Factory Impact
+description: See what your software factory delivers and what it costs.
+version: '2'
+status: beta
+theme: modern
+constraints:
+  feature_flag: sf_impact_m1
+filters:
+  scope:
+    enabled: true
+    multiSelect: true
+  dateRange:
+    enabled: true
+    options:
+    - 7d
+    - 30d
+    - 90d
+    - custom
+    numberOfDaysLimit: 90
+panels: []

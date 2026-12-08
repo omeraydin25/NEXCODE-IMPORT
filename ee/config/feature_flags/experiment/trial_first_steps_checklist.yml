@@ -1,0 +1,11 @@
+---
+name: trial_first_steps_checklist
+description: Show a first-steps checklist card to trial group owners on the group
+  overview page
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/643667
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276471
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/639491
+milestone: '19.7'
+group: group::activation
+type: experiment
+default_enabled: false

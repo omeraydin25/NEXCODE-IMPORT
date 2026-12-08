@@ -1,0 +1,4 @@
+#!/bin/sh
+
+# Lefthook starts this lookup for each pre-push hook, so it uses the fast start of ruby_without_gems.
+exec "$(dirname "$0")/ruby_without_gems" "$(dirname "$0")/lefthook_changed_files.rb" "$@"

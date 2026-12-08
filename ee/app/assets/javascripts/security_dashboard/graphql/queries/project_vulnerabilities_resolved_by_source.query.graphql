@@ -1,0 +1,19 @@
+# @feature_category: vulnerability_management
+query projectVulnerabilitiesResolvedBySource(
+  $fullPath: ID!
+  $reportType: [VulnerabilityReportType!]
+  $startDate: ISO8601Date!
+  $endDate: ISO8601Date!
+  $trackedRefIds: [SecurityProjectTrackedContextID!]
+) {
+  namespace: project(fullPath: $fullPath) {
+    id
+    securityMetrics(reportType: $reportType, trackedRefIds: $trackedRefIds) {
+      vulnerabilitiesResolvedBySource(startDate: $startDate, endDate: $endDate)
+        @gl_introduced(version: "19.7.0") {
+        source
+        count
+      }
+    }
+  }
+}

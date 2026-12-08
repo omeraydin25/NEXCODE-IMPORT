@@ -1,0 +1,28 @@
+---
+description: Metric collected when a package download is processed by the Dependency Firewall in the Package Registry
+internal_events: true
+action: collect_dependency_firewall_metrics_on_package_download_from_package_registry
+identifiers:
+  - project
+  - namespace
+  - user
+product_group: package_registry
+product_categories:
+  - dependency_firewall
+milestone: '18.9'
+introduced_by_url: 'https://gitlab.com/gitlab-org/gitlab/-/merge_requests/221896'
+tiers:
+  - ultimate
+additional_properties:
+  label:
+    description: "The outcome enum. Either 'allowed', 'blocked-<rule>' or 'warn-<rule>', where <rule> is the type of the rule that caused the outcome: 'license', 'vulnerability' (risk severity rule), 'malicious', 'age' or 'package-version'"
+  property:
+    description: The cache status (1 for hit, 0 for miss)
+  value:
+    description: The runtime in milliseconds
+  purl:
+    description: The package URL (purl)
+  session_id:
+    description: Client-supplied identifier grouping all evaluations from a single package-manager invocation. Present only for API-driven evaluations.
+  pmdb_cache:
+    description: "Whether the package metadata lookups came from the shared package metadata cache: 'hit' or 'miss'. Absent when the cache is not used (feature flag off). Unrelated to `property`."

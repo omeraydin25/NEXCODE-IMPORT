@@ -1,0 +1,297 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Turns a new decomposed database on or off in GDK before GDK supports it.
+# Run from the gitlab directory of a GDK installation. See
+# doc/development/database/new_decomposed_database.md#before-gdk-supports-the-database
+
+require 'fileutils'
+require 'open3'
+require 'optparse'
+require 'yaml'
+
+class GdkDatabase
+  DATABASE_YML = 'config/database.yml'
+  PROTECTED_PATH = 'gitlab/config/database.yml'
+  ENVIRONMENTS = %w[development test].freeze
+
+  def initialize(name, gdk_root:, drop:)
+    @name = name
+    @gdk_root = gdk_root
+    @drop = drop
+    @state_file = "tmp/gdk-database/#{name}.yml"
+    @database_yml_backup = "tmp/gdk-database/database.yml.before-#{name}"
+    @gdk_yml_backup = "tmp/gdk-database/gdk.yml.before-#{name}"
+  end
+
+  def enable
+    validate!
+
+    if enabled?
+      puts "#{name} is already enabled in #{DATABASE_YML}."
+    else
+      if entry_present?
+        abort "#{DATABASE_YML} already has a #{name}: entry that this script didn't add. Remove it first."
+      end
+
+      content = File.read(DATABASE_YML)
+      FileUtils.mkdir_p(File.dirname(database_yml_backup))
+      File.write(database_yml_backup, content)
+      File.write(DATABASE_YML, with_entries(content))
+      write_state('database_yml_added' => true)
+      puts "Added #{name} to #{DATABASE_YML} for #{ENVIRONMENTS.join(' and ')} (backup: #{database_yml_backup})."
+    end
+
+    protect_database_yml
+    create_databases
+
+    puts "Done. Restart Rails: gdk restart rails-web rails-background-jobs"
+    puts "Keep #{name} off while the cross-join allowlists have entries: #{$PROGRAM_NAME} disable #{name}"
+  end
+
+  def disable
+    validate!
+
+    if enabled?
+      unless File.exist?(database_yml_backup) &&
+          without_entries(load_yaml(File.read(DATABASE_YML))) == load_yaml(File.read(database_yml_backup))
+        abort "#{DATABASE_YML} changed after enable. Nothing was changed or dropped. " \
+          "Remove the #{name} entries yourself, or compare with #{database_yml_backup}."
+      end
+
+      # The db:drop tasks only know the database while database.yml lists it.
+      drop_databases if drop
+
+      FileUtils.cp(database_yml_backup, DATABASE_YML)
+      puts "Removed #{name} from #{DATABASE_YML}."
+      unlock_tables_on_main
+    else
+      puts "#{name} isn't enabled in #{DATABASE_YML}."
+    end
+
+    unprotect_database_yml
+    FileUtils.rm_f([state_file, gdk_yml_backup, database_yml_backup])
+
+    puts "Done. Restart Rails: gdk restart rails-web rails-background-jobs"
+
+    return if drop
+
+    puts "Data written while #{name} was enabled stays in its databases. Rails now reads the copies in main."
+  end
+
+  def status
+    validate!
+
+    puts "#{name} in #{DATABASE_YML}: #{enabled? ? 'enabled' : 'disabled'}"
+    puts "#{PROTECTED_PATH} protected in gdk.yml: #{protected_files.include?(PROTECTED_PATH) ? 'yes' : 'no'}"
+    puts "Protection added by this script: #{state['protected_added'] ? 'yes' : 'no'}"
+  end
+
+  private
+
+  attr_reader :name, :gdk_root, :drop, :state_file, :database_yml_backup, :gdk_yml_backup
+
+  def validate!
+    connection = "db/database_connections/#{name}.yaml"
+    unless File.exist?(connection)
+      abort "No #{connection}. Run this from the gitlab directory, with a database that has a connection definition."
+    end
+
+    unless YAML.safe_load_file(connection)['fallback_database']
+      abort "#{connection} has no fallback_database, so dev:copy_db:#{name} isn't defined."
+    end
+
+    unless File.exist?(DATABASE_YML)
+      abort "No #{DATABASE_YML}. Run this from the gitlab directory of a GDK installation."
+    end
+
+    gdk_yml = File.join(gdk_root, 'gdk.yml')
+    abort "No gdk.yml in #{gdk_root}. Set GDK_ROOT to your GDK directory." unless File.exist?(gdk_yml)
+  end
+
+  def load_yaml(content)
+    YAML.safe_load(content, aliases: true) || {}
+  end
+
+  def entry_present?
+    config = load_yaml(File.read(DATABASE_YML))
+    ENVIRONMENTS.any? { |env| config[env].is_a?(Hash) && config[env].key?(name) }
+  end
+
+  def enabled?
+    !!state['database_yml_added'] && entry_present?
+  end
+
+  def without_entries(config)
+    ENVIRONMENTS.each { |env| config[env]&.delete(name) }
+    config
+  end
+
+  # @param content [String] the database.yml content
+  # @return [String] the content with an entry copied from main: at the end of each environment
+  # @note Only the new entries are inserted as text, so the rest of the file keeps its comments and anchors.
+  def with_entries(content)
+    config = load_yaml(content)
+    expected = load_yaml(content)
+    lines = content.lines
+
+    ENVIRONMENTS.reverse_each do |env|
+      main = config.dig(env, 'main') || abort("No main: entry under #{env}: in #{DATABASE_YML}.")
+      entry = main.merge('database' => "#{main.fetch('database')}_#{name}")
+      expected[env][name] = entry
+
+      start = lines.index { |line| line.match?(/^#{env}:/) } || abort("No #{env}: section in #{DATABASE_YML}.")
+      finish = ((start + 1)...lines.size).find { |i| lines[i].match?(/^\S/) } || lines.size
+      finish -= 1 while lines[finish - 1].strip.empty?
+
+      block = YAML.dump({ name => entry }).lines.drop(1).map { |line| "  #{line}" }
+      lines.insert(finish, *block)
+    end
+
+    result = lines.join
+    abort "Couldn't add #{name} to #{DATABASE_YML} cleanly. Nothing was changed." unless load_yaml(result) == expected
+
+    result
+  end
+
+  def gdk_yml
+    File.join(gdk_root, 'gdk.yml')
+  end
+
+  def protected_files(path = gdk_yml)
+    Array(YAML.safe_load_file(path)&.dig('gdk', 'protected_config_files'))
+  end
+
+  def without_protection(path)
+    config = YAML.safe_load_file(path) || {}
+    config['gdk']&.delete('protected_config_files')
+    config.delete('gdk') if config['gdk'] == {}
+    config
+  end
+
+  def protect_database_yml
+    if protected_files.include?(PROTECTED_PATH)
+      puts "#{PROTECTED_PATH} is already protected in gdk.yml."
+      return
+    end
+
+    backup(gdk_yml, gdk_yml_backup)
+    gdk_config_set(protected_files + [PROTECTED_PATH])
+    write_state('protected_added' => true)
+    puts "Protected #{PROTECTED_PATH} in gdk.yml, so gdk reconfigure keeps the #{name} entries."
+  end
+
+  def unprotect_database_yml
+    return unless state['protected_added'] && protected_files.include?(PROTECTED_PATH)
+
+    # gdk config set can't remove a key, so restore the original gdk.yml when nothing else changed.
+    if File.exist?(gdk_yml_backup) && protected_files - [PROTECTED_PATH] == protected_files(gdk_yml_backup) &&
+        without_protection(gdk_yml) == without_protection(gdk_yml_backup)
+      FileUtils.cp(gdk_yml_backup, gdk_yml)
+      puts "Restored gdk.yml from #{gdk_yml_backup}."
+    else
+      gdk_config_set(protected_files - [PROTECTED_PATH])
+      puts "Removed #{PROTECTED_PATH} from gdk.yml protected_config_files."
+    end
+  end
+
+  def gdk_config_set(files)
+    run!('gdk', 'config', 'set', 'gdk.protected_config_files', files.join(','), chdir: gdk_root)
+  end
+
+  def create_databases
+    database = development_database
+    output = run_capturing!('bin/rake', "dev:copy_db:#{name}")
+
+    if output.include?("Database '#{database}' already exists")
+      migrate_if_pending
+      puts "#{database} already exists, so it keeps its data from the last time #{name} was on, " \
+        "with any pending migrations applied. " \
+        "For a fresh copy of main, run #{$PROGRAM_NAME} disable #{name} --drop, then enable #{name}."
+    else
+      puts "Created #{database} as a full copy of main."
+    end
+
+    run!({ 'RAILS_ENV' => 'test' }, 'bin/rake', 'db:test:prepare')
+  end
+
+  # @note Migrating dumps the schema through the symlinked structure file even with nothing to run,
+  #   so only a reused copy that is behind main gets migrated.
+  def migrate_if_pending
+    check = ['bin/rake', "db:abort_if_pending_migrations:#{name}"]
+    return if system(*check, out: File::NULL, err: File::NULL)
+
+    run!('bin/rake', "db:migrate:#{name}")
+  end
+
+  # @note Tables created while the database was on are write-locked on main. With main serving their
+  #   schema again, lock_writes unlocks them and leaves the other databases' tables locked.
+  def unlock_tables_on_main
+    run!({ 'SCOPE_TO_DATABASE' => 'main' }, 'bin/rake', 'gitlab:db:lock_writes')
+  end
+
+  def development_database
+    load_yaml(File.read(DATABASE_YML)).dig('development', name, 'database')
+  end
+
+  def drop_databases
+    run!('bin/rake', "db:drop:#{name}")
+    run!({ 'RAILS_ENV' => 'test' }, 'bin/rake', "db:drop:#{name}")
+  end
+
+  def backup(source, destination)
+    return if File.exist?(destination)
+
+    FileUtils.mkdir_p(File.dirname(destination))
+    FileUtils.cp(source, destination)
+  end
+
+  def state
+    File.exist?(state_file) ? YAML.safe_load_file(state_file) : {}
+  end
+
+  def write_state(values)
+    FileUtils.mkdir_p(File.dirname(state_file))
+    File.write(state_file, state.merge(values).to_yaml)
+  end
+
+  def run_capturing!(*cmd)
+    puts "+ #{cmd.join(' ')}"
+    output, status = Open3.capture2e(*cmd)
+    print output
+    abort("Command failed: #{cmd.join(' ')}") unless status.success?
+
+    output
+  end
+
+  def run!(*cmd, chdir: Dir.pwd)
+    puts "+ #{cmd.reject { |part| part.is_a?(Hash) }.join(' ')}"
+    system(*cmd, chdir: chdir) || abort("Command failed: #{cmd.reject { |part| part.is_a?(Hash) }.join(' ')}")
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  options = { gdk_root: ENV.fetch('GDK_ROOT', File.expand_path('..')), drop: false }
+
+  parser = OptionParser.new do |opts|
+    opts.banner = "Usage: #{$PROGRAM_NAME} <enable|disable|status> <database> [options]"
+    opts.on('--drop', 'With disable, also drop the database in development and test') { options[:drop] = true }
+    opts.on('-h', '--help', 'Show this help') do
+      puts opts
+      exit
+    end
+  end
+  parser.parse!
+
+  action, name = ARGV
+  abort parser.help unless name
+
+  script = GdkDatabase.new(name, gdk_root: options[:gdk_root], drop: options[:drop])
+
+  case action
+  when 'enable' then script.enable
+  when 'disable' then script.disable
+  when 'status' then script.status
+  else abort parser.help
+  end
+end

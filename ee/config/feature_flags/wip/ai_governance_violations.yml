@@ -1,0 +1,10 @@
+---
+name: ai_governance_violations
+description: Violation label, filter and count on AI Governance, and the policy decisions we add later
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640829
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278464
+rollout_issue_url:
+milestone: '19.7'
+group: group::ai governance
+type: wip
+default_enabled: false

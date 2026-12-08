@@ -1,0 +1,19 @@
+---
+key_path: settings.database.collation_version_mismatch
+description: Whether the default collation of the main database, or a collation one of its indexes uses, records a different version than the operating system library provides, which can leave text indexes corrupted.
+product_group: self_managed_database
+product_categories:
+- database
+value_type: boolean
+status: active
+milestone: "19.7"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271940
+time_frame: none
+data_source: system
+data_category: optional
+instrumentation_class: CollationVersionMismatchMetric
+performance_indicator_type: []
+tiers:
+- free
+- premium
+- ultimate

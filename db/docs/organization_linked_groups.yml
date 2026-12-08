@@ -1,0 +1,13 @@
+---
+table_name: organization_linked_groups
+classes:
+- Organizations::LinkedGroup
+feature_categories:
+- organization
+description: Links an Organization to a top-level group from the default organization, whose members become users of the Organization ahead of the group's transfer.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271625
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  organization_id: organizations
+table_size: small

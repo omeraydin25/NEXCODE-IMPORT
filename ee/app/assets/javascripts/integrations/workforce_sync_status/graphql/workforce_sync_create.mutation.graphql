@@ -1,0 +1,7 @@
+# @feature_category: value_stream_management
+
+mutation createWorkforceSync($groupPath: ID!) {
+  workforceSyncCreate(input: { groupPath: $groupPath }) {
+    errors
+  }
+}

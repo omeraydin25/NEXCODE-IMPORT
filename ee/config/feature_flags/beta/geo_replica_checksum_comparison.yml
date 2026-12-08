@@ -1,0 +1,11 @@
+---
+name: geo_replica_checksum_comparison
+description: Compare Gitaly Cluster replica checksums on the Geo primary for repositories
+  that secondaries report as persistently mismatched
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637432
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277534
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644662
+milestone: '19.7'
+group: group::geo
+type: beta
+default_enabled: false

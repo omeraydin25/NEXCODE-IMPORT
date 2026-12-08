@@ -1,0 +1,47 @@
+- page_title _('System information')
+= render ::Layouts::PageHeadingComponent.new(_('System information'))
+
+.gl-grid.gl-gap-5{ class: "@sm/panel:gl-grid-cols-2 @md/panel:gl-grid-cols-3", data: { event_tracking_load: 'true', event_tracking: 'view_admin_system_info_pageload' } }
+  = render Pajamas::CardComponent.new do |c|
+    - c.with_header do
+      %h2.gl-flex.gl-justify-between
+        = _('CPU')
+        = sprite_icon('pod')
+    - c.with_body do
+      - if @cpus
+        .gl-heading-1.gl-m-0= _('%{cores} cores') % { cores: @cpus.length }
+      - else
+        = _('Unable to collect CPU information')
+
+  = render Pajamas::CardComponent.new do |c|
+    - c.with_header do
+      %h2.gl-flex.gl-justify-between
+        = _('Memory usage')
+        = sprite_icon('status-health')
+    - c.with_body do
+      - if @memory
+        .gl-heading-1.gl-m-0 #{number_to_human_size(@memory.active_bytes)} / #{number_to_human_size(@memory.total_bytes)}
+        = render Pajamas::ProgressComponent.new(value: @memory.active_bytes, max: @memory.total_bytes, variant: 'primary', aria_label: _('Memory usage'))
+      - else
+        = _('Unable to collect memory information')
+
+  = render Pajamas::CardComponent.new do |c|
+    - c.with_header do
+      %h2.gl-flex.gl-justify-between
+        = _('System started')
+        = sprite_icon('clock')
+    - c.with_body do
+      .gl-heading-1.gl-m-0= time_ago_with_tooltip(Rails.application.config.booted_at)
+
+  - @disks.each do |disk|
+    = render Pajamas::CardComponent.new do |c|
+      - c.with_header do
+        %h2.gl-flex.gl-justify-between
+          = _('Disk usage')
+          = sprite_icon('disk')
+      - c.with_body do
+        .gl-heading-1.gl-m-0 #{number_to_human_size(disk[:bytes_used])} / #{number_to_human_size(disk[:bytes_total])}
+        = render Pajamas::ProgressComponent.new(value: disk[:bytes_used], max: disk[:bytes_total], variant: 'primary', aria_label: _('Disk usage'))
+        .gl-mt-3
+          %code= disk[:disk_name]
+          %code= disk[:mount_path]

@@ -1,0 +1,26 @@
+# @feature_category: compliance_management
+
+mutation updateAiToolRule($input: UpdateAiToolRuleInput!) {
+  updateAiToolRule(input: $input) {
+    toolRule {
+      id
+      webAccess
+      localAccess
+      backgroundAccess
+      externalSurfaceAccess @gl_introduced(version: "19.7.0")
+      configuredAccess @gl_introduced(version: "19.5.0") {
+        webAccess
+        localAccess
+        backgroundAccess
+        externalSurfaceAccess @gl_introduced(version: "19.7.0")
+      }
+      defaultAccess @gl_introduced(version: "19.5.0") {
+        webAccess
+        localAccess
+        backgroundAccess
+        externalSurfaceAccess @gl_introduced(version: "19.7.0")
+      }
+    }
+    errors
+  }
+}

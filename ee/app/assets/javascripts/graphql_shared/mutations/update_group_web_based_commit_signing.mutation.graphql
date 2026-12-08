@@ -1,0 +1,10 @@
+# @feature_category: repository_services
+mutation UpdateGroupWebBasedCommitSigning($input: GroupUpdateInput!) {
+  groupUpdate(input: $input) {
+    group {
+      id
+      webBasedCommitSigningEnabled
+    }
+    errors
+  }
+}

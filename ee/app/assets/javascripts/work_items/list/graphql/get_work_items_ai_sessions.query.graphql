@@ -1,0 +1,24 @@
+# @feature_category: portfolio_management
+query getWorkItemsAiSessions($fullPath: ID!, $ids: [WorkItemID!]) {
+  namespace(fullPath: $fullPath) {
+    id
+    workItems(ids: $ids, includeDescendants: true) {
+      nodes {
+        id
+        features {
+          aiSession {
+            type
+            agentPresence {
+              sessionId
+              userPermissions {
+                readDuoWorkflow
+              }
+            }
+            agentPresenceStatus
+            agentPresenceHumanStatus
+          }
+        }
+      }
+    }
+  }
+}

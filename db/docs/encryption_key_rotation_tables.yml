@@ -1,0 +1,11 @@
+---
+table_name: encryption_key_rotation_tables
+classes:
+- Cells::EncryptionKeyRotationTable
+feature_categories:
+- cell
+description: 'Progress of each table in an encryption key rotation: its last finished pass, its final status, and the verification passes that found rows.'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276331
+milestone: '19.7'
+gitlab_schema: gitlab_main_cell_local
+table_size: small

@@ -1,0 +1,10 @@
+---
+name: ci_atomic_processing_preload_processable_job_users
+description: Preload the users only of the jobs that atomic pipeline processing enqueues
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640053
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275927
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/643546
+milestone: '19.7'
+group: group::pipeline execution
+type: beta
+default_enabled: true

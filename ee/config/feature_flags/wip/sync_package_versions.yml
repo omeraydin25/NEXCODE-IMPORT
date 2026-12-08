@@ -1,0 +1,11 @@
+---
+name: sync_package_versions
+description: Syncs package versions from PDS, one calendar year at a time, for the
+  dependency firewall age rule.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639688
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276533
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639698
+milestone: '19.7'
+group: group::composition analysis
+type: wip
+default_enabled: false

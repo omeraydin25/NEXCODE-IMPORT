@@ -1,0 +1,4 @@
+---
+API/DescriptionSuccessResponse:
+  Exclude:
+    - 'lib/api/rpm_project_packages.rb'

@@ -1,0 +1,10 @@
+---
+name: ai_tool_call_policy_evaluation_failed
+description: An external agent's tool call was allowed because its AI tool call policies could not be evaluated
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/641335
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272022
+feature_category: ai_governance
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Project]

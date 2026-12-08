@@ -1,0 +1,12 @@
+---
+name: workforce_unit_filter
+description: Gates the workforce unit read API, the workforceUnitIds aggregation
+  scope argument and the workforce unit filter on the DAP Impact dashboard. Can
+  be enabled for users or top-level groups.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639642
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271811
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639646
+milestone: '19.7'
+group: group::optimize
+type: wip
+default_enabled: false

@@ -1,0 +1,26 @@
+- storage_key = 'panel_sidebar_preview'
+- open_cookie = ::Layouts::PanelSidebarComponent.open_cookie(storage_key)
+- if collapsed
+  - cookies[open_cookie] = 'false'
+- else
+  - cookies.delete(open_cookie)
+.panels-container{ style: 'height: 640px;' }
+  .content-panels.gl-flex.gl-w-full{ class: 'gl-@container/content-panels' }
+    = render ::Layouts::StaticPanelComponent.new(container_options: { class: 'container-fluid' }, sidebar_options: { label: sidebar_label, storage_key: storage_key }) do |c|
+      - c.with_sidebar do
+        .gl-py-5{ style: 'padding-inline: var(--container-padding-x);' }
+          %ul.gl-m-0.gl-flex.gl-list-none.gl-flex-col.gl-gap-3.gl-p-0
+            - ['Home', 'Getting started', 'Deployment', 'Release handbook'].each do |link|
+              %li= link_to link, '#'
+      - if sidebar_actions
+        - c.with_sidebar_actions do
+          = render Pajamas::ButtonComponent.new(category: :tertiary, size: :small, icon: 'plus', button_options: { 'aria-label': 'New page' })
+          = render Pajamas::ButtonComponent.new(category: :tertiary, size: :small, icon: 'ellipsis_h', button_options: { 'aria-label': 'More actions' })
+      - c.with_header do
+        %nav.gl-text-sm{ 'aria-label': 'Breadcrumbs' }
+          Group / Project / Docs
+      - c.with_body do
+        = render ::Layouts::IndexLayout.new(heading: 'Page title') do
+          %p
+            Page content.
+            = link_to 'Content link', '#'

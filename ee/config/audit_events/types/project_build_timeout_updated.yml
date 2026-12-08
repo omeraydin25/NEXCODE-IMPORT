@@ -1,0 +1,10 @@
+---
+name: project_build_timeout_updated
+description: A project's CI/CD job timeout is updated
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/8073
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274557
+feature_category: continuous_integration
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Project]

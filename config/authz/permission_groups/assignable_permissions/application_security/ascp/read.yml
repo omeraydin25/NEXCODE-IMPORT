@@ -1,0 +1,11 @@
+---
+name: read_ascp
+description: Grants the ability to read ASCP components, scans, and security contexts
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_ascp_component
+  - read_ascp_scan
+  - read_ascp_security_context

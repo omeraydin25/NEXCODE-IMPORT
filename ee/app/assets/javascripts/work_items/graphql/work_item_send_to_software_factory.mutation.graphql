@@ -1,0 +1,26 @@
+#import "./work_item_agent_plan.fragment.graphql"
+#import "ee/work_items/list/graphql/work_item_feature_status.fragment.graphql"
+
+# @feature_category: dap_triggers
+mutation workItemSendToSoftwareFactory($input: WorkItemSendToSoftwareFactoryInput!) {
+  workItemSendToSoftwareFactory(input: $input) {
+    workItem {
+      id
+      features {
+        agentPlan {
+          ...WorkItemAgentPlanFragment
+          # Apollo keys a field by its directives too, so this field has the directive of the query.
+          # Not `canSend`: it reads the repository, and an error there would fail a send that
+          # succeeded.
+          softwareFactory @gl_introduced(version: "19.7.0") {
+            inFactory
+          }
+        }
+        status {
+          ...WorkItemFeatureStatus
+        }
+      }
+    }
+    errors
+  }
+}

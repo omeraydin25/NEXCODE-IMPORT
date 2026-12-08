@@ -1,0 +1,4 @@
+---
+name: update_ai_catalog_item_consumer_variable
+description: Grants the ability to create, update, and delete the variables set on an AI catalog flow
+  configuration

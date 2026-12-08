@@ -1,0 +1,25 @@
+---
+description:
+  A scheduled automation run dispatch finished with an outcome. Fired at most once per Ai::RunFlowScheduleWorker execution,
+  so the event count approximates the number of scheduled automation run attempts. A notification failure after the outcome is
+  recorded, or a Sidekiq retry, can emit more than one event for the same run. Used to measure scheduled automation run volume
+  per project and namespace.
+internal_events: true
+status: active
+action: dispatch_ai_flow_schedule_run
+identifiers:
+- project
+- namespace
+additional_properties:
+  label:
+    description: Outcome of the dispatch. One of 'succeeded' (the flow workload started), 'skipped', or 'failed'.
+  property:
+    description: Reason for a skipped or failed outcome, for example 'schedule_inactive' or 'usage_quota_exceeded'. Omitted when the dispatch succeeded.
+product_group: dap_events
+product_categories:
+- dap_triggers
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270995
+tiers:
+- premium
+- ultimate

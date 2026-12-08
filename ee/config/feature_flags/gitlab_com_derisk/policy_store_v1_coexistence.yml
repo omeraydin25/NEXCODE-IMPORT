@@ -1,0 +1,10 @@
+---
+name: policy_store_v1_coexistence
+description: Allow Policy Store opt-in when v1 security policies exist
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640930
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272966
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642431
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

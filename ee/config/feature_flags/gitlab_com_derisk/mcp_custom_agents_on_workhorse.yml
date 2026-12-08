@@ -1,0 +1,10 @@
+---
+name: mcp_custom_agents_on_workhorse
+description: Run custom agent sessions started over MCP on Workhorse as chat sessions, the way web chat runs them
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641265
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273080
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641672
+milestone: '19.7'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

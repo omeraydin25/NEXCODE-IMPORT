@@ -1,0 +1,21 @@
+# @feature_category: web_chat
+query getWorkflowStatus($workflowId: AiDuoWorkflowsWorkflowID!) {
+  duoWorkflowWorkflows(workflowId: $workflowId) {
+    nodes {
+      id
+      status
+      title
+      workflowDefinition
+      latestCheckpoint {
+        lastDuoMessage {
+          content
+          messageType
+          messageSubType
+          status
+          toolInfo
+          messageId
+        }
+      }
+    }
+  }
+}

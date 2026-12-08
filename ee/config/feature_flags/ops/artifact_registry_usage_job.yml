@@ -1,0 +1,12 @@
+---
+name: artifact_registry_usage_job
+description: Runs the job that reads Artifact Registry component usage on a Self-Managed or
+  Dedicated instance and hands it to billing. Disable to stop the job without a patch
+  release; usage is not billed while it is off.
+feature_issue_url: https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/1931
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275599
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643716
+milestone: '19.7'
+group: group::container registry
+type: ops
+default_enabled: true

@@ -1,0 +1,10 @@
+---
+name: compliance_standards_refresh_rate_limit
+description: Enforces the rate limits on standards adherence refreshes. When disabled, limit hits are only logged
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636585
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268911
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638939
+milestone: '19.7'
+group: group::compliance
+type: gitlab_com_derisk
+default_enabled: false

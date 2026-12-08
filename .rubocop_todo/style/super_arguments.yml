@@ -1,0 +1,13 @@
+---
+# Cop supports --autocorrect.
+Style/SuperArguments:
+  Exclude:
+    - 'app/finders/merge_requests_finder.rb'
+    - 'app/finders/work_items/work_items_finder.rb'
+    - 'ee/app/finders/ee/ci/daily_build_group_report_results_finder.rb'
+    - 'ee/app/finders/ee/clusters/agents_finder.rb'
+    - 'ee/app/finders/ee/group_projects_finder.rb'
+    - 'ee/app/finders/ee/merge_requests_finder.rb'
+    - 'ee/app/finders/ee/namespaces/projects_finder.rb'
+    - 'ee/app/finders/ee/projects_finder.rb'
+    - 'lib/gitlab/database/background_migration/sub_batch_timeout_error.rb'

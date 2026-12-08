@@ -1,0 +1,11 @@
+---
+name: sdlc_sessions_drawer
+description: 'Sessions: topbar entry point opening an extended drawer with the Duo panel session
+  inbox and the selected session'
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250110
+rollout_issue_url:
+milestone: '19.7'
+group: group::agent execution
+type: wip
+default_enabled: false

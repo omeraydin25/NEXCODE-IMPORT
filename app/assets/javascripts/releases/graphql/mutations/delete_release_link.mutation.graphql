@@ -1,0 +1,6 @@
+# @feature_category: release_orchestration
+mutation deleteReleaseAssetLink($input: ReleaseAssetLinkDeleteInput!) {
+  releaseAssetLinkDelete(input: $input) {
+    errors
+  }
+}

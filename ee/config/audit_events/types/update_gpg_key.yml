@@ -1,0 +1,10 @@
+---
+name: update_gpg_key
+description: A GPG key is updated with a new version of the key
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/296977
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265303
+feature_category: compliance_management
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [User]

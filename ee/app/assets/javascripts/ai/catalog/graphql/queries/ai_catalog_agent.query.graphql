@@ -1,0 +1,96 @@
+# @feature_category: workflow_catalog
+#import "../fragments/ai_catalog_item.fragment.graphql"
+#import "../fragments/ai_catalog_agent_version.fragment.graphql"
+#import "../fragments/ai_catalog_third_party_flow_version.fragment.graphql"
+#import "../fragments/service_account.fragment.graphql"
+
+query aiCatalogAgent(
+  $id: AiCatalogItemID!
+  $showSoftDeleted: Boolean
+  $projectId: ProjectID!
+  $hasProject: Boolean = false
+  $groupId: GroupID!
+  $hasGroup: Boolean = false
+  $versionForProjectId: ProjectID
+  $versionForGroupId: GroupID
+) {
+  aiCatalogItem(id: $id, showSoftDeleted: $showSoftDeleted) {
+    ...BaseAiCatalogItem
+    isEnabledInManagedByProject
+    hasDirectProjectConfigurationsInGroup(groupId: $groupId) @gl_introduced(version: "19.6.0")
+    project {
+      id
+      name
+      nameWithNamespace
+      webPath
+      rootGroup {
+        id
+        fullName
+        fullPath
+      }
+      userPermissions {
+        createAiCatalogItemConsumer
+      }
+    }
+    latestVersion {
+      ...BaseAiCatalogAgentVersion
+      ...BaseAiCatalogThirdPartyFlowVersion
+    }
+    effectiveVersion(projectId: $versionForProjectId, groupId: $versionForGroupId) {
+      ...BaseAiCatalogAgentVersion
+      ...BaseAiCatalogThirdPartyFlowVersion
+    }
+    configurationForProject(projectId: $projectId) @include(if: $hasProject) {
+      id
+      enabled
+      flowTriggers {
+        id
+        eventTypes
+        filter
+        description
+        goals
+        statusOnFinish
+        readyMergeRequestsOnFinish
+        configPath
+        aiCatalogItemConsumer {
+          id
+          item {
+            id
+            name
+          }
+        }
+        user {
+          ...BaseServiceAccount
+        }
+      }
+      pinnedItemVersion {
+        ...BaseAiCatalogAgentVersion
+        ...BaseAiCatalogThirdPartyFlowVersion
+      }
+      userPermissions {
+        adminAiCatalogItemConsumer
+      }
+    }
+    configurationForGroup(groupId: $groupId) @include(if: $hasGroup) {
+      id
+      enabled
+      consumerKind @gl_introduced(version: "19.5.0")
+      serviceAccount {
+        ...BaseServiceAccount
+      }
+      group {
+        id
+        duoSettingsPath
+        fullName
+        webPath
+      }
+      pinnedItemVersion {
+        ...BaseAiCatalogAgentVersion
+        ...BaseAiCatalogThirdPartyFlowVersion
+      }
+      userPermissions {
+        adminAiCatalogItemConsumer
+      }
+    }
+  }
+}

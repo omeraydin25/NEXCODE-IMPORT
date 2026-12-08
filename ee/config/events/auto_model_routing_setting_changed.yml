@@ -1,0 +1,22 @@
+---
+description: Tracks when the Auto model routing setting for GitLab Duo Developer is turned on or off, for a top-level group or for the instance
+internal_events: true
+action: auto_model_routing_setting_changed
+identifiers:
+  - user
+  - namespace
+product_group: ai_model_services
+product_categories:
+  - model_selection
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277724
+tiers:
+  - premium
+  - ultimate
+additional_properties:
+  label:
+    description: Where the setting changed, either group or instance
+  property:
+    description: Who set the value, either explicit (an Owner or administrator) or default_on_feature_preview (turned on when Feature preview was turned on)
+  value:
+    description: 1 when the setting is turned on, 0 when turned off

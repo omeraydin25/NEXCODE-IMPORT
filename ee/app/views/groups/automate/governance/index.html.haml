@@ -1,0 +1,5 @@
+- governance_text = s_('AiPowered|Governance')
+- page_title governance_text
+- breadcrumb_title governance_text
+
+#js-governance{ data: { group_id: @group.to_global_id, group_full_path: @group.full_path, ai_audit_events_storage_enabled: @ai_audit_events_storage_enabled.to_s, can_revoke_user_access: @can_revoke_user_access.to_s, permitted_tabs: @governance_permitted_tabs.to_json, click_house_enabled: ::Gitlab::ClickHouse.globally_enabled_for_analytics?.to_s, ai_governance_enabled: @ai_governance_enabled.to_s, ai_audit_events_settings_path: @ai_governance_settings_path, skillguard_status: @skillguard_status&.to_json } }

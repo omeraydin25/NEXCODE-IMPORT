@@ -1,0 +1,11 @@
+---
+name: extend_cache_for_settled_pipeline_test_reports
+description: Cache the pipeline test report API response for one hour when no pipeline
+  in the hierarchy can still run jobs
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/627311
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275098
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643168
+milestone: '19.7'
+group: group::pipeline execution
+type: gitlab_com_derisk
+default_enabled: false

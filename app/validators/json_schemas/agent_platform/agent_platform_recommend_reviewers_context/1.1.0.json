@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Current reviewers, approval-rule eligibility data and signals for the recommend_reviewers flow.",
+  "type": "object",
+  "properties": {
+    "current_reviewers": {
+      "type": "array",
+      "description": "Reviewers already assigned to the merge request",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "approval_rules": {
+      "type": "array",
+      "description": "Approval rules for the merge request, with eligible approvers",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "project_rule",
+              "merge_request_rule"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approvals_required": {
+            "type": "integer"
+          },
+          "eligible_approvers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "busy": {
+                  "type": "boolean"
+                },
+                "status_emoji": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status_message": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pending_reviews": {
+                  "type": "integer"
+                },
+                "local_time": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "last_activity_on": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cost": {
+                  "type": "number",
+                  "description": "The cost of asking the candidate for one more review. Lower is better."
+                },
+                "signals": {
+                  "type": "object",
+                  "description": "Signal values by name, for the signals declared at the top level.",
+                  "additionalProperties": {
+                    "type": [
+                      "number",
+                      "string",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "busy",
+                "pending_reviews"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "section",
+          "approvals_required",
+          "eligible_approvers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "signals": {
+      "type": "array",
+      "description": "Facts about candidates beyond the fixed fields. Each candidate carries the values in its own signals object.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "current_reviewers",
+    "approval_rules"
+  ],
+  "additionalProperties": false
+}

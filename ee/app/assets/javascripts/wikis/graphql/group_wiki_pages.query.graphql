@@ -1,0 +1,17 @@
+# @feature_category: wiki
+#import "~/wikis/graphql/wiki_pages_connection.fragment.graphql"
+
+query groupWikiPages(
+  $fullPath: ID!
+  $sort: WikiPageSort!
+  $filter: WikiPageFilter!
+  $first: Int!
+  $after: String
+) {
+  container: group(fullPath: $fullPath) {
+    id
+    wikiPages(sort: $sort, filter: $filter, first: $first, after: $after) {
+      ...WikiPagesConnection
+    }
+  }
+}

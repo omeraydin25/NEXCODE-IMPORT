@@ -1,0 +1,9 @@
+---
+name: organization_rate_limit
+description: Enforce per-user rate limits on organization actions in the REST API, GraphQL and the web interface
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264648
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635776
+milestone: '19.7'
+type: gitlab_com_derisk
+group: group::organizations
+default_enabled: false

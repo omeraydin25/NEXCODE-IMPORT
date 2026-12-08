@@ -1,0 +1,11 @@
+---
+name: feature_catalog_registration_features_page
+description: Show the Registration Features page in the Feature catalog for CE and
+  EE Free
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/631004
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274564
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644495
+milestone: '19.7'
+group: group::activation
+type: beta
+default_enabled: true

@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../../../../../spec/fixtures/api/schemas/entities/merge_request_widget.json"
+    },
+    {
+      "properties": {
+        "blob_path": {
+          "head_path": {
+            "type": "string"
+          },
+          "base_path": {
+            "type": "string"
+          }
+        },
+        "codeclimate": {
+          "head_path": {
+            "type": "string"
+          },
+          "base_path": {
+            "type": "string"
+          }
+        },
+        "has_approvals_available": {
+          "type": [
+            "boolean"
+          ]
+        },
+        "api_approvals_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_approval_settings_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_approve_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_unapprove_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  ]
+}

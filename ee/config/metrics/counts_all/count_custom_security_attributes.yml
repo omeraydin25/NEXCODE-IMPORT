@@ -1,0 +1,18 @@
+---
+key_path: counts.count_custom_security_attributes
+description: Count of custom security attributes, not created from a GitLab template, excluding soft-deleted.
+product_group: security_controls
+product_categories:
+- security_asset_inventories
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276203
+time_frame:
+- all
+data_source: database
+data_category: optional
+instrumentation_class: CountCustomSecurityAttributesMetric
+tiers:
+- ultimate

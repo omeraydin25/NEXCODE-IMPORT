@@ -1,0 +1,63 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'json'
+
+def rspec_report?(report)
+  report.is_a?(Hash) && report['examples'].is_a?(Array)
+end
+
+def merge_rspec_report(main_report, retry_report)
+  # rubocop:disable Rails/IndexBy -- this script runs without ActiveSupport
+  retried = retry_report['examples'].to_h { |example| [example['id'], example] }
+  # rubocop:enable Rails/IndexBy
+  examples = main_report['examples'].map { |example| retried.delete(example['id']) || example }
+  examples.concat(retried.values)
+
+  summary = (main_report['summary'] || {}).merge(
+    'example_count' => examples.size,
+    'failure_count' => examples.count { |example| example['status'] == 'failed' },
+    'pending_count' => examples.count { |example| example['status'] == 'pending' }
+  )
+
+  examples_word = examples.size == 1 ? 'example' : 'examples'
+  failures = summary['failure_count'] == 1 ? 'failure' : 'failures'
+  summary_line = "#{examples.size} #{examples_word}, #{summary['failure_count']} #{failures}"
+  summary_line += ", #{summary['pending_count']} pending" if summary['pending_count'] > 0
+
+  merged = main_report.merge('examples' => examples, 'summary' => summary, 'summary_line' => summary_line)
+  [merged, retry_report['examples'].size]
+end
+
+main_report_file = ARGV.shift
+unless main_report_file
+  puts 'usage: merge-reports <main-report> [extra reports...]'
+  exit 1
+end
+
+puts "Loading #{main_report_file}..."
+main_report = JSON.parse(File.read(main_report_file))
+new_report = main_report.dup
+
+ARGV.each do |report_file|
+  next unless File.exist?(report_file)
+
+  report = JSON.parse(File.read(report_file))
+
+  if rspec_report?(new_report) && rspec_report?(report)
+    new_report, count = merge_rspec_report(new_report, report)
+    puts "Merged #{report_file} with #{count} retried example(s)."
+    next
+  end
+
+  # Remove existing values
+  updates = report.delete_if do |key, value|
+    main_report[key] && main_report[key] == value
+  end
+  new_report.merge!(updates)
+
+  puts "Merged #{report_file} adding #{updates.size} results."
+end
+
+File.write(main_report_file, JSON.pretty_generate(new_report))
+puts "Saved #{main_report_file}."

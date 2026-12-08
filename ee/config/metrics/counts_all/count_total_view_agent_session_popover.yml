@@ -1,0 +1,21 @@
+---
+key_path: counts.count_total_view_agent_session_popover
+description: Count of times the agent session hover popover was shown in the blame view
+product_group: agentic_preview
+product_categories:
+- source_code_management
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.5'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260624
+time_frame:
+- 28d
+- 7d
+data_source: internal_events
+data_category: optional
+tiers:
+- premium
+- ultimate
+events:
+- name: view_agent_session_popover

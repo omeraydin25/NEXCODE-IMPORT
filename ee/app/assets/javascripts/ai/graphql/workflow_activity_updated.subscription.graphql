@@ -1,0 +1,15 @@
+# @feature_category: web_chat
+
+subscription workflowActivityUpdated($workflowId: AiDuoWorkflowsWorkflowID!) {
+  workflowEventsUpdated(workflowId: $workflowId) {
+    workflowStatus
+    lastDuoMessage {
+      content
+      messageType
+      messageSubType
+      status
+      toolInfo
+      messageId
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: read_cluster_agent
+description: Grants the ability to read cluster agents and their workspaces configuration
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_cluster_agent
+  - read_workspaces_agent_config

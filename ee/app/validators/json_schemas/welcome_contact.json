@@ -1,0 +1,47 @@
+{
+  "description": "Body of POST leads/self_managed/welcome_contacts. Mirrors CustomersDot: lead keys permitted in app/controllers/leads/self_managed/welcome_contacts_controller.rb; email required and every key a string from the filters in app/interactions/leads/self_managed/create_welcome_contact_interaction.rb.",
+  "type": "object",
+  "required": [
+    "lead"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "lead": {
+      "type": "object",
+      "required": [
+        "email"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "company_name": {
+          "type": "string"
+        },
+        "product_interaction": {
+          "type": "string"
+        },
+        "instance_id": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "sign_up_date": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

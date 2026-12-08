@@ -1,0 +1,10 @@
+---
+name: deferred_repository_creation_for_push
+description: Defers repository creation for HTTP push-to-create until the client's object format is known
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632981
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261145
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632984
+milestone: '19.6'
+group: group::source code
+type: wip
+default_enabled: false

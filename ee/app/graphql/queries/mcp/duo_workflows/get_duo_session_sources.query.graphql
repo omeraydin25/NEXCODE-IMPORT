@@ -1,0 +1,38 @@
+# @feature_category: mcp_server
+query getDuoSessionSources($workflowId: AiDuoWorkflowsWorkflowID!, $artifactLimit: Int!) {
+  duoWorkflowWorkflows(workflowId: $workflowId) {
+    nodes {
+      id
+      mergeRequestLinks(linkType: SOURCE, first: $artifactLimit) {
+        nodes {
+          mergeRequest {
+            id
+            iid
+            title
+            webUrl
+          }
+        }
+      }
+      workItemLinks(linkType: SOURCE, first: $artifactLimit) {
+        nodes {
+          workItem {
+            id
+            iid
+            title
+            webUrl
+          }
+        }
+      }
+      pipelineLinks(linkType: SOURCE, first: $artifactLimit) {
+        nodes {
+          pipeline {
+            id
+            iid
+            status
+            path
+          }
+        }
+      }
+    }
+  }
+}

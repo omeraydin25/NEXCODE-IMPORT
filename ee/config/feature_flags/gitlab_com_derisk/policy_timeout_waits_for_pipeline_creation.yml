@@ -1,0 +1,11 @@
+---
+name: policy_timeout_waits_for_pipeline_creation
+description: Defer the approval policy evaluation timeout while a merge request pipeline
+  is being created
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642179
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273900
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643265
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

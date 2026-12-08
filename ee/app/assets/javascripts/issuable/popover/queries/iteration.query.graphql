@@ -1,0 +1,25 @@
+# @feature_category: team_planning
+
+#import "ee/sidebar/queries/iteration.fragment.graphql"
+
+query iteration($id: IterationID!, $fullPath: String) {
+  iteration(id: $id) {
+    ...IterationFragment
+    state
+    webPath
+    group {
+      id
+      fullPath
+    }
+    report(fullPath: $fullPath) {
+      stats {
+        total {
+          count
+        }
+        complete {
+          count
+        }
+      }
+    }
+  }
+}

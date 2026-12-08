@@ -1,0 +1,5 @@
+- integrations_text = s_('AiGovernance|Integrations')
+- page_title integrations_text
+- breadcrumb_title integrations_text
+
+#js-ai-integrations{ data: { group_full_path: @group.full_path, audit_events_path: @audit_events_path, key_page_path: group_automate_integrations_anthropic_compliance_path(@group), can_manage: can?(current_user, :update_anthropic_compliance_integration, @group).to_s } }

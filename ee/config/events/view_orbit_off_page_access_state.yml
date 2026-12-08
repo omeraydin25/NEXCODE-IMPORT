@@ -1,0 +1,20 @@
+---
+description: User views the Orbit dashboard Off page, which lists the owned groups that can turn on Orbit, or asks a member to contact an Owner
+internal_events: true
+action: view_orbit_off_page_access_state
+identifiers:
+- user
+additional_properties:
+  label:
+    description: View shown, owner for a user who owns a top-level group, or member for a user who owns none
+  value:
+    description: Number of owned groups that can turn on Orbit
+product_group: context_systems
+product_categories:
+- knowledge_graph
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273640
+tiers:
+- free
+- premium
+- ultimate

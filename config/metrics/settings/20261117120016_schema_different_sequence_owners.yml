@@ -1,0 +1,21 @@
+---
+key_path: settings.database.schema_different_sequence_owners
+description: Whether a sequence in the main database is owned by a different column than in db/structure.sql.
+product_group: self_managed_database
+product_categories:
+- database
+value_type: boolean
+status: active
+milestone: "19.7"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271931
+time_frame: none
+data_source: system
+data_category: optional
+instrumentation_class: SchemaValidatorMetric
+options:
+  validator: different_sequence_owners
+performance_indicator_type: []
+tiers:
+- free
+- premium
+- ultimate

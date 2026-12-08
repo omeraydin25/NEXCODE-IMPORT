@@ -1,0 +1,18 @@
+---
+key_path: settings.duo_foundational_flows_enabled
+description: Tracks whether Duo foundational flows (agentic features) are enabled at the instance level on a Self-Managed instance
+product_group: ai_catalog
+product_categories:
+  - ai_catalog_curation
+value_type: boolean
+status: active
+milestone: "19.0"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230997
+time_frame: none
+data_source: system
+instrumentation_class: DuoFoundationalFlowsEnabledMetric
+data_category: operational
+performance_indicator_type: []
+tiers:
+  - premium
+  - ultimate

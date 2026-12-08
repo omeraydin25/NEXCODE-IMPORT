@@ -1,0 +1,13 @@
+fragment BoardEpicNode on BoardEpic {
+  id
+  iid
+  title
+  state
+  reference
+  webPath
+  createdAt
+  closedAt
+  userPermissions {
+    updateEpic
+  }
+}

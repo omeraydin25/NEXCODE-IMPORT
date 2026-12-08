@@ -1,0 +1,82 @@
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+    inputs:
+      stage: "lint"
+      enable_static_reachability: true
+      excluded_paths: "qa/qa/ee/fixtures/secure_premade_reports, spec, ee/spec, tmp, storybook"
+      disabled_resolution_jobs: "gradle,maven,python"
+
+.sast-analyzer:
+  # We need to re-`extends` from `sast` as the `extends` here overrides the one from the template.
+  extends:
+    - .default-retry
+    - sast
+  stage: lint
+  needs: []
+  artifacts:
+    paths:
+      - gl-sast-report.json  # GitLab-specific
+    access: 'developer'
+    expire_in: 1 week  # GitLab-specific
+  variables:
+    SAST_BRAKEMAN_LEVEL: 2  # GitLab-specific
+    SAST_EXCLUDED_PATHS: "qa, spec, doc, ee/spec, config/gitlab.yml.example, tmp, storybook"  # GitLab-specific
+    SAST_EXCLUDED_ANALYZERS: bandit, flawfinder, phpcs-security-audit, pmd-apex, security-code-scan, spotbugs, eslint, nodejs-scan, sobelow, gitlab-advanced-sast-ext
+
+gitlab-advanced-sast:
+  description: "Catches cross-file taint flaws such as injection, SSRF and XSS in Ruby, JS, Go and Python. Team: Code Scanning"
+  variables:
+    GITLAB_ADVANCED_SAST_ENABLED: 'true'
+    AST_ENABLE_MR_PIPELINES: 'true'
+    # Run on saas-linux-xlarge-amd64 (16 vCPU / 64 GB) with --multi-core 8.
+    # Validated across nine experimental rounds as the best Pareto point on
+    # job duration vs runner tier — see MR description.
+    # See https://gitlab.com/gitlab-org/gitlab/-/issues/601931.
+    SAST_SCANNER_ALLOWED_CLI_OPTS: "--multi-core 8"
+  tags:
+    - saas-linux-xlarge-amd64
+  rules: !reference [".reports:rules:gitlab-advanced-sast", rules]
+
+# The template's rules have no tier gating, so without this override the job runs
+# in every MR and merge train pipeline. See
+# https://gitlab.com/gitlab-org/gitlab/-/merge_requests/247775.
+gitlab-advanced-sast-ext:
+  rules: !reference [".reports:rules:gitlab-advanced-sast-ext", rules]
+
+semgrep-sast:
+  description: "Catches new code that matches two AppSec rules for unsafe untar and string interpolation"
+  rules: !reference [".reports:rules:semgrep-sast", rules]
+
+.secret-analyzer:
+  extends: .default-retry
+  stage: lint
+  needs: []
+  variables:
+    # The analyzer fetches any older commits it needs, so the template's 50 only adds pack-objects load.
+    # Not 1: that fetch needs some history shared with master, or it can pull the whole repository.
+    GIT_DEPTH: "20"
+  artifacts:
+    paths:
+      - gl-secret-detection-report.json  # GitLab-specific
+    access: 'developer'
+    expire_in: 1 week  # GitLab-specific
+
+secret_detection:
+  description: "Catches credentials and tokens committed in code, using the default Gitleaks ruleset plus a GitLab allowlist"
+  rules: !reference [".reports:rules:secret_detection", rules]
+
+dependency-scanning:
+  description: "Catches new or bumped dependencies with known CVEs and reports them as advisory"
+  extends:
+    - .default-retry
+  artifacts:
+    expire_in: 1 week
+  needs: []
+  rules:
+    # Use !reference to prevent rule merging issues with template's dependency-scanning job
+    - !reference [.reports:rules:dependency_scanning, rules]
+  before_script:
+    # Remove sboms in test fixtures so that they are not ingested and scanned.
+    - find spec ee/spec qa -path '**/fixtures/**/gl-sbom*.cdx.json' -delete

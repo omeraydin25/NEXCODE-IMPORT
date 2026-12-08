@@ -1,0 +1,55 @@
+# @feature_category: mcp_server
+query listDuoAgentsAndFlows(
+  $projectId: ProjectID!
+  $itemTypes: [AiCatalogItemType!]
+  $includeChatAgents: Boolean!
+  $includeTriggers: Boolean!
+  $first: Int
+  $after: String
+) {
+  aiCatalogConfiguredItems(
+    projectId: $projectId
+    itemTypes: $itemTypes
+    first: $first
+    after: $after
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      id
+      enabled
+      userPermissions {
+        executeAiCatalogItem
+      }
+      item {
+        id
+        name
+        description
+        itemType
+        foundational
+      }
+      flowTriggers @include(if: $includeTriggers) {
+        id
+        description
+        active
+        eventTypes
+        lastRun {
+          status
+          startedAt
+          finishedAt
+          error
+        }
+      }
+    }
+  }
+  aiFoundationalChatAgents(projectId: $projectId) @include(if: $includeChatAgents) {
+    nodes {
+      id
+      name
+      description
+      referenceWithVersion
+    }
+  }
+}

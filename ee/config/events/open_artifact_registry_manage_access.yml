@@ -1,0 +1,15 @@
+---
+description: User opens the Manage access side panel on an Artifact Registry repository page
+internal_events: true
+status: active
+action: open_artifact_registry_manage_access
+identifiers:
+- user
+product_group: container_registry
+product_categories:
+- artifact_registry
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271988
+tiers:
+- premium
+- ultimate

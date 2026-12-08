@@ -1,0 +1,11 @@
+---
+name: slack_assistant_experimental
+description: Run the experimental version of the GitLab Duo for Slack flow for the
+  user
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640958
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273072
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642378
+milestone: '19.7'
+group: group::agent developer
+type: experiment
+default_enabled: false

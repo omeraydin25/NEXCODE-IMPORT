@@ -1,0 +1,10 @@
+---
+name: npm_metadata_dist_integrity
+description: Serve the dist.integrity recorded at publish time in npm package metadata
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270949
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642737
+milestone: '19.7'
+group: group::package registry
+type: gitlab_com_derisk
+default_enabled: false

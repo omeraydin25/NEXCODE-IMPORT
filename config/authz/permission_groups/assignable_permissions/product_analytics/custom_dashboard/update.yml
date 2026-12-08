@@ -1,0 +1,10 @@
+---
+name: update_custom_dashboard
+description: Grants the ability to update custom dashboards.
+boundaries:
+  - group
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - update_custom_dashboard

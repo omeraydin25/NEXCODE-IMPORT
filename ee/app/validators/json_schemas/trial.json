@@ -1,0 +1,91 @@
+{
+  "description": "Body of POST trials/gitlab_com/ultimates. Mirrors CustomersDot: top-level uid from app/controllers/trials/gitlab_com/ultimates_controller.rb; trial_user keys permitted there and in app/controllers/concerns/trial_user_params.rb; namespace_id required with sync_to_gl from app/models/trial_user.rb; trial types from the controller's TRIAL_SERVICES; namespace id from app/services/gitlab/hosted_plans/create_trial_service.rb, which uses a namespace hash when one is sent. Requires sync_to_gl, which GitLab always sends. Also allows add_on_name and namespace.trial_ends_on, which GitLab sends and CustomersDot does not permit.",
+  "type": "object",
+  "required": [
+    "uid",
+    "trial_user"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "uid": {
+      "$ref": "#/$defs/id"
+    },
+    "trial_user": {
+      "type": "object",
+      "required": [
+        "namespace_id",
+        "sync_to_gl",
+        "trial_type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "namespace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sync_to_gl": {
+          "const": true
+        },
+        "trial_type": {
+          "enum": [
+            "ultimate_with_dap",
+            "ultimate_on_premium_with_dap"
+          ]
+        },
+        "namespace": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": true,
+            "name": true,
+            "parent_id": true,
+            "path": true,
+            "plan": true,
+            "trial_ends_on": true
+          }
+        },
+        "access_token": true,
+        "add_on_name": true,
+        "comment": true,
+        "company_name": true,
+        "company_size": true,
+        "country": true,
+        "existing_plan": true,
+        "first_name": true,
+        "gitlab_com_trial": true,
+        "glm_content": true,
+        "glm_source": true,
+        "jtbd": true,
+        "last_name": true,
+        "namespace_name": true,
+        "opt_in": true,
+        "phone_number": true,
+        "preferred_language": true,
+        "product_interaction": true,
+        "provider": true,
+        "role": true,
+        "setup_for_company": true,
+        "skip_email_confirmation": true,
+        "state": true,
+        "uid": true,
+        "website_url": true,
+        "work_email": true
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": [
+        "integer",
+        "string"
+      ],
+      "minimum": 0,
+      "pattern": "^\\d+$"
+    }
+  }
+}

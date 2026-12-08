@@ -1,0 +1,30 @@
+# @feature_category: knowledge_graph
+query getOrbitDashboardGroups($first: Int = 50) {
+  orbit {
+    memberGroups(enabled: true, first: $first) {
+      nodes {
+        id
+        name
+        fullName
+        fullPath
+        avatarUrl
+        orbit {
+          enabled
+          enabledAt
+          indexing {
+            state
+            areas {
+              name
+              state
+            }
+            projects {
+              indexed
+              totalKnown
+              gaps
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+---
+name: read_workforce_sync
+description: Grants the ability to read the status of the workforce hierarchy sync
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - read_workforce_sync

@@ -1,0 +1,68 @@
+#import "~/graphql_shared/fragments/user.fragment.graphql"
+#import "~/work_items/graphql/award_emoji.fragment.graphql"
+
+fragment WorkItemNote on Note {
+  id
+  body
+  bodyHtml
+  system
+  internal
+  imported
+  systemNoteIconName
+  createdAt
+  lastEditedAt
+  url
+  authorIsContributor
+  maxAccessLevelOfAuthor
+  externalAuthor
+  lastEditedBy {
+    ...User
+    webPath
+  }
+  author {
+    ...User
+  }
+  awardEmoji {
+    nodes {
+      ...AwardEmojiFragment
+    }
+  }
+  userPermissions {
+    adminNote
+    awardEmoji
+  }
+  systemNoteMetadata {
+    id
+    descriptionDiffAvailable
+    descriptionVersion {
+      id
+      deleted
+      startVersionId @client
+    }
+  }
+  duoCreatedSession {
+    id
+  }
+  duoTriggeredSession {
+    id
+    agentName
+    statusName
+    failureCause @gl_introduced(version: "19.6.0")
+  }
+  agentPresence @gl_introduced(version: "19.5.0") {
+    sessionId
+    agentName
+    agentCatalogWebPath
+    triggerSource
+    user {
+      id
+      username
+      webPath
+    }
+    userPermissions {
+      readDuoWorkflow
+    }
+  }
+  agentSessionAction @gl_introduced(version: "19.7.0")
+  agentSessionFailureReason @gl_introduced(version: "19.7.0")
+}

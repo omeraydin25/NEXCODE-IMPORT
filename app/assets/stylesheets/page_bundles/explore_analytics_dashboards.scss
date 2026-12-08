@@ -1,0 +1,174 @@
+@import 'mixins_and_variables_and_functions';
+
+// The checkbox label is an inline-block, so with nowrap text it grows to the full name and
+// nothing inside it can truncate. Capping it at the checkbox's width lets the name shrink.
+.analytics-dashboards-picker-item-checkbox .custom-control-label {
+  @apply gl-max-w-full;
+}
+
+// Shared by the scope picker and the workforce unit picker. Each row draws its own chevron and
+// checkbox, so the listbox's built-in indicator and most of its padding are redundant. The
+// selectors repeat the listbox's own nesting to outrank its padding rules.
+// stylelint-disable gitlab/no-gl-class -- GlCollapsibleListbox offers no class hooks for its items, panel or list
+.analytics-dashboards-picker {
+  .gl-new-dropdown-item-check-icon {
+    display: none;
+  }
+
+  .gl-new-dropdown-item .gl-new-dropdown-item-content {
+    padding-inline: 0.25rem;
+
+    .gl-new-dropdown-item-text-wrapper {
+      padding-block: 0.25rem;
+    }
+  }
+
+  // 1.5x the listbox's 19.5rem default. Levels expand in place rather than into a second panel,
+  // so the default cap leaves too little room to see a few of them at once.
+  .gl-new-dropdown-inner {
+    max-height: 29.25rem;
+  }
+
+  // `fluid-width` sizes the panel to its rows, between 15.5rem and 28.5rem, so switching to the
+  // shorter search rows would visibly narrow it. Raising the floor holds the width steady.
+  .gl-new-dropdown-panel-fluid-width {
+    min-width: 28.5rem;
+  }
+}
+// stylelint-enable gitlab/no-gl-class
+
+// Below md the filters stack vertically and would cover most of a small
+// viewport when stuck, so the bar only sticks once it lays out as a row.
+@include media-breakpoint-up(md) {
+  .explore-analytics-dashboard {
+    .explore-dashboard-filters {
+      position: sticky;
+      top: $calc-application-header-height;
+      z-index: 1;
+      background-color: var(--gl-background-color-default);
+    }
+
+    // Chart tooltips are GlPopovers (z-index 1060) rendered inside the panels.
+    // Isolating the grid traps them in its own stacking context, so the bar's
+    // z-index: 1 paints over them without having to outrank modals (1050).
+    .grid-stack {
+      isolation: isolate;
+    }
+  }
+
+  .dashboard-theme-modern .explore-analytics-dashboard .explore-dashboard-filters {
+    background-color: color-mix(in srgb, var(--gl-background-color-default) 72%, transparent);
+    backdrop-filter: saturate(1.6) blur(16px);
+
+    @media (prefers-reduced-transparency: reduce) {
+      background-color: var(--gl-background-color-default);
+      backdrop-filter: none;
+    }
+  }
+
+  // Keyboard focus jumps and anchor scrolls align the target with the edge of
+  // the scrolling element, which the stuck bar covers. The paneled layout
+  // scrolls .panel-content-inner, and scroll padding only applies on the
+  // element that scrolls. 10rem clears the stuck view tabs and filter row, plus
+  // the focus ring. Guard on the dashboard class so routes that load this
+  // bundle without a sticky bar (the dashboards list) keep the default alignment.
+  // stylelint-disable-next-line gitlab/no-has -- only applies while the sticky dashboard layout is rendered
+  .panel-content-inner:has(.explore-analytics-dashboard) {
+    scroll-padding-top: 10rem;
+  }
+}
+
+// The dashboard page adds these hooks only when a dashboard's YAML names a theme and
+// `analytics_dashboard_themes` is on. The rest of the themed look is utility classes.
+// The tabs' nav wrapper draws a full-width line under the track. GlTabs sets the class itself.
+// stylelint-disable-next-line gitlab/no-gl-class -- GlTabs offers no prop for the wrapper class
+.explore-dashboard-pill-tabs .gl-tabs-wrapper {
+  @apply gl-border-b-0;
+}
+
+// GlTabs draws the selected underline with `::before`. The selected pill needs a selector.
+.explore-dashboard-pill-tab {
+  &::before {
+    display: none;
+  }
+
+  &.active {
+    @apply gl-bg-default;
+    @apply gl-text-default;
+
+    // GlTabs draws the focus ring with `box-shadow`, so the raised shadow would hide it.
+    &:not(:focus-visible) {
+      @apply gl-shadow-sm;
+    }
+  }
+}
+
+.explore-dashboard-soft-panel {
+  // Softens the panel border and the GLQL table lines inside, which all draw in this token.
+  // An alert's top border sets its own color, so it still shows.
+  --gl-border-color-default: var(--gl-border-color-subtle);
+  @include gl-prefers-reduced-motion-transition;
+  transition: border-color $gl-transition-duration-medium $gl-easing-out-cubic;
+
+  // Hover and keyboard focus darken only the panel's own border; its contents keep the soft lines.
+  &:hover,
+  &:focus-within {
+    --gl-border-color-default: var(--gl-border-color-strong);
+
+    > * {
+      --gl-border-color-default: var(--gl-border-color-subtle);
+    }
+  }
+
+  // GlDashboardPanel and GlSingleStat have no class hooks for the panel title or the stat unit.
+  [data-testid='panel-title-text'] {
+    @apply gl-font-semibold;
+    @apply gl-text-subtle;
+  }
+
+  [data-testid='unit'] {
+    @apply gl-font-normal;
+    @apply gl-text-subtle;
+  }
+}
+
+// The dashboard grid wraps each panel in a box that hides overflow, so a shadow on the panel itself
+// is clipped. Rounding and lifting the wrapper instead keeps the shadow whole. Section headers share
+// the grid, so only a wrapper holding a modern panel takes it.
+// stylelint-disable-next-line gitlab/no-has -- gridstack's wrapper has no class hook of its own
+.grid-stack-item > .grid-stack-item-content:has(.explore-dashboard-soft-panel) {
+  @apply gl-rounded-xl;
+  @include gl-prefers-reduced-motion-transition;
+  transition: box-shadow $gl-transition-duration-medium $gl-easing-out-cubic;
+
+  &:hover,
+  &:focus-within {
+    @apply gl-shadow-md;
+  }
+}
+
+// A thin ring of the brand orange and purple. The mask keeps the button's own fill showing.
+.duo-analyze-button {
+  position: relative;
+  box-shadow: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    // Reach over GlButton's border, so the ring sits on the outer edge and covers the border
+    // in every state and theme.
+    inset: -$gl-border-size-1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+      110deg,
+      var(--gl-color-brand-orange-02p),
+      var(--gl-color-brand-purple-01p),
+      var(--gl-color-brand-orange-01p)
+    );
+    mask:
+      linear-gradient(black, black) content-box exclude,
+      linear-gradient(black, black);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: security_comparison_completed_pipelines_only
+description: Only consider complete or manual target branch pipelines when looking for the security report comparison pipeline
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638089
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267630
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638593
+milestone: '19.6'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

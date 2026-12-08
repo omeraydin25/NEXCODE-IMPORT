@@ -1,0 +1,9 @@
+---
+name: cancel_offline_export
+description: Grants the ability to cancel offline transfer exports
+boundaries:
+  - user
+available_for:
+  - granular_access_token
+permissions:
+  - cancel_offline_export

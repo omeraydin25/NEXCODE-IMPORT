@@ -1,0 +1,22 @@
+---
+table: knowledge_graph_enabled_namespaces
+database: main
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_knowledge_graph_enabled_namespaces
+    consistency_checks:
+      - identifier: knowledge_graph_enabled_namespaces
+        columns:
+          - id
+          - root_namespace_id
+          - updated_at
+    dedup_by:
+      - id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - root_namespace_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id
+  - name: orbit

@@ -1,0 +1,11 @@
+---
+name: sidekiq_throttling_pgbouncer_evaluator
+description: Evaluate PgBouncer Sidekiq pool saturation and store a per-pool verdict
+  for Sidekiq throttling
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638594
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274950
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643050
+milestone: '19.7'
+group: group::security foundations
+type: ops
+default_enabled: false

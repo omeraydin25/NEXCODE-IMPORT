@@ -1,0 +1,5 @@
+---
+name: rebased_2026_promo
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274737
+milestone: '19.7'
+group: group::design system

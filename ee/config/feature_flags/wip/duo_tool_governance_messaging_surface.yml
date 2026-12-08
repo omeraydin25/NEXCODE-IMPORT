@@ -1,0 +1,11 @@
+---
+name: duo_tool_governance_messaging_surface
+description: Governs Slack assistant sessions with their own External surfaces for GitLab Duo
+  tool rule column instead of Cloud access
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24939
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273818
+rollout_issue_url:
+milestone: '19.7'
+group: group::ai control plane
+type: wip
+default_enabled: false

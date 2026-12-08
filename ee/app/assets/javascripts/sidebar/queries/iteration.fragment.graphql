@@ -1,0 +1,12 @@
+fragment IterationFragment on Iteration {
+  id
+  title
+  startDate
+  dueDate
+  webUrl
+  webPath
+  iterationCadence {
+    id
+    title
+  }
+}

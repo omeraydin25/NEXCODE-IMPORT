@@ -1,0 +1,8 @@
+# @feature_category: pipeline_composition
+query getLastCommitBranchQuery {
+  workBranches @client {
+    lastCommit {
+      name
+    }
+  }
+}

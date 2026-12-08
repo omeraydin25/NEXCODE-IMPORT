@@ -1,0 +1,11 @@
+---
+name: git_push_ref_limit_enforce
+description: Rejects a Git push that updates more refs than the max_refs_per_push
+  application setting; while disabled, such pushes are only logged
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636142
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271573
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641303
+milestone: '19.7'
+group: group::repository services
+type: gitlab_com_derisk
+default_enabled: false

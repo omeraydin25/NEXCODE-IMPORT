@@ -1,0 +1,10 @@
+---
+name: enforce_ai_duo_workflow_audit_event_ingest_user_limit
+description: Rejects Duo Workflow audit event ingest requests over the per-user rate limit
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636587
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277110
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644375
+milestone: '19.7'
+group: group::ai governance
+type: gitlab_com_derisk
+default_enabled: false

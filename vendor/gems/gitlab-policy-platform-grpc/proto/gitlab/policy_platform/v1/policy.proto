@@ -1,0 +1,189 @@
+// PROVISIONAL: written in GitLab Rails from policy-platform's
+// docs/specs/S02-policy-semantics.md. Field numbers are our own and annotations
+// (field_behavior, buf.validate) are omitted. Replace with upstream's file once
+// the platform publishes its policy.proto (store-and-read plan Step 1,
+// https://gitlab.com/gitlab-org/primitives/policy-platform/-/work_items/12).
+edition = "2023";
+
+package gitlab.policy_platform.v1;
+
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+
+option features.field_presence = IMPLICIT;
+option go_package = "gitlab.com/gitlab-org/primitives/policy-platform/gen/gitlab/policy_platform/v1;policyv1";
+
+service PolicyService {
+  rpc CreatePolicy(CreatePolicyRequest) returns (CreatePolicyResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc GetPolicy(GetPolicyRequest) returns (GetPolicyResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc ListPolicies(ListPoliciesRequest) returns (ListPoliciesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc UpdatePolicy(UpdatePolicyRequest) returns (UpdatePolicyResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc DeletePolicy(DeletePolicyRequest) returns (DeletePolicyResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc DeleteGroupPolicies(DeleteGroupPoliciesRequest) returns (DeleteGroupPoliciesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+enum Mode {
+  MODE_UNSPECIFIED = 0;
+  MODE_AUDIT = 1;
+  MODE_WARN = 2;
+  MODE_ENFORCE = 3;
+}
+
+enum LifecycleState {
+  LIFECYCLE_STATE_UNSPECIFIED = 0;
+  LIFECYCLE_STATE_ACTIVE = 1;
+  LIFECYCLE_STATE_DISABLED = 2;
+  LIFECYCLE_STATE_DELETED = 3;
+}
+
+enum MatchMode {
+  MATCH_MODE_UNSPECIFIED = 0;
+  MATCH_MODE_ALL = 1;
+  MATCH_MODE_ANY = 2;
+}
+
+message Policy {
+  string name = 1;
+  string display_name = 2;
+  string description = 3;
+  int64 owner_namespace_id = 4 [features.field_presence = EXPLICIT];
+  string trigger_key = 5;
+  Mode mode = 6;
+  LifecycleState lifecycle_state = 7;
+  repeated Rule rules = 8;
+  repeated Action actions = 9;
+  PolicyScope policy_scope = 10;
+  string scope_rego = 11;
+  repeated string scope_dimensions = 12;
+  string policy_rego = 13;
+  repeated ViolationDetail violation_details = 14;
+  int32 version = 15;
+  string etag = 16;
+  google.protobuf.Timestamp create_time = 17;
+  google.protobuf.Timestamp update_time = 18;
+  google.protobuf.Timestamp delete_time = 19;
+}
+
+message Rule {
+  oneof kind {
+    SettingValidation setting_validation = 1;
+    string custom = 2;
+  }
+}
+
+message SettingValidation {
+  string setting = 1;
+  oneof value {
+    bool bool_value = 2;
+    int64 int_value = 3;
+    string string_value = 4;
+  }
+}
+
+message Action {
+  string type = 1;
+  string message = 2;
+  repeated string roles = 3;
+}
+
+message PolicyScope {
+  MatchMode match_mode = 1;
+  repeated int64 compliance_frameworks = 2;
+  ProjectCriteria projects = 3;
+  Criteria groups = 4;
+  Criteria business_impact = 5;
+  Criteria application = 6;
+  Criteria business_unit = 7;
+  Criteria exposure = 8;
+}
+
+message Criteria {
+  repeated int64 including = 1;
+  repeated int64 excluding = 2;
+}
+
+message ProjectCriteria {
+  repeated int64 including = 1;
+  repeated int64 excluding = 2;
+  bool exclude_personal = 3;
+  bool exclude_archived = 4;
+}
+
+message ViolationDetail {
+  string path = 1;
+  string expected_json = 2;
+}
+
+message PolicyFilter {
+  repeated int64 owner_namespace_ids = 1;
+  repeated string trigger_keys = 2;
+  repeated LifecycleState lifecycle_states = 3;
+}
+
+message CreatePolicyRequest {
+  string parent = 1;
+  Policy policy = 2;
+  string request_id = 3;
+}
+
+message CreatePolicyResponse {
+  Policy policy = 1;
+}
+
+message GetPolicyRequest {
+  string name = 1;
+}
+
+message GetPolicyResponse {
+  Policy policy = 1;
+}
+
+message ListPoliciesRequest {
+  string parent = 1;
+  PolicyFilter filter = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListPoliciesResponse {
+  repeated Policy policies = 1;
+  string next_page_token = 2;
+}
+
+message UpdatePolicyRequest {
+  Policy policy = 1;
+  google.protobuf.FieldMask update_mask = 2;
+  repeated int64 current_owner_traversal_ids = 3;
+}
+
+message UpdatePolicyResponse {
+  Policy policy = 1;
+}
+
+message DeletePolicyRequest {
+  string name = 1;
+  string etag = 2;
+}
+
+message DeletePolicyResponse {}
+
+message DeleteGroupPoliciesRequest {
+  string parent = 1;
+  int64 namespace_id = 2;
+}
+
+message DeleteGroupPoliciesResponse {
+  int32 deleted_count = 1;
+}

@@ -1,0 +1,5 @@
+---
+name: artifact_registry_group_billing_anchor
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274416
+milestone: '19.7'
+group: group::container registry

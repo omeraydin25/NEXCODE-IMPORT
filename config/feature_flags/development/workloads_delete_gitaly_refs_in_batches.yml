@@ -1,0 +1,8 @@
+---
+name: workloads_delete_gitaly_refs_in_batches
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273415
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/641942
+milestone: '19.7'
+type: development
+group: group::gitaly
+default_enabled: false

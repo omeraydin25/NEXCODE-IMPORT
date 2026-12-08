@@ -1,0 +1,12 @@
+---
+name: geo_container_repository_report_tag_sync_failures
+description: Kill switch for failing a Geo container repository sync when syncing
+  a tag raises an error. When disabled, those errors are only logged and the sync
+  reports success.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/577445
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253800
+rollout_issue_url: # No rollout: This is an ops-flag
+milestone: '19.6'
+group: group::geo
+type: ops
+default_enabled: true

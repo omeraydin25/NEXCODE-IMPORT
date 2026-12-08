@@ -1,0 +1,10 @@
+---
+# Cop supports --autocorrect.
+Style/HashEachMethods:
+  Exclude:
+    - 'app/graphql/types/design_management/design_collection_copy_state_enum.rb'
+    - 'ee/app/services/elastic/process_bookkeeping_service.rb'
+    - 'ee/spec/services/package_metadata/sync_service_spec.rb'
+    - 'lib/gitlab/dependency_linker/podspec_json_linker.rb'
+    - 'lib/gitlab/repo_path.rb'
+    - 'tooling/danger/analytics_instrumentation.rb'

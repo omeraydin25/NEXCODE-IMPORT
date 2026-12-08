@@ -1,0 +1,19 @@
+# @feature_category: security_testing_configuration
+query SecurityScanProfileVariables($scanType: SecurityScanProfileType!) {
+  securityScanProfileVariables(scanType: $scanType) {
+    key
+    envVar
+    inputName @gl_introduced(version: "19.7.0")
+    ciKeyword @gl_introduced(version: "19.7.0")
+    label @gl_introduced(version: "19.6.0")
+    description @gl_introduced(version: "19.6.0")
+    valueType @gl_introduced(version: "19.6.0")
+    placeholder @gl_introduced(version: "19.6.0")
+    min @gl_introduced(version: "19.6.0")
+    max @gl_introduced(version: "19.6.0")
+    options @gl_introduced(version: "19.6.0") {
+      value
+      text
+    }
+  }
+}

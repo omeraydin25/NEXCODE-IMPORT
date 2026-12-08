@@ -1,0 +1,10 @@
+---
+name: cells_claims_report_missing_organization
+description: Report Cells claims whose organization_key resolves to nil
+feature_issue_url: https://gitlab.com/gitlab-com/gl-infra/tenant-scale/cells-infrastructure/team/-/work_items/1058
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277049
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639714
+milestone: '19.7'
+group: group::cells infrastructure
+type: ops
+default_enabled: false

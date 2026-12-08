@@ -1,0 +1,10 @@
+---
+name: ai_tool_call_policy_matched
+description: A tool call by an external agent or GitLab Duo Agent Platform matched an AI tool call policy
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/634683
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272022
+feature_category: ai_governance
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Project]

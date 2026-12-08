@@ -1,0 +1,9 @@
+---
+migration_job_name: BackfillAiGovernanceSettingsOnProjectSettings
+description: Copies project_settings.ai_audit_events_storage_enabled into the AI Governance settings, so projects that store AI audit events keep AI Governance
+feature_category: ai_governance
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278064
+milestone: '19.7'
+queued_migration_version: 20261204165039
+gitlab_schema: gitlab_main_org
+finalized_by: # version of the migration that finalized this BBM

@@ -1,0 +1,85 @@
+# @feature_category: compliance_management
+#import "~/graphql_shared/fragments/user.fragment.graphql"
+#import "./fragments/compliance_violation_note.fragment.graphql"
+
+query getComplianceViolation($id: ComplianceManagementProjectsComplianceViolationID!) {
+  projectComplianceViolation(id: $id) {
+    id
+    status
+    createdAt
+    complianceControl {
+      id
+      name
+      complianceRequirement {
+        id
+        name
+        framework {
+          id
+          color
+          default
+          name
+          description
+        }
+      }
+    }
+    issues {
+      nodes {
+        id
+        iid
+        reference
+        referencePath: reference(full: true)
+        state
+        title
+        webPath
+      }
+    }
+    project {
+      id
+      nameWithNamespace
+      fullPath
+      webPath
+    }
+    auditEvent {
+      id
+      createdAt
+      eventName
+      targetId
+      targetType
+      details
+      ipAddress
+      entityPath
+      entityId
+      entityType
+      author {
+        id
+        name
+      }
+      project {
+        id
+        name
+        fullPath
+        webUrl
+      }
+      group {
+        id
+        name
+        fullPath
+        webUrl
+      }
+      user {
+        id
+        name
+      }
+    }
+    discussions {
+      nodes {
+        id
+        notes {
+          nodes {
+            ...ComplianceViolationNote
+          }
+        }
+      }
+    }
+  }
+}

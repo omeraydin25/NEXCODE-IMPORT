@@ -1,0 +1,10 @@
+# @feature_category: dependency_management
+query getGroupComponents($name: String, $fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    components(name: $name) {
+      id
+      name
+    }
+  }
+}

@@ -1,0 +1,11 @@
+---
+name: dap_web_search_unavailable_hint
+description: Show the web search toggle in Agentic Chat turned off, with a note on who can
+  allow it, when web search is not allowed for the group or instance.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/20480
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273250
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641940
+milestone: '19.7'
+group: group::duo chat
+type: gitlab_com_derisk
+default_enabled: false

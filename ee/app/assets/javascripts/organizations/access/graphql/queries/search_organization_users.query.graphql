@@ -1,0 +1,21 @@
+# @feature_category: organization
+query searchOrganizationAccessUsers(
+  $organizationId: OrganizationsOrganizationID!
+  $search: String
+  $first: Int!
+) {
+  organization(id: $organizationId) {
+    id
+    organizationUsers(search: $search, first: $first) {
+      nodes {
+        id
+        user {
+          id
+          name
+          username
+          avatarUrl
+        }
+      }
+    }
+  }
+}

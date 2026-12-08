@@ -1,0 +1,16 @@
+#import "./admin_group.fragment.graphql"
+
+# @feature_category: knowledge_graph
+query getOrbitAdminExcludedGroups($first: Int!, $after: String) {
+  orbit {
+    excludedGroups(first: $first, after: $after) {
+      nodes {
+        ...OrbitAdminGroup
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}

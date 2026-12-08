@@ -1,0 +1,10 @@
+---
+name: wiki_vue_pages
+description: Render the wiki Pages, Templates, and History lists with Vue
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640307
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273867
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644097
+milestone: '19.7'
+group: group::planner intelligence
+type: wip
+default_enabled: false

@@ -1,0 +1,1808 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe ApplicationSetting, feature_category: :settings do # rubocop:disable RSpec/SpecFilePathFormat -- split from application_setting_spec.rb by topic
+  subject(:setting) { described_class.create_from_defaults }
+
+  describe 'validations' do
+    let(:http)  { 'http://example.com' }
+    let(:https) { 'https://example.com' }
+    let(:ftp)   { 'ftp://example.com' }
+    let(:javascript) { 'javascript:alert(window.opener.document.location)' }
+
+    let_it_be(:valid_prometheus_alert_db_indicators_settings) do
+      {
+        prometheus_api_url: 'Prometheus URL',
+        apdex_sli_query: {
+          main: 'Apdex SLI query main',
+          ci: 'Apdex SLI query ci'
+        },
+        apdex_slo: {
+          main: 0.99,
+          ci: 0.98
+        },
+        wal_rate_sli_query: {
+          main: 'WAL rate query main',
+          ci: 'WAL rate query ci'
+        },
+        wal_rate_slo: {
+          main: 7000,
+          ci: 7000
+        },
+        pgbouncer_saturation_sli_query: {
+          main: { gitlabhq_production_sidekiq_urgent: 'PgBouncer saturation query main' }
+        },
+        pgbouncer_saturation_slo: {
+          main: { gitlabhq_production_sidekiq_urgent: 0.95 }
+        },
+        pgbouncer_saturation_recovery_slo: {
+          main: { gitlabhq_production_sidekiq_urgent: 0.9 }
+        }
+      }
+    end
+
+    it { is_expected.to allow_value(nil).for(:home_page_url) }
+    it { is_expected.to allow_value(http).for(:home_page_url) }
+    it { is_expected.to allow_value(https).for(:home_page_url) }
+    it { is_expected.not_to allow_value(ftp).for(:home_page_url) }
+
+    it { is_expected.to allow_value(nil).for(:after_sign_out_path) }
+    it { is_expected.to allow_value(http).for(:after_sign_out_path) }
+    it { is_expected.to allow_value(https).for(:after_sign_out_path) }
+    it { is_expected.not_to allow_value(ftp).for(:after_sign_out_path) }
+
+    it { is_expected.to allow_value("dev.gitlab.com").for(:commit_email_hostname) }
+    it { is_expected.not_to allow_value("@dev.gitlab").for(:commit_email_hostname) }
+
+    it { is_expected.to allow_value("myemail@gitlab.com").for(:lets_encrypt_notification_email) }
+    it { is_expected.to allow_value(nil).for(:lets_encrypt_notification_email) }
+    it { is_expected.not_to allow_value("notanemail").for(:lets_encrypt_notification_email) }
+    it { is_expected.not_to allow_value("myemail@example.com").for(:lets_encrypt_notification_email) }
+    it { is_expected.to allow_value("myemail@test.example.com").for(:lets_encrypt_notification_email) }
+
+    it { is_expected.to allow_value(['192.168.1.1'] * 1_000).for(:outbound_local_requests_whitelist) }
+    it { is_expected.not_to allow_value(['192.168.1.1'] * 1_001).for(:outbound_local_requests_whitelist) }
+    it { is_expected.to allow_value(['1' * 255]).for(:outbound_local_requests_whitelist) }
+    it { is_expected.not_to allow_value(['1' * 256]).for(:outbound_local_requests_whitelist) }
+    it { is_expected.not_to allow_value(['ğitlab.com']).for(:outbound_local_requests_whitelist) }
+    it { is_expected.to allow_value(['xn--itlab-j1a.com']).for(:outbound_local_requests_whitelist) }
+    it { is_expected.not_to allow_value(['<h1></h1>']).for(:outbound_local_requests_whitelist) }
+    it { is_expected.to allow_value(['gitlab.com']).for(:outbound_local_requests_whitelist) }
+    it { is_expected.not_to allow_value(nil).for(:outbound_local_requests_whitelist) }
+    it { is_expected.to allow_value([]).for(:outbound_local_requests_whitelist) }
+
+    it { is_expected.to allow_value(nil).for(:static_objects_external_storage_url) }
+    it { is_expected.to allow_value(http).for(:static_objects_external_storage_url) }
+    it { is_expected.to allow_value(https).for(:static_objects_external_storage_url) }
+    it { is_expected.to allow_value(['/example'] * 100).for(:protected_paths) }
+    it { is_expected.not_to allow_value(['/example'] * 101).for(:protected_paths) }
+    it { is_expected.not_to allow_value(nil).for(:protected_paths) }
+    it { is_expected.to allow_value([]).for(:protected_paths) }
+    it { is_expected.to allow_value(['/example'] * 100).for(:protected_paths_for_get_request) }
+    it { is_expected.not_to allow_value(['/example'] * 101).for(:protected_paths_for_get_request) }
+    it { is_expected.not_to allow_value(nil).for(:protected_paths_for_get_request) }
+    it { is_expected.to allow_value([]).for(:protected_paths_for_get_request) }
+
+    it 'validates wiki_page_max_content_bytes is an integer not less than 1KB' do
+      is_expected.to validate_numericality_of(:wiki_page_max_content_bytes)
+        .only_integer.is_greater_than_or_equal_to(1024)
+    end
+
+    it { is_expected.to validate_presence_of(:max_pages_size) }
+
+    it 'ensures max_pages_size is an integer greater than 0 (or equal to 0 to indicate unlimited/maximum)' do
+      is_expected.to validate_numericality_of(:max_pages_size).only_integer.is_greater_than_or_equal_to(0)
+                       .is_less_than(::Gitlab::Pages::MAX_SIZE / 1.megabyte)
+    end
+
+    it { is_expected.not_to allow_value(7).for(:minimum_password_length) }
+    it { is_expected.not_to allow_value(129).for(:minimum_password_length) }
+    it { is_expected.not_to allow_value(nil).for(:minimum_password_length) }
+    it { is_expected.not_to allow_value('abc').for(:minimum_password_length) }
+    it { is_expected.to allow_value(10).for(:minimum_password_length) }
+
+    it { is_expected.not_to allow_value(false).for(:hashed_storage_enabled) }
+
+    it { is_expected.to allow_value('default' => 0).for(:repository_storages_weighted) }
+    it { is_expected.to allow_value('default' => 50).for(:repository_storages_weighted) }
+    it { is_expected.to allow_value('default' => 100).for(:repository_storages_weighted) }
+    it { is_expected.to allow_value('default' => '90').for(:repository_storages_weighted) }
+    it { is_expected.to allow_value('default' => nil).for(:repository_storages_weighted) }
+
+    it 'rejects negative repository storage weights' do
+      is_expected.not_to allow_value('default' => -1).for(:repository_storages_weighted)
+        .with_message("value for 'default' must be between 0 and 100")
+    end
+
+    it 'rejects repository storage weights over 100' do
+      is_expected.not_to allow_value('default' => 101).for(:repository_storages_weighted)
+        .with_message("value for 'default' must be between 0 and 100")
+    end
+
+    it 'rejects repository storage weights with invalid keys' do
+      is_expected.not_to allow_value('default' => 100,
+        shouldntexist: 50).for(:repository_storages_weighted).with_message("can't include: shouldntexist")
+    end
+
+    def many_usernames(num = 100)
+      Array.new(num) { |i| "username#{i}" }
+    end
+
+    it { is_expected.to allow_value(many_usernames(100)).for(:notes_create_limit_allowlist) }
+    it { is_expected.not_to allow_value(many_usernames(101)).for(:notes_create_limit_allowlist) }
+    it { is_expected.not_to allow_value(nil).for(:notes_create_limit_allowlist) }
+    it { is_expected.to allow_value([]).for(:notes_create_limit_allowlist) }
+
+    it { is_expected.to allow_value(many_usernames(100)).for(:users_get_by_id_limit_allowlist) }
+    it { is_expected.not_to allow_value(many_usernames(101)).for(:users_get_by_id_limit_allowlist) }
+    it { is_expected.not_to allow_value(nil).for(:users_get_by_id_limit_allowlist) }
+    it { is_expected.to allow_value([]).for(:users_get_by_id_limit_allowlist) }
+
+    it { is_expected.to allow_value(many_usernames(100)).for(:search_rate_limit_allowlist) }
+    it { is_expected.not_to allow_value(many_usernames(101)).for(:search_rate_limit_allowlist) }
+    it { is_expected.not_to allow_value(nil).for(:search_rate_limit_allowlist) }
+    it { is_expected.to allow_value([]).for(:search_rate_limit_allowlist) }
+
+    it { is_expected.to allow_value('all_tiers').for(:whats_new_variant) }
+    it { is_expected.to allow_value('current_tier').for(:whats_new_variant) }
+    it { is_expected.to allow_value('disabled').for(:whats_new_variant) }
+    it { is_expected.not_to allow_value(nil).for(:whats_new_variant) }
+
+    it { is_expected.to allow_value('http://example.com/').for(:public_runner_releases_url) }
+    it { is_expected.not_to allow_value(nil).for(:public_runner_releases_url) }
+
+    it { is_expected.not_to allow_value(['']).for(:valid_runner_registrars) }
+    it { is_expected.not_to allow_value(['OBVIOUSLY_WRONG']).for(:valid_runner_registrars) }
+    it { is_expected.not_to allow_value(%w[project project]).for(:valid_runner_registrars) }
+    it { is_expected.not_to allow_value([nil]).for(:valid_runner_registrars) }
+    it { is_expected.not_to allow_value(nil).for(:valid_runner_registrars) }
+    it { is_expected.to allow_value([]).for(:valid_runner_registrars) }
+    it { is_expected.to allow_value(%w[project group]).for(:valid_runner_registrars) }
+
+    it { is_expected.to allow_value(http).for(:jira_connect_proxy_url) }
+    it { is_expected.to allow_value(https).for(:jira_connect_proxy_url) }
+
+    it { is_expected.to allow_value(http).for(:jira_connect_additional_audience_url) }
+    it { is_expected.to allow_value(https).for(:jira_connect_additional_audience_url) }
+
+    it { is_expected.to allow_value(nil).for(:jira_forge_app_id) }
+    it { is_expected.to allow_value('').for(:jira_forge_app_id) }
+
+    it 'allows a valid Forge app ARI' do
+      valid_ari = 'ari:cloud:ecosystem::app/77334c21-3dd0-474f-a53f-28b4eeee5a71'
+
+      is_expected.to allow_value(valid_ari).for(:jira_forge_app_id)
+    end
+
+    it { is_expected.not_to allow_value('not-an-ari').for(:jira_forge_app_id) }
+    it { is_expected.not_to allow_value('ari:cloud:ecosystem::app/too-short').for(:jira_forge_app_id) }
+    it { is_expected.not_to allow_value("ari:cloud:ecosystem::app/#{'a' * 300}").for(:jira_forge_app_id) }
+
+    describe 'jira_connect_domain_allowlist' do
+      it { is_expected.to allow_value([]).for(:jira_connect_domain_allowlist) }
+
+      it 'allows valid domain names' do
+        expect(setting).to be_valid
+        setting.jira_connect_domain_allowlist = %w[test.atlassian.net example.com]
+
+        expect(setting).to be_valid
+      end
+
+      it 'normalizes entries on assignment' do
+        setting.jira_connect_domain_allowlist = ['HTTPS://Test.Atlassian.net:443/', 'example.com/']
+        setting.valid?
+
+        expect(setting.jira_connect_domain_allowlist)
+          .to contain_exactly('test.atlassian.net', 'example.com')
+      end
+
+      it 'rejects invalid domain names' do
+        setting.jira_connect_domain_allowlist = ['not a domain']
+
+        expect(setting).not_to be_valid
+        expect(setting.errors[:jira_connect_domain_allowlist]).to include(
+          "'not a domain' is not a valid domain name"
+        )
+      end
+
+      it 'rejects entries that are not host names' do
+        setting.jira_connect_domain_allowlist = ['.', '-', 'a..b']
+
+        expect(setting).not_to be_valid
+        expect(setting.errors[:jira_connect_domain_allowlist].size).to eq(3)
+      end
+
+      it 'exposes and persists the raw newline-separated list' do
+        setting.jira_connect_domain_allowlist_raw = "test.atlassian.net\nexample.com\n"
+        setting.save!
+
+        expect(setting.jira_connect_domain_allowlist).to contain_exactly('test.atlassian.net', 'example.com')
+        expect(setting.reload.jira_connect_domain_allowlist_raw).to eq("example.com\ntest.atlassian.net")
+      end
+    end
+
+    # These have no jsonb_accessor default, so GET serialises them as null and a
+    # replayed PUT must not be rejected by the integrations schema.
+    %i[jira_connect_additional_audience_url jira_forge_app_id].each do |attribute|
+      it "keeps the integrations schema valid when #{attribute} is nil" do
+        setting.public_send(:"#{attribute}=", nil)
+
+        expect(setting).to be_valid
+        expect(setting.integrations).to include(attribute.to_s => nil)
+      end
+    end
+
+    it 'reports the integrations schema error once' do
+      setting.integrations = setting.integrations.merge('jira_forge_app_id' => 123)
+
+      expect(setting).not_to be_valid
+      expect(setting.errors[:integrations]).to contain_exactly('must be a valid json schema')
+    end
+
+    it { is_expected.not_to allow_value(apdex_slo: '10').for(:prometheus_alert_db_indicators_settings) }
+    it { is_expected.to allow_value(nil).for(:prometheus_alert_db_indicators_settings) }
+
+    it 'rejects malformed PgBouncer saturation settings', :aggregate_failures do
+      [
+        { pgbouncer_saturation_sli_query: { main: { "pool\nother" => 'query' } } },
+        { pgbouncer_saturation_sli_query: { main: { 'Pool' => 'query' } } },
+        { pgbouncer_saturation_sli_query: { main: { pool: 1 } } },
+        { pgbouncer_saturation_slo: { main: { pool: 1.5 } } },
+        { pgbouncer_saturation_recovery_slo: { main: { pool: '0.9' } } }
+      ].each do |settings|
+        is_expected.not_to allow_value(settings).for(:prometheus_alert_db_indicators_settings)
+      end
+    end
+
+    it 'accepts valid prometheus alert db indicators settings' do
+      is_expected.to allow_value(valid_prometheus_alert_db_indicators_settings)
+        .for(:prometheus_alert_db_indicators_settings)
+    end
+
+    it { is_expected.to allow_value(true).for(:silent_admin_exports_enabled) }
+    it { is_expected.to allow_value(false).for(:silent_admin_exports_enabled) }
+
+    it { is_expected.to allow_value(true).for(:offline_transfer_exports_enabled) }
+    it { is_expected.to allow_value(false).for(:offline_transfer_exports_enabled) }
+
+    it { is_expected.to allow_value(true).for(:offline_transfer_imports_enabled) }
+    it { is_expected.to allow_value(false).for(:offline_transfer_imports_enabled) }
+
+    it { is_expected.to allow_values([true, false]).for(:enforce_ci_inbound_job_token_scope_enabled) }
+    it { is_expected.not_to allow_value(nil).for(:enforce_ci_inbound_job_token_scope_enabled) }
+
+    it { is_expected.to allow_values([true, false]).for(:package_registry_allow_anyone_to_pull_option) }
+    it { is_expected.not_to allow_value(nil).for(:package_registry_allow_anyone_to_pull_option) }
+
+    it { is_expected.to allow_values([true, false]).for(:npm_package_requests_forwarding) }
+    it { is_expected.to allow_values([true, false]).for(:lock_npm_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:npm_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:lock_npm_package_requests_forwarding) }
+
+    it { is_expected.to allow_values([true, false]).for(:maven_package_requests_forwarding) }
+    it { is_expected.to allow_values([true, false]).for(:lock_maven_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:maven_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:lock_maven_package_requests_forwarding) }
+
+    it { is_expected.to allow_values([true, false]).for(:pypi_package_requests_forwarding) }
+    it { is_expected.to allow_values([true, false]).for(:lock_pypi_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:pypi_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:lock_pypi_package_requests_forwarding) }
+
+    it { is_expected.to allow_values([true, false]).for(:rubygems_package_requests_forwarding) }
+    it { is_expected.to allow_values([true, false]).for(:lock_rubygems_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:rubygems_package_requests_forwarding) }
+    it { is_expected.not_to allow_value(nil).for(:lock_rubygems_package_requests_forwarding) }
+
+    it { is_expected.to allow_values([true, false]).for(:pages_unique_domain_default_enabled) }
+    it { is_expected.not_to allow_value(nil).for(:pages_unique_domain_default_enabled) }
+
+    it { is_expected.to allow_values([true, false]).for(:terraform_state_encryption_enabled) }
+
+    it { is_expected.to allow_values([true, false]).for(:require_sha_for_merge) }
+    it { is_expected.to allow_values([true, false]).for(:lock_require_sha_for_merge) }
+    it { is_expected.not_to allow_value(nil).for(:require_sha_for_merge) }
+    it { is_expected.not_to allow_value(nil).for(:lock_require_sha_for_merge) }
+
+    describe 'logging field version validations' do
+      let(:setting) { build(:application_setting, logging_field_schema_version: 0) }
+
+      it 'rejects schema_version not in LOGGING_FIELD_SCHEMA_VERSIONS' do
+        setting.logging_field_schema_version = 99
+        expect(setting).not_to be_valid
+        expect(setting.errors[:logging_field_schema_version]).to be_present
+      end
+
+      it 'rejects dual_emit_target not in LOGGING_FIELD_SCHEMA_VERSIONS unless nil' do
+        setting.logging_field_dual_emit_target = 99
+        expect(setting).not_to be_valid
+        expect(setting.errors[:logging_field_dual_emit_target]).to be_present
+      end
+
+      it 'allows dual_emit_target of nil' do
+        setting.logging_field_dual_emit_target = nil
+        expect(setting).to be_valid
+      end
+
+      it 'rejects dual_emit_target equal to schema_version' do
+        setting.logging_field_schema_version = 1
+        setting.logging_field_dual_emit_target = 1
+        expect(setting).not_to be_valid
+        expect(setting.errors[:logging_field_dual_emit_target]).to be_present
+      end
+
+      it 'rejects dual_emit_target less than schema_version' do
+        setting.logging_field_schema_version = 2
+        setting.logging_field_dual_emit_target = 1
+        expect(setting).not_to be_valid
+        expect(setting.errors[:logging_field_schema_version]).to be_present
+      end
+
+      it 'rejects dual_emit_target equal to zero' do
+        setting.logging_field_dual_emit_target = 0
+        expect(setting).not_to be_valid
+        expect(setting.errors[:logging_field_dual_emit_target]).to be_present
+      end
+
+      it 'accepts dual_emit_target strictly greater than schema_version' do
+        setting.logging_field_schema_version = 0
+        setting.logging_field_dual_emit_target = 1
+        expect(setting).to be_valid
+      end
+
+      context 'when persisted' do
+        before do
+          setting.save!
+        end
+
+        it 'rejects downgrading schema_version' do
+          setting.update!(logging_field_schema_version: 1)
+          setting.logging_field_schema_version = 0
+          expect(setting).not_to be_valid
+          expect(setting.errors[:logging_field_schema_version]).to be_present
+        end
+
+        it 'allows upgrading schema_version' do
+          setting.logging_field_schema_version = 1
+          expect(setting).to be_valid
+        end
+      end
+    end
+
+    context 'for validating the group_settings jsonb_column`s atrributes' do
+      it { is_expected.to allow_values([true, false]).for(:top_level_group_creation_enabled) }
+
+      it 'accepts a transitive_sharing_cutoff_at time' do
+        setting.transitive_sharing_cutoff_at = Time.current
+
+        expect(setting).to be_valid
+      end
+    end
+
+    context 'for project defaults' do
+      it 'accepts boolean values and rejects other values', :aggregate_failures do
+        expect(setting).to allow_values(true, false).for(:default_remove_source_branch_after_merge)
+        expect(setting).not_to allow_value(nil).for(:default_remove_source_branch_after_merge)
+      end
+    end
+
+    it { is_expected.not_to allow_value(nil).for(:math_rendering_limits_enabled) }
+
+    context 'with pipeline retention limits' do
+      it 'allows only integers' do
+        is_expected.to validate_numericality_of(:ci_delete_pipelines_in_seconds_limit)
+          .only_integer.is_greater_than_or_equal_to(1.day)
+      end
+
+      it { is_expected.not_to allow_value(nil).for(:ci_delete_pipelines_in_seconds_limit) }
+
+      describe '#ci_delete_pipelines_in_seconds_limit_human_readable=' do
+        it 'propagates values' do
+          expect { setting.ci_delete_pipelines_in_seconds_limit_human_readable = '1 month' }
+            .to change { setting.ci_delete_pipelines_in_seconds_limit }.to eq(ChronicDuration.parse('1 month'))
+        end
+      end
+    end
+
+    context 'when deactivate_dormant_users is enabled' do
+      before do
+        stub_application_setting(deactivate_dormant_users: true)
+      end
+
+      it { is_expected.not_to allow_value(nil).for(:deactivate_dormant_users_period) }
+      it { is_expected.to allow_value(90).for(:deactivate_dormant_users_period) }
+      it { is_expected.to allow_value(365).for(:deactivate_dormant_users_period) }
+      it { is_expected.not_to allow_value(89).for(:deactivate_dormant_users_period) }
+    end
+
+    context 'for help_page_documentation_base_url validations' do
+      it { is_expected.to allow_value(nil).for(:help_page_documentation_base_url) }
+      it { is_expected.to allow_value('https://docs.gitlab.com').for(:help_page_documentation_base_url) }
+      it { is_expected.to allow_value('http://127.0.0.1').for(:help_page_documentation_base_url) }
+      it { is_expected.not_to allow_value('docs.gitlab.com').for(:help_page_documentation_base_url) }
+
+      context 'when url length validation' do
+        let(:value) { 'http://'.ljust(length, 'A') }
+
+        context 'when value string length is 255 characters' do
+          let(:length) { 255 }
+
+          it 'allows the value' do
+            is_expected.to allow_value(value).for(:help_page_documentation_base_url)
+          end
+        end
+
+        context 'when value string length exceeds 255 characters' do
+          let(:length) { 256 }
+
+          it 'does not allow the value' do
+            is_expected.not_to allow_value(value)
+                                 .for(:help_page_documentation_base_url)
+                                 .with_message('is too long (maximum is 255 characters)')
+          end
+        end
+      end
+    end
+
+    context 'for grafana_url validations' do
+      before do
+        setting.instance_variable_set(:@parsed_grafana_url, nil)
+      end
+
+      it { is_expected.to allow_value(http).for(:grafana_url) }
+      it { is_expected.to allow_value(https).for(:grafana_url) }
+      it { is_expected.not_to allow_value(ftp).for(:grafana_url) }
+      it { is_expected.not_to allow_value(javascript).for(:grafana_url) }
+      it { is_expected.to allow_value('/-/grafana').for(:grafana_url) }
+      it { is_expected.to allow_value('http://localhost:9000').for(:grafana_url) }
+
+      context 'when local URLs are not allowed in system hooks' do
+        before do
+          stub_application_setting(allow_local_requests_from_system_hooks: false)
+        end
+
+        it { is_expected.not_to allow_value('http://localhost:9000').for(:grafana_url) }
+        it { is_expected.not_to allow_value('http://localhost:9000').for(:jira_connect_proxy_url) }
+        it { is_expected.not_to allow_value('http://localhost:9000').for(:jira_connect_additional_audience_url) }
+      end
+
+      context 'with invalid grafana URL' do
+        it 'adds an error' do
+          setting.grafana_url = " #{http}"
+          expect(setting.save).to be false
+
+          expect(setting.errors[:grafana_url]).to eq(
+            [
+              'must be a valid relative or absolute URL. ' \
+                'Please check your Grafana URL setting in ' \
+                'Admin area > Settings > Metrics and profiling > Metrics - Grafana'
+            ])
+        end
+      end
+
+      context 'with blocked grafana URL' do
+        it 'adds an error' do
+          setting.grafana_url = javascript
+          expect(setting.save).to be false
+
+          expect(setting.errors[:grafana_url]).to eq(
+            [
+              'is blocked: Only allowed schemes are http, https. Please check your ' \
+                'Grafana URL setting in ' \
+                'Admin area > Settings > Metrics and profiling > Metrics - Grafana'
+            ])
+        end
+      end
+    end
+
+    describe 'default_search_scope validations' do
+      it 'allows blank value' do
+        setting.default_search_scope = ''
+
+        expect(setting).to be_valid
+      end
+
+      it 'allows system default' do
+        setting.default_search_scope = described_class::SEARCH_SCOPE_SYSTEM_DEFAULT
+
+        expect(setting).to be_valid
+      end
+
+      it 'allows valid scopes' do
+        %w[projects groups blobs work_items merge_requests wiki_blobs commits notes milestones users
+          snippet_titles].each do |scope|
+          setting.default_search_scope = scope
+
+          expect(setting).to be_valid, "expected #{scope} to be valid"
+        end
+      end
+
+      it 'rejects invalid scopes' do
+        setting.default_search_scope = 'invalid_scope'
+
+        expect(setting).not_to be_valid
+        expect(setting.errors[:default_search_scope]).to be_present
+        expect(setting.errors[:default_search_scope].first).to include('invalid scope selected')
+      end
+    end
+
+    describe 'default_branch_name validations' do
+      context "when javascript tags get sanitized properly" do
+        it "gets sanitized properly" do
+          setting.update!(default_branch_name: "hello<script>alert(1)</script>")
+
+          expect(setting.default_branch_name).to eq('hello')
+        end
+      end
+    end
+
+    describe 'spam_check_endpoint' do
+      context 'when spam_check_endpoint is enabled' do
+        before do
+          setting.spam_check_endpoint_enabled = true
+        end
+
+        it { is_expected.to allow_value('grpc://example.org/spam_check').for(:spam_check_endpoint_url) }
+        it { is_expected.to allow_value('tls://example.org/spam_check').for(:spam_check_endpoint_url) }
+        it { is_expected.not_to allow_value('https://example.org/spam_check').for(:spam_check_endpoint_url) }
+        it { is_expected.not_to allow_value('nonsense').for(:spam_check_endpoint_url) }
+        it { is_expected.not_to allow_value(nil).for(:spam_check_endpoint_url) }
+        it { is_expected.not_to allow_value('').for(:spam_check_endpoint_url) }
+      end
+
+      context 'when spam_check_endpoint is NOT enabled' do
+        before do
+          setting.spam_check_endpoint_enabled = false
+        end
+
+        it { is_expected.to allow_value('grpc://example.org/spam_check').for(:spam_check_endpoint_url) }
+        it { is_expected.to allow_value('tls://example.org/spam_check').for(:spam_check_endpoint_url) }
+        it { is_expected.not_to allow_value('https://example.org/spam_check').for(:spam_check_endpoint_url) }
+        it { is_expected.not_to allow_value('nonsense').for(:spam_check_endpoint_url) }
+        it { is_expected.to allow_value(nil).for(:spam_check_endpoint_url) }
+        it { is_expected.to allow_value('').for(:spam_check_endpoint_url) }
+      end
+    end
+
+    describe 'snowplow settings', :do_not_stub_snowplow_by_default do
+      context 'when snowplow is enabled' do
+        before do
+          setting.snowplow_enabled = true
+        end
+
+        it { is_expected.not_to allow_value(nil).for(:snowplow_collector_hostname) }
+        it { is_expected.to allow_value("snowplow.gitlab.com").for(:snowplow_collector_hostname) }
+        it { is_expected.to allow_value("db-snowplow.gitlab.com").for(:snowplow_database_collector_hostname) }
+
+        it 'rejects snowplow database collector hostnames that exceed maximum length' do
+          is_expected.not_to allow_value("#{'a' * 256}db-snowplow.gitlab.com")
+            .for(:snowplow_database_collector_hostname)
+        end
+
+        it { is_expected.not_to allow_value('/example').for(:snowplow_collector_hostname) }
+      end
+
+      context 'when snowplow is not enabled' do
+        it { is_expected.to allow_value(nil).for(:snowplow_collector_hostname) }
+        it { is_expected.to allow_value(nil).for(:snowplow_database_collector_hostname) }
+      end
+    end
+
+    context 'when mailgun_events_enabled is enabled' do
+      before do
+        setting.mailgun_events_enabled = true
+      end
+
+      it { is_expected.to validate_presence_of(:mailgun_signing_key) }
+      it { is_expected.to validate_length_of(:mailgun_signing_key).is_at_most(255) }
+    end
+
+    context 'when mailgun_events_enabled is not enabled' do
+      it { is_expected.not_to validate_presence_of(:mailgun_signing_key) }
+    end
+
+    describe 'sidekiq_timezone_override' do
+      it { is_expected.to validate_length_of(:sidekiq_timezone_override).is_at_most(255) }
+      it { is_expected.to allow_value(nil).for(:sidekiq_timezone_override) }
+      it { is_expected.to allow_value('').for(:sidekiq_timezone_override) }
+      it { is_expected.to allow_value('America/Chicago').for(:sidekiq_timezone_override) }
+      it { is_expected.to allow_value('UTC').for(:sidekiq_timezone_override) }
+      it { is_expected.not_to allow_value('Not/AZone').for(:sidekiq_timezone_override) }
+      it { is_expected.not_to allow_value('Pacific Time (US & Canada)').for(:sidekiq_timezone_override) }
+    end
+
+    context "when user accepted let's encrypt terms of service" do
+      it 'requires notification email when accepting terms' do
+        expect do
+          setting.update!(lets_encrypt_terms_of_service_accepted: true)
+        end.to raise_error(ActiveRecord::RecordInvalid,
+          "Validation failed: Lets encrypt notification email can't be blank")
+      end
+
+      it 'does not allow nil email' do
+        setting.lets_encrypt_terms_of_service_accepted = true
+        expect(setting).not_to allow_value(nil).for(:lets_encrypt_notification_email)
+      end
+    end
+
+    describe 'EKS integration' do
+      before do
+        setting.eks_integration_enabled = eks_enabled
+      end
+
+      context 'when integration is disabled' do
+        let(:eks_enabled) { false }
+
+        it { is_expected.to allow_value(nil).for(:eks_account_id) }
+        it { is_expected.to allow_value(nil).for(:eks_access_key_id) }
+        it { is_expected.to allow_value(nil).for(:eks_secret_access_key) }
+      end
+
+      context 'when integration is enabled' do
+        let(:eks_enabled) { true }
+
+        it { is_expected.to allow_value('123456789012').for(:eks_account_id) }
+        it { is_expected.not_to allow_value(nil).for(:eks_account_id) }
+        it { is_expected.not_to allow_value('123').for(:eks_account_id) }
+        it { is_expected.not_to allow_value('12345678901a').for(:eks_account_id) }
+
+        it { is_expected.to allow_value('access-key-id-12').for(:eks_access_key_id) }
+        it { is_expected.not_to allow_value('a' * 129).for(:eks_access_key_id) }
+        it { is_expected.not_to allow_value('short-key').for(:eks_access_key_id) }
+        it { is_expected.to allow_value(nil).for(:eks_access_key_id) }
+
+        it { is_expected.to allow_value('secret-access-key').for(:eks_secret_access_key) }
+        it { is_expected.to allow_value(nil).for(:eks_secret_access_key) }
+      end
+
+      context 'when access key is specified' do
+        let(:eks_enabled) { true }
+
+        before do
+          setting.eks_access_key_id = '123456789012'
+        end
+
+        it { is_expected.to allow_value('secret-access-key').for(:eks_secret_access_key) }
+        it { is_expected.not_to allow_value(nil).for(:eks_secret_access_key) }
+      end
+    end
+
+    describe 'GitLab for Slack app settings' do
+      before do
+        setting.slack_app_enabled = slack_app_enabled
+      end
+
+      context 'when GitLab for Slack app is disabled' do
+        let(:slack_app_enabled) { false }
+
+        it { is_expected.to allow_value(nil).for(:slack_app_id) }
+        it { is_expected.to allow_value(nil).for(:slack_app_secret) }
+        it { is_expected.to allow_value(nil).for(:slack_app_signing_secret) }
+        it { is_expected.to allow_value(nil).for(:slack_app_verification_token) }
+      end
+
+      context 'when GitLab for Slack app is enabled' do
+        let(:slack_app_enabled) { true }
+
+        it { is_expected.to allow_value('123456789a').for(:slack_app_id) }
+        it { is_expected.not_to allow_value(nil).for(:slack_app_id) }
+
+        it { is_expected.to allow_value('secret').for(:slack_app_secret) }
+        it { is_expected.not_to allow_value(nil).for(:slack_app_secret) }
+
+        it { is_expected.to allow_value('signing-secret').for(:slack_app_signing_secret) }
+        it { is_expected.not_to allow_value(nil).for(:slack_app_signing_secret) }
+
+        it { is_expected.to allow_value('token').for(:slack_app_verification_token) }
+        it { is_expected.not_to allow_value(nil).for(:slack_app_verification_token) }
+      end
+    end
+
+    describe 'import_sources' do
+      let(:invalid_import_sources) { ['gitlab_built_in_project_template'] }
+      let(:valid_import_sources) { Gitlab::ImportSources.values - invalid_import_sources }
+
+      it { is_expected.to allow_value(valid_import_sources).for(:import_sources) }
+      it { is_expected.not_to allow_value(invalid_import_sources).for(:import_sources) }
+
+      it 'coerces a nil column value to an empty array' do
+        setting.update_column(:import_sources, nil)
+
+        expect(setting.reload.import_sources).to eq([])
+      end
+    end
+
+    describe 'default_artifacts_expire_in' do
+      it 'sets an error if it cannot parse' do
+        expect do
+          setting.update!(default_artifacts_expire_in: 'a')
+        end.to raise_error(ActiveRecord::RecordInvalid,
+          "Validation failed: Default artifacts expire in is not a correct duration")
+
+        expect_invalid
+      end
+
+      it 'sets an error if it is blank' do
+        expect do
+          setting.update!(default_artifacts_expire_in: ' ')
+        end.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Default artifacts expire in can't be blank")
+
+        expect_invalid
+      end
+
+      it 'sets the value if it is valid' do
+        setting.update!(default_artifacts_expire_in: '30 days')
+
+        expect(setting).to be_valid
+        expect(setting.default_artifacts_expire_in).to eq('30 days')
+      end
+
+      it 'sets the value if it is 0' do
+        setting.update!(default_artifacts_expire_in: '0')
+
+        expect(setting).to be_valid
+        expect(setting.default_artifacts_expire_in).to eq('0')
+      end
+
+      def expect_invalid
+        expect(setting).to be_invalid
+        expect(setting.errors.messages)
+          .to have_key(:default_artifacts_expire_in)
+      end
+    end
+
+    it 'validates ipv6_rate_limit_prefix_length is an integer from 48 to 128' do
+      is_expected.to validate_numericality_of(:ipv6_rate_limit_prefix_length)
+        .only_integer.is_greater_than_or_equal_to(48).is_less_than_or_equal_to(128)
+    end
+
+    it 'validates deletion_adjourned_period' do
+      is_expected.to validate_numericality_of(:deletion_adjourned_period)
+        .is_greater_than(0).is_less_than_or_equal_to(90)
+    end
+
+    it 'validates ci_max_caches_per_job is a positive integer' do
+      is_expected.to validate_numericality_of(:ci_max_caches_per_job)
+        .only_integer
+        .is_greater_than(0)
+    end
+
+    it 'validates ci_max_runner_managers_per_runner is a non-negative integer' do
+      is_expected.to validate_numericality_of(:ci_max_runner_managers_per_runner)
+        .only_integer
+        .is_greater_than_or_equal_to(0)
+    end
+
+    it 'validates ci_runner_manager_creation_ceiling is a non-negative integer' do
+      is_expected.to validate_numericality_of(:ci_runner_manager_creation_ceiling)
+        .only_integer
+        .is_greater_than_or_equal_to(0)
+    end
+
+    it 'validates ci_runner_manager_cap_deletions_per_run is a positive integer' do
+      is_expected.to validate_numericality_of(:ci_runner_manager_cap_deletions_per_run)
+        .only_integer
+        .is_greater_than(0)
+    end
+
+    it 'validates release_evidence_max_size_bytes is a non-negative integer' do
+      is_expected.to validate_numericality_of(:release_evidence_max_size_bytes)
+        .only_integer
+        .is_greater_than_or_equal_to(0)
+    end
+
+    it 'validates ci_runner_manager_cap_cleanup_backlog_limit is a positive integer' do
+      is_expected.to validate_numericality_of(:ci_runner_manager_cap_cleanup_backlog_limit)
+        .only_integer
+        .is_greater_than(0)
+    end
+
+    it 'validates ci_stale_runner_managers_cleanup_deletions_per_run is a positive integer' do
+      is_expected.to validate_numericality_of(:ci_stale_runner_managers_cleanup_deletions_per_run)
+        .only_integer
+        .is_greater_than(0)
+    end
+
+    it 'validates ci_stale_runner_managers_cleanup_backlog_limit is a positive integer' do
+      is_expected.to validate_numericality_of(:ci_stale_runner_managers_cleanup_backlog_limit)
+        .only_integer
+        .is_greater_than(0)
+    end
+
+    it 'validates local_markdown_version is an integer between 0 and 65535' do
+      is_expected.to validate_numericality_of(:local_markdown_version)
+        .only_integer
+        .is_greater_than_or_equal_to(0)
+        .is_less_than(65536)
+    end
+
+    it 'validates archive_builds_in_seconds is at least 1 day' do
+      is_expected.to validate_numericality_of(:archive_builds_in_seconds)
+        .only_integer
+        .is_greater_than_or_equal_to(1.day.seconds.to_i)
+        .with_message('must be at least 1 day')
+    end
+
+    describe 'usage_ping_enabled setting' do
+      shared_examples 'usage ping enabled' do
+        it 'properly reflects enabled status' do
+          expect(setting.usage_ping_enabled).to be(true)
+          expect(setting.usage_ping_enabled?).to be(true)
+        end
+      end
+
+      shared_examples 'usage ping disabled' do
+        it 'properly reflects disabled status' do
+          expect(setting.usage_ping_enabled).to be(false)
+          expect(setting.usage_ping_enabled?).to be(false)
+        end
+      end
+
+      context 'when setting is in database' do
+        context 'with usage_ping_enabled disabled' do
+          before do
+            setting.update!(usage_ping_enabled: false)
+          end
+
+          it_behaves_like 'usage ping disabled'
+        end
+
+        context 'with usage_ping_enabled enabled' do
+          before do
+            setting.update!(usage_ping_enabled: true)
+          end
+
+          it_behaves_like 'usage ping enabled'
+        end
+      end
+
+      context 'when setting is in GitLab config' do
+        context 'with usage_ping_enabled disabled' do
+          before do
+            allow(Settings.gitlab).to receive(:usage_ping_enabled).and_return(false)
+          end
+
+          it_behaves_like 'usage ping disabled'
+        end
+
+        context 'with usage_ping_enabled enabled' do
+          before do
+            allow(Settings.gitlab).to receive(:usage_ping_enabled).and_return(true)
+          end
+
+          it_behaves_like 'usage ping enabled'
+        end
+      end
+
+      context 'when setting in database false and setting in GitLab config true' do
+        before do
+          setting.update!(usage_ping_enabled: false)
+          allow(Settings.gitlab).to receive(:usage_ping_enabled).and_return(true)
+        end
+
+        it_behaves_like 'usage ping disabled'
+      end
+
+      context 'when setting database true and setting in GitLab config false' do
+        before do
+          setting.update!(usage_ping_enabled: true)
+          allow(Settings.gitlab).to receive(:usage_ping_enabled).and_return(false)
+        end
+
+        it_behaves_like 'usage ping disabled'
+      end
+
+      context 'when setting database true and setting in GitLab config true' do
+        before do
+          setting.update!(usage_ping_enabled: true)
+          allow(Settings.gitlab).to receive(:usage_ping_enabled).and_return(true)
+        end
+
+        it_behaves_like 'usage ping enabled'
+      end
+    end
+
+    describe 'usage_ping_generation_enabled setting' do
+      shared_examples 'usage ping generation enabled' do
+        it 'properly reflects generation enabled status' do
+          expect(setting.usage_ping_generation_enabled).to be(true)
+          expect(setting.usage_ping_generation_enabled?).to be(true)
+        end
+      end
+
+      shared_examples 'usage ping generation disabled' do
+        it 'properly reflects generation disabled status' do
+          expect(setting.usage_ping_generation_enabled).to be(false)
+          expect(setting.usage_ping_generation_enabled?).to be(false)
+        end
+      end
+
+      context 'when usage_ping_enabled is true' do
+        before do
+          allow(setting).to receive(:usage_ping_enabled?).and_return(true)
+        end
+
+        context 'with usage_ping_generation_enabled disabled in database' do
+          before do
+            setting.update!(usage_ping_generation_enabled: false)
+          end
+
+          it_behaves_like 'usage ping generation enabled'
+        end
+
+        context 'with usage_ping_generation_enabled enabled in database' do
+          before do
+            setting.update!(usage_ping_generation_enabled: true)
+          end
+
+          it_behaves_like 'usage ping generation enabled'
+        end
+      end
+
+      context 'when usage_ping_enabled is false' do
+        before do
+          allow(setting).to receive(:usage_ping_enabled?).and_return(false)
+        end
+
+        context 'with usage_ping_generation_enabled disabled in database' do
+          before do
+            setting.update!(usage_ping_generation_enabled: false)
+          end
+
+          it_behaves_like 'usage ping generation disabled'
+        end
+
+        context 'with usage_ping_generation_enabled enabled in database' do
+          before do
+            setting.update!(usage_ping_generation_enabled: true)
+          end
+
+          it_behaves_like 'usage ping generation enabled'
+        end
+      end
+    end
+
+    describe '#repository_storages_with_default_weight' do
+      context 'with no extra storage set-up in the config file', fips_mode: false do
+        it 'keeps existing key restrictions' do
+          expect(setting.repository_storages_with_default_weight).to eq({ 'default' => 100 })
+        end
+      end
+
+      context 'with extra storage set-up in the config file', fips_mode: false do
+        before do
+          stub_storage_settings({ 'default' => {}, 'custom' => {} })
+        end
+
+        it 'keeps existing key restrictions' do
+          expect(setting.repository_storages_with_default_weight).to eq({ 'default' => 100, 'custom' => 0 })
+        end
+      end
+    end
+
+    describe 'setting validated as `addressable_url` configured with external URI' do
+      before do
+        # Use any property that has the `addressable_url` validation.
+        setting.help_page_documentation_base_url = 'http://example.com'
+      end
+
+      it 'is valid by default' do
+        expect(setting).to be_valid
+      end
+
+      it 'is invalid when unpersisted `deny_all_requests_except_allowed` property is true' do
+        setting.deny_all_requests_except_allowed = true
+
+        expect(setting).not_to be_valid
+      end
+    end
+
+    context 'with key restrictions' do
+      it 'does not allow all key types to be disabled' do
+        Gitlab::SSHPublicKey.supported_types.each do |type|
+          setting["#{type}_key_restriction"] = described_class::FORBIDDEN_KEY_VALUE
+        end
+
+        expect(setting).not_to be_valid
+        expect(setting.errors.messages).to have_key(:allowed_key_types)
+      end
+
+      where(:type) do
+        Gitlab::SSHPublicKey.supported_types
+      end
+
+      with_them do
+        let(:field) { :"#{type}_key_restriction" }
+
+        shared_examples 'key validations' do
+          it { is_expected.to validate_presence_of(field) }
+          it { is_expected.to allow_value(*KeyRestrictionValidator.supported_key_restrictions(type)).for(field) }
+          it { is_expected.not_to allow_value(128).for(field) }
+        end
+      end
+    end
+
+    it_behaves_like 'an object with email-formatted attributes', :abuse_notification_email do
+      subject { setting }
+    end
+
+    context 'for auto_devops_domain setting' do
+      context 'when auto_devops_enabled? is true' do
+        before do
+          setting.update!(auto_devops_enabled: true)
+        end
+
+        it 'can be blank' do
+          setting.update!(auto_devops_domain: '')
+
+          expect(setting).to be_valid
+        end
+
+        context 'with a valid value' do
+          before do
+            setting.update!(auto_devops_domain: 'domain.com')
+          end
+
+          it 'is valid' do
+            expect(setting).to be_valid
+          end
+        end
+
+        context 'with an invalid value' do
+          it 'raises a validation error on update' do
+            expect do
+              setting.update!(auto_devops_domain: 'definitelynotahostname')
+            end.to raise_error(ActiveRecord::RecordInvalid,
+              "Validation failed: Auto devops domain is not a fully qualified domain name")
+          end
+
+          it 'is invalid' do
+            setting.auto_devops_domain = 'definitelynotahostname'
+            expect(setting).to be_invalid
+          end
+        end
+      end
+    end
+
+    context 'when gitaly timeouts' do
+      it "validates that the default_timeout is lower than the max_request_duration" do
+        is_expected.to validate_numericality_of(:gitaly_timeout_default)
+          .is_less_than_or_equal_to(Settings.gitlab.max_request_duration_seconds)
+      end
+
+      [:gitaly_timeout_default, :gitaly_timeout_medium, :gitaly_timeout_fast].each do |timeout_name|
+        specify do
+          is_expected.to validate_presence_of(timeout_name)
+          is_expected.to validate_numericality_of(timeout_name).only_integer
+            .is_greater_than_or_equal_to(0)
+        end
+      end
+
+      [:gitaly_timeout_medium, :gitaly_timeout_fast].each do |timeout_name|
+        it "validates that #{timeout_name} is lower than timeout_default" do
+          setting[:gitaly_timeout_default] = 50
+          setting[timeout_name] = 100
+
+          expect(setting).to be_invalid
+        end
+      end
+
+      it 'accepts all timeouts equal' do
+        setting.gitaly_timeout_default = 0
+        setting.gitaly_timeout_medium = 0
+        setting.gitaly_timeout_fast = 0
+
+        expect(setting).to be_valid
+      end
+
+      it 'accepts timeouts in descending order' do
+        setting.gitaly_timeout_default = 50
+        setting.gitaly_timeout_medium = 30
+        setting.gitaly_timeout_fast = 20
+
+        expect(setting).to be_valid
+      end
+
+      it 'rejects timeouts in ascending order' do
+        setting.gitaly_timeout_default = 20
+        setting.gitaly_timeout_medium = 30
+        setting.gitaly_timeout_fast = 50
+
+        expect(setting).to be_invalid
+      end
+
+      it 'rejects medium timeout larger than default' do
+        setting.gitaly_timeout_default = 30
+        setting.gitaly_timeout_medium = 50
+        setting.gitaly_timeout_fast = 20
+
+        expect(setting).to be_invalid
+      end
+
+      it 'rejects medium timeout smaller than fast' do
+        setting.gitaly_timeout_default = 30
+        setting.gitaly_timeout_medium = 15
+        setting.gitaly_timeout_fast = 20
+
+        expect(setting).to be_invalid
+      end
+
+      it 'does not prevent from saving when gitaly timeouts were previously invalid' do
+        setting.update_column(:gitaly_timeout_default, Settings.gitlab.max_request_duration_seconds + 1)
+
+        expect(setting.reload).to be_valid
+      end
+    end
+
+    describe 'iframe_rendering_allowlist' do
+      it 'accepts known embed providers' do
+        setting.iframe_rendering_allowlist = %w[youtube figma]
+
+        expect(setting).to be_valid
+      end
+
+      it 'rejects unknown embed providers' do
+        setting.iframe_rendering_allowlist = %w[youtube unknown]
+
+        expect(setting).to be_invalid
+        expect(setting.errors[:iframe_rendering_allowlist])
+          .to contain_exactly("'unknown' is not a known embed provider")
+      end
+
+      context 'when the allowlist already contains an unknown embed provider' do
+        before do
+          setting.update_column(:iframe_rendering_allowlist, %w[youtube unknown])
+          setting.reload
+        end
+
+        it 'does not prevent saving other settings' do
+          setting.home_page_url = 'https://example.com'
+
+          expect(setting).to be_valid
+        end
+
+        it 'rejects keeping the unknown embed provider when the allowlist changes' do
+          setting.iframe_rendering_allowlist = %w[figma unknown]
+
+          expect(setting).to be_invalid
+        end
+
+        it 'accepts removing the unknown embed provider' do
+          setting.iframe_rendering_allowlist = %w[youtube]
+
+          expect(setting).to be_valid
+        end
+      end
+    end
+
+    describe 'enforcing terms' do
+      it 'requires the terms to present when enforcing users to accept' do
+        setting.enforce_terms = true
+
+        expect(setting).to be_invalid
+      end
+
+      it 'is valid when terms are created' do
+        create(:term)
+        setting.enforce_terms = true
+
+        expect(setting).to be_valid
+      end
+    end
+
+    describe 'when external authorization service is enabled' do
+      before do
+        setting.external_authorization_service_enabled = true
+      end
+
+      it { is_expected.not_to allow_value('not a URL').for(:external_authorization_service_url) }
+      it { is_expected.to allow_value('https://example.com').for(:external_authorization_service_url) }
+      it { is_expected.to allow_value('').for(:external_authorization_service_url) }
+      it { is_expected.not_to allow_value(nil).for(:external_authorization_service_default_label) }
+      it { is_expected.not_to allow_value(11).for(:external_authorization_service_timeout) }
+      it { is_expected.not_to allow_value(0).for(:external_authorization_service_timeout) }
+      it { is_expected.not_to allow_value('not a certificate').for(:external_auth_client_cert) }
+      it { is_expected.to allow_value('').for(:external_auth_client_cert) }
+      it { is_expected.to allow_value('').for(:external_auth_client_key) }
+
+      context 'when setting a valid client certificate for external authorization' do
+        let(:certificate_data) { File.read('spec/fixtures/passphrase_x509_certificate.crt') }
+
+        before do
+          setting.external_auth_client_cert = certificate_data
+        end
+
+        it 'requires a valid client key when a certificate is set' do
+          expect(setting).not_to allow_value('fefefe').for(:external_auth_client_key)
+        end
+
+        it 'requires a matching certificate' do
+          other_private_key = File.read('spec/fixtures/x509_certificate_pk.key')
+
+          expect(setting).not_to allow_value(other_private_key).for(:external_auth_client_key)
+        end
+
+        it 'the credentials are valid when the private key can be read and matches the certificate' do
+          tls_attributes = [:external_auth_client_key_pass,
+            :external_auth_client_key,
+            :external_auth_client_cert]
+          setting.external_auth_client_key = File.read('spec/fixtures/passphrase_x509_certificate_pk.key')
+          setting.external_auth_client_key_pass = '5iveL!fe'
+
+          setting.validate
+
+          expect(setting.errors).not_to include(*tls_attributes)
+        end
+      end
+    end
+
+    context 'with asset proxy settings' do
+      before do
+        setting.asset_proxy_enabled = true
+      end
+
+      describe '#asset_proxy_url' do
+        it { is_expected.not_to allow_value('').for(:asset_proxy_url) }
+        it { is_expected.to allow_value(http).for(:asset_proxy_url) }
+        it { is_expected.to allow_value(https).for(:asset_proxy_url) }
+        it { is_expected.not_to allow_value(ftp).for(:asset_proxy_url) }
+
+        it 'is not required when asset proxy is disabled' do
+          setting.asset_proxy_enabled = false
+          setting.asset_proxy_url = ''
+
+          expect(setting).to be_valid
+        end
+      end
+
+      describe '#asset_proxy_secret_key' do
+        it { is_expected.not_to allow_value('').for(:asset_proxy_secret_key) }
+        it { is_expected.to allow_value('anything').for(:asset_proxy_secret_key) }
+
+        it 'is not required when asset proxy is disabled' do
+          setting.asset_proxy_enabled = false
+          setting.asset_proxy_secret_key = ''
+
+          expect(setting).to be_valid
+        end
+
+        context 'with asset_proxy_url set' do
+          before do
+            setting.asset_proxy_url = 'https://example.com'
+          end
+
+          it_behaves_like 'encrypted attribute being migrated to the new encryption framework',
+            :asset_proxy_secret_key do
+            let(:record) { setting }
+          end
+        end
+      end
+
+      describe '#asset_proxy_whitelist' do
+        context 'when given an Array' do
+          it 'sets the domains and adds current running host' do
+            setting.asset_proxy_whitelist = ['example.com', 'assets.example.com']
+            expect(setting.asset_proxy_whitelist).to eq(['example.com', 'assets.example.com', 'localhost'])
+          end
+        end
+
+        context 'when given a String' do
+          it 'sets multiple domains with spaces' do
+            setting.asset_proxy_whitelist = 'example.com *.example.com'
+            expect(setting.asset_proxy_whitelist).to eq(['example.com', '*.example.com', 'localhost'])
+          end
+
+          it 'sets multiple domains with newlines and a space' do
+            setting.asset_proxy_whitelist = "example.com\n *.example.com"
+            expect(setting.asset_proxy_whitelist).to eq(['example.com', '*.example.com', 'localhost'])
+          end
+
+          it 'sets multiple domains with commas' do
+            setting.asset_proxy_whitelist = "example.com, *.example.com"
+            expect(setting.asset_proxy_whitelist).to eq(['example.com', '*.example.com', 'localhost'])
+          end
+        end
+      end
+
+      describe '#asset_proxy_allowlist' do
+        context 'when given an Array' do
+          it 'sets the domains and adds current running host' do
+            setting.asset_proxy_allowlist = ['example.com', 'assets.example.com']
+            expect(setting.asset_proxy_allowlist).to eq(['example.com', 'assets.example.com', 'localhost'])
+          end
+        end
+
+        context 'when given a String' do
+          it 'sets multiple domains with spaces' do
+            setting.asset_proxy_allowlist = 'example.com *.example.com'
+            expect(setting.asset_proxy_allowlist).to eq(['example.com', '*.example.com', 'localhost'])
+          end
+
+          it 'sets multiple domains with newlines and a space' do
+            setting.asset_proxy_allowlist = "example.com\n *.example.com"
+            expect(setting.asset_proxy_allowlist).to eq(['example.com', '*.example.com', 'localhost'])
+          end
+
+          it 'sets multiple domains with commas' do
+            setting.asset_proxy_allowlist = "example.com, *.example.com"
+            expect(setting.asset_proxy_allowlist).to eq(['example.com', '*.example.com', 'localhost'])
+          end
+        end
+      end
+
+      describe '#ci_jwt_signing_key' do
+        it { is_expected.not_to allow_value('').for(:ci_jwt_signing_key) }
+        it { is_expected.not_to allow_value('invalid RSA key').for(:ci_jwt_signing_key) }
+        it { is_expected.to allow_value(nil).for(:ci_jwt_signing_key) }
+        it { is_expected.to allow_value(OpenSSL::PKey::RSA.new(1024).to_pem).for(:ci_jwt_signing_key) }
+
+        it 'is encrypted' do
+          setting.ci_jwt_signing_key = OpenSSL::PKey::RSA.new(1024).to_pem
+
+          aggregate_failures do
+            expect(setting.encrypted_ci_jwt_signing_key).to be_present
+            expect(setting.encrypted_ci_jwt_signing_key_iv).to be_present
+            expect(setting.encrypted_ci_jwt_signing_key).not_to eq(setting.ci_jwt_signing_key)
+          end
+        end
+      end
+
+      describe '#ci_job_token_signing_key', :do_not_stub_ci_job_token_signing_key do
+        it { is_expected.not_to allow_value('').for(:ci_job_token_signing_key) }
+        it { is_expected.not_to allow_value('invalid RSA key').for(:ci_job_token_signing_key) }
+        it { is_expected.to allow_value(nil).for(:ci_job_token_signing_key) }
+        it { is_expected.to allow_value(OpenSSL::PKey::RSA.new(1024).to_pem).for(:ci_job_token_signing_key) }
+
+        it 'is encrypted' do
+          setting.ci_job_token_signing_key = OpenSSL::PKey::RSA.new(1024).to_pem
+
+          aggregate_failures do
+            expect(setting.encrypted_ci_job_token_signing_key).to be_present
+            expect(setting.encrypted_ci_job_token_signing_key_iv).to be_present
+            expect(setting.encrypted_ci_job_token_signing_key).not_to eq(setting.ci_job_token_signing_key)
+          end
+        end
+      end
+
+      describe '#customers_dot_jwt_signing_key' do
+        it { is_expected.not_to allow_value('').for(:customers_dot_jwt_signing_key) }
+        it { is_expected.not_to allow_value('invalid RSA key').for(:customers_dot_jwt_signing_key) }
+        it { is_expected.to allow_value(nil).for(:customers_dot_jwt_signing_key) }
+        it { is_expected.to allow_value(OpenSSL::PKey::RSA.new(1024).to_pem).for(:customers_dot_jwt_signing_key) }
+
+        it 'is encrypted' do
+          setting.customers_dot_jwt_signing_key = OpenSSL::PKey::RSA.new(1024).to_pem
+
+          aggregate_failures do
+            expect(setting.encrypted_customers_dot_jwt_signing_key).to be_present
+            expect(setting.encrypted_customers_dot_jwt_signing_key_iv).to be_present
+            expect(setting.encrypted_customers_dot_jwt_signing_key).not_to eq(setting.customers_dot_jwt_signing_key)
+          end
+        end
+      end
+
+      describe '#cloud_license_auth_token' do
+        it { is_expected.to allow_value(nil).for(:cloud_license_auth_token) }
+
+        it 'is encrypted' do
+          setting.cloud_license_auth_token = 'token-from-customers-dot'
+
+          aggregate_failures do
+            expect(setting.encrypted_cloud_license_auth_token).to be_present
+            expect(setting.encrypted_cloud_license_auth_token_iv).to be_present
+            expect(setting.encrypted_cloud_license_auth_token).not_to eq(setting.cloud_license_auth_token)
+          end
+        end
+      end
+    end
+
+    context 'for static objects external storage' do
+      context 'when URL is set' do
+        before do
+          setting.static_objects_external_storage_url = http
+        end
+
+        it { is_expected.not_to allow_value(nil).for(:static_objects_external_storage_auth_token) }
+      end
+    end
+
+    context 'with sourcegraph settings' do
+      it 'is invalid if sourcegraph is enabled and no url is provided' do
+        allow(setting).to receive(:sourcegraph_enabled).and_return(true)
+
+        expect(setting.sourcegraph_url).to be_nil
+        is_expected.to be_invalid
+      end
+    end
+
+    context 'with ona settings' do
+      it 'is invalid if ona is enabled and no url is provided' do
+        allow(setting).to receive_messages(gitpod_enabled: true, gitpod_url: nil)
+
+        is_expected.to be_invalid
+      end
+
+      it 'is invalid if ona is enabled and an empty url is provided' do
+        allow(setting).to receive_messages(gitpod_enabled: true, gitpod_url: '')
+
+        is_expected.to be_invalid
+      end
+
+      it 'is invalid if ona is enabled and an invalid url is provided' do
+        allow(setting).to receive_messages(gitpod_enabled: true, gitpod_url: 'javascript:alert("test")//')
+
+        is_expected.to be_invalid
+      end
+    end
+
+    describe 'diagrams.net settings' do
+      context 'when diagrams.net is enabled' do
+        before do
+          setting.diagramsnet_enabled = true
+        end
+
+        it { is_expected.not_to allow_value(nil).for(:diagramsnet_url) }
+        it { is_expected.to allow_value("https://embed.diagrams.net").for(:diagramsnet_url) }
+        it { is_expected.not_to allow_value('not a URL').for(:diagramsnet_url) }
+      end
+
+      context 'when diagrams.net is not enabled' do
+        before do
+          setting.diagramsnet_enabled = false
+        end
+
+        it { is_expected.to allow_value(nil).for(:diagramsnet_url) }
+      end
+    end
+
+    context 'with sidekiq job limiter settings' do
+      it 'has the right defaults', :aggregate_failures do
+        expect(setting.sidekiq_job_limiter_mode).to eq('compress')
+        expect(setting.sidekiq_job_limiter_compression_threshold_bytes)
+          .to eq(Gitlab::SidekiqMiddleware::SizeLimiter::Validator::DEFAULT_COMPRESSION_THRESHOLD_BYTES)
+        expect(setting.sidekiq_job_limiter_limit_bytes)
+          .to eq(Gitlab::SidekiqMiddleware::SizeLimiter::Validator::DEFAULT_SIZE_LIMIT)
+      end
+
+      it { is_expected.to allow_value('track').for(:sidekiq_job_limiter_mode) }
+    end
+
+    context 'with prometheus settings' do
+      it 'validates metrics_method_call_threshold' do
+        allow(setting).to receive(:prometheus_metrics_enabled).and_return(true)
+
+        is_expected.to validate_numericality_of(:metrics_method_call_threshold).is_greater_than_or_equal_to(0)
+      end
+    end
+
+    context 'with error tracking settings' do
+      context 'with error tracking disabled' do
+        before do
+          setting.error_tracking_enabled = false
+        end
+
+        it { is_expected.to allow_value(nil).for(:error_tracking_api_url) }
+      end
+
+      context 'with error tracking enabled' do
+        before do
+          setting.error_tracking_enabled = true
+        end
+
+        it { is_expected.to allow_value(http).for(:error_tracking_api_url) }
+        it { is_expected.to allow_value(https).for(:error_tracking_api_url) }
+        it { is_expected.not_to allow_value(ftp).for(:error_tracking_api_url) }
+        it { is_expected.to validate_presence_of(:error_tracking_api_url) }
+      end
+    end
+
+    context 'for default_preferred_language' do
+      it { is_expected.to allow_value(*Gitlab::I18n.available_locales).for(:default_preferred_language) }
+      it { is_expected.not_to allow_value(nil, '', 'invalid_locale').for(:default_preferred_language) }
+    end
+
+    context 'for default_syntax_highlighting_theme' do
+      it { is_expected.to allow_value(*Gitlab::ColorSchemes.valid_ids).for(:default_syntax_highlighting_theme) }
+
+      it 'rejects invalid values for default syntax highlighting theme' do
+        is_expected.not_to allow_value(nil, 0,
+          Gitlab::ColorSchemes.available_schemes.size + 1).for(:default_syntax_highlighting_theme)
+      end
+    end
+
+    context 'for default_dark_syntax_highlighting_theme' do
+      it { is_expected.to allow_value(*Gitlab::ColorSchemes.valid_ids).for(:default_dark_syntax_highlighting_theme) }
+
+      it 'rejects invalid values for default dark syntax highlighting theme' do
+        is_expected.not_to allow_value(nil, 0,
+          Gitlab::ColorSchemes.available_schemes.size + 1).for(:default_dark_syntax_highlighting_theme)
+      end
+    end
+
+    context 'for auto_accept_awarded_achievements' do
+      it { is_expected.to allow_value({ auto_accept_awarded_achievements: true }).for(:default_profile_preferences) }
+      it { is_expected.to allow_value({ auto_accept_awarded_achievements: false }).for(:default_profile_preferences) }
+
+      it 'does not allow a non-boolean value' do
+        is_expected.not_to allow_value({ auto_accept_awarded_achievements: 'true' }).for(:default_profile_preferences)
+      end
+    end
+
+    context 'for default_branch_protections_defaults validations' do
+      let(:charset) { [*'a'..'z'] + [*0..9] }
+      let(:value) { Array.new(byte_size) { charset.sample }.join }
+
+      context 'when json is more than 1kb' do
+        let(:byte_size) { 1.1.kilobytes }
+
+        it { is_expected.not_to allow_value({ name: value }).for(:default_branch_protection_defaults) }
+      end
+
+      context 'when json less than 1kb' do
+        let(:byte_size) { 0.5.kilobytes }
+
+        it { is_expected.to allow_value({ name: value }).for(:default_branch_protection_defaults) }
+      end
+    end
+
+    context 'for default_project_visibility, default_group_visibility and restricted_visibility_levels validations' do
+      before do
+        setting.restricted_visibility_levels = [10]
+      end
+
+      it { is_expected.not_to allow_value(10).for(:default_group_visibility) }
+      it { is_expected.not_to allow_value(10).for(:default_project_visibility) }
+      it { is_expected.to allow_value(20).for(:default_group_visibility) }
+      it { is_expected.to allow_value(20).for(:default_project_visibility) }
+
+      it 'sets error messages when default visibility settings are not valid' do
+        setting.default_group_visibility = 10
+        setting.default_project_visibility = 10
+
+        expect(setting).not_to be_valid
+        expect(setting.errors.messages[:default_group_visibility].first)
+          .to eq("cannot be set to a restricted visibility level")
+        expect(setting.errors.messages[:default_project_visibility].first)
+          .to eq("cannot be set to a restricted visibility level")
+      end
+    end
+
+    describe 'sentry_clientside_traces_sample_rate' do
+      it 'validates sentry_clientside_traces_sample_rate is between 0 and 1' do
+        is_expected.to validate_numericality_of(:sentry_clientside_traces_sample_rate)
+          .is_greater_than_or_equal_to(0)
+          .is_less_than_or_equal_to(1)
+          .with_message("must be a value between 0 and 1")
+      end
+    end
+
+    describe 'anti_abuse_settings' do
+      let(:valid_anti_abuse_settings_1) { { enforce_email_subaddress_restrictions: true } }
+      let(:valid_anti_abuse_settings_2) { { enforce_email_subaddress_restrictions: false } }
+      let(:invalid_anti_abuse_settings_1) { { enforce_email_subaddress_restrictions: "string value" } }
+      let(:invalid_anti_abuse_settings_2) { { enforce_email_subaddress_restrictions: nil } }
+      let(:invalid_anti_abuse_settings_3) { { enforce_email_subaddress_restrictions: 42 } }
+
+      it { is_expected.to allow_value(valid_anti_abuse_settings_1).for(:anti_abuse_settings) }
+      it { is_expected.to allow_value(valid_anti_abuse_settings_2).for(:anti_abuse_settings) }
+      it { is_expected.not_to allow_value(invalid_anti_abuse_settings_1).for(:anti_abuse_settings) }
+      it { is_expected.not_to allow_value(invalid_anti_abuse_settings_2).for(:anti_abuse_settings) }
+      it { is_expected.not_to allow_value(invalid_anti_abuse_settings_3).for(:anti_abuse_settings) }
+    end
+
+    describe 'ci_cd_settings' do
+      context 'when enabling ci_job_live_trace_enabled' do
+        context 'when object storage enabled' do
+          before do
+            allow(Gitlab.config.artifacts.object_store).to receive(:enabled).and_return(true)
+          end
+
+          it { is_expected.to allow_value(true).for(:ci_job_live_trace_enabled) }
+        end
+
+        context 'when object storage not enabled' do
+          before do
+            allow(Gitlab.config.artifacts.object_store).to receive(:enabled).and_return(false)
+          end
+
+          it { is_expected.not_to allow_value(true).for(:ci_job_live_trace_enabled) }
+        end
+      end
+
+      describe 'ci_job_trace_update_interval default values' do
+        it 'has correct defaults for trace update intervals' do
+          expect(setting.ci_job_trace_update_interval).to eq(60)
+          expect(setting.ci_job_trace_update_interval_when_being_watched)
+            .to eq(described_class::CI_JOB_TRACE_UPDATE_INTERVAL_MIN)
+        end
+      end
+
+      describe '#ci_job_trace_update_interval validations' do
+        it { is_expected.to allow_value(3).for(:ci_job_trace_update_interval) }
+        it { is_expected.to allow_value(10).for(:ci_job_trace_update_interval) }
+        it { is_expected.to allow_value(3600).for(:ci_job_trace_update_interval) }
+        it { is_expected.not_to allow_value(2).for(:ci_job_trace_update_interval) }
+        it { is_expected.not_to allow_value(3601).for(:ci_job_trace_update_interval) }
+        it { is_expected.not_to allow_value('').for(:ci_job_trace_update_interval) }
+        it { is_expected.not_to allow_value(nil).for(:ci_job_trace_update_interval) }
+      end
+
+      describe '#ci_job_trace_update_interval_when_being_watched validations' do
+        it { is_expected.to allow_value(3).for(:ci_job_trace_update_interval_when_being_watched) }
+        it { is_expected.to allow_value(10).for(:ci_job_trace_update_interval_when_being_watched) }
+        it { is_expected.not_to allow_value(2).for(:ci_job_trace_update_interval_when_being_watched) }
+        it { is_expected.not_to allow_value(3601).for(:ci_job_trace_update_interval_when_being_watched) }
+        it { is_expected.not_to allow_value('').for(:ci_job_trace_update_interval_when_being_watched) }
+        it { is_expected.not_to allow_value(nil).for(:ci_job_trace_update_interval_when_being_watched) }
+
+        context 'when the default trace update interval allows the maximum value' do
+          before do
+            setting.ci_job_trace_update_interval = 3600
+          end
+
+          it { is_expected.to allow_value(3600).for(:ci_job_trace_update_interval_when_being_watched) }
+        end
+
+        context 'when the watched interval is greater than the default interval' do
+          before do
+            setting.ci_job_trace_update_interval = 10
+          end
+
+          it { is_expected.to allow_value(10).for(:ci_job_trace_update_interval_when_being_watched) }
+          it { is_expected.not_to allow_value(11).for(:ci_job_trace_update_interval_when_being_watched) }
+        end
+
+        it 'does not add a cross-field error when the default interval is invalid', :aggregate_failures do
+          setting.ci_job_trace_update_interval = 2
+          setting.ci_job_trace_update_interval_when_being_watched = 3
+
+          setting.validate
+
+          expect(setting.errors[:ci_job_trace_update_interval]).to include('must be greater than or equal to 3')
+          expect(setting.errors[:ci_job_trace_update_interval_when_being_watched]).to be_empty
+        end
+      end
+
+      describe 'ci_partitions_in_seconds_limit default value' do
+        it 'has correct default for ci_partitions_in_seconds_limit' do
+          expect(setting.ci_partitions_in_seconds_limit).to eq(ChronicDuration.parse('1 month'))
+        end
+      end
+
+      describe 'block_jwt_for_reclaimed_paths' do
+        it 'defaults to true' do
+          expect(setting.block_jwt_for_reclaimed_paths).to be(true)
+        end
+      end
+
+      describe '#ci_partitions_in_seconds_limit validations' do
+        it { is_expected.to allow_value(ChronicDuration.parse('2 month')).for(:ci_partitions_in_seconds_limit) }
+        it { is_expected.to allow_value(ChronicDuration.parse('6 month')).for(:ci_partitions_in_seconds_limit) }
+        it { is_expected.not_to allow_value(ChronicDuration.parse('1 week')).for(:ci_partitions_in_seconds_limit) }
+        it { is_expected.not_to allow_value(ChronicDuration.parse('1 year')).for(:ci_partitions_in_seconds_limit) }
+        it { is_expected.not_to allow_value('').for(:ci_partitions_in_seconds_limit) }
+        it { is_expected.not_to allow_value(nil).for(:ci_partitions_in_seconds_limit) }
+        it { is_expected.not_to allow_value(0).for(:ci_partitions_in_seconds_limit) }
+
+        describe '#ci_partitions_in_seconds_limit_human_readable=' do
+          it 'propagates values' do
+            expect { setting.ci_partitions_in_seconds_limit_human_readable = '2 months' }
+              .to change { setting.ci_partitions_in_seconds_limit }.to eq(ChronicDuration.parse('2 months'))
+          end
+        end
+      end
+    end
+
+    context 'for resource_access_tokens_settings' do
+      it 'allows inactive_resource_access_tokens_delete_after_days with nil' do
+        is_expected.to allow_value({ inactive_resource_access_tokens_delete_after_days: nil })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'does not allow inactive_resource_access_tokens_delete_after_days with string' do
+        is_expected.not_to allow_value({ inactive_resource_access_tokens_delete_after_days: 'abc' })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'does not allow inactive_resource_access_tokens_delete_after_days with negative integer' do
+        is_expected.not_to allow_value({ inactive_resource_access_tokens_delete_after_days: -1 })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'does not allow inactive_resource_access_tokens_delete_after_days with 0' do
+        is_expected.not_to allow_value({ inactive_resource_access_tokens_delete_after_days: 0 })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'allows inactive_resource_access_tokens_delete_after_days with integer greater than 0' do
+        is_expected.to allow_value({ inactive_resource_access_tokens_delete_after_days: 1 })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'allows inactive_resource_access_tokens_delete_after_days with maximum integer value' do
+        is_expected.to allow_value(
+          { inactive_resource_access_tokens_delete_after_days: Gitlab::Database::MAX_INT_VALUE }
+        ).for(:resource_access_tokens_settings)
+      end
+
+      it 'does not allow inactive_resource_access_tokens_delete_after_days with greater than maximum integer value' do
+        is_expected.not_to allow_value(
+          { inactive_resource_access_tokens_delete_after_days: Gitlab::Database::MAX_INT_VALUE + 1 }
+        ).for(:resource_access_tokens_settings)
+      end
+
+      it 'allows authn_data_retention_cleanup_enabled with true' do
+        is_expected.to allow_value({ authn_data_retention_cleanup_enabled: true })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'allows authn_data_retention_cleanup_enabled with false' do
+        is_expected.to allow_value({ authn_data_retention_cleanup_enabled: false })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'does not allow authn_data_retention_cleanup_enabled with string' do
+        is_expected.not_to allow_value({ authn_data_retention_cleanup_enabled: "true" })
+          .for(:resource_access_tokens_settings)
+      end
+
+      it 'does not allow authn_data_retention_cleanup_enabled with integer' do
+        is_expected.not_to allow_value({ authn_data_retention_cleanup_enabled: 1 })
+          .for(:resource_access_tokens_settings)
+      end
+    end
+
+    describe 'for personal_access_token_settings' do
+      it 'allows enforce_granular_tokens with true' do
+        is_expected.to allow_value({ enforce_granular_tokens: true })
+          .for(:personal_access_token_settings)
+      end
+
+      it 'allows enforce_granular_tokens with false' do
+        is_expected.to allow_value({ enforce_granular_tokens: false })
+          .for(:personal_access_token_settings)
+      end
+
+      it 'allows granular_tokens_enforced_after with nil when enforce_granular_tokens is false' do
+        is_expected.to allow_value({ granular_tokens_enforced_after: nil })
+          .for(:personal_access_token_settings)
+      end
+
+      context 'when enforce_granular_tokens is true' do
+        before do
+          setting.enforce_granular_tokens = true
+        end
+
+        it 'requires granular_tokens_enforced_after' do
+          is_expected.not_to allow_value(nil)
+            .for(:granular_tokens_enforced_after)
+            .with_message("can't be blank")
+        end
+
+        it 'allows granular_tokens_enforced_after with a future date' do
+          is_expected.to allow_value(1.day.from_now.to_date)
+            .for(:granular_tokens_enforced_after)
+        end
+
+        it 'allows granular_tokens_enforced_after with the current date' do
+          is_expected.to allow_value(Date.current)
+            .for(:granular_tokens_enforced_after)
+        end
+
+        it 'does not allow granular_tokens_enforced_after with a past date' do
+          is_expected.not_to allow_value(1.day.ago.to_date)
+            .for(:granular_tokens_enforced_after)
+            .with_message('cannot be a date in the past')
+        end
+
+        it 'allows granular_tokens_enforced_after with a past date when unchanged' do
+          allow(setting).to receive(:granular_tokens_enforced_after_changed?).and_return(false)
+
+          is_expected.to allow_value(1.day.ago.to_date)
+            .for(:granular_tokens_enforced_after)
+        end
+      end
+    end
+  end
+end

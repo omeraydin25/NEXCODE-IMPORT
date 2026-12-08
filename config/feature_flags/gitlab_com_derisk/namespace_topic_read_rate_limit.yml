@@ -1,0 +1,9 @@
+---
+name: namespace_topic_read_rate_limit
+description: Enforce per-user or per-IP rate limits on listing and retrieving namespaces and topics
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264650
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635778
+milestone: '19.7'
+type: gitlab_com_derisk
+group: group::organizations
+default_enabled: false

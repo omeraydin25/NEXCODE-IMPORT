@@ -1,0 +1,56 @@
+---
+name: agent_platform_sessions
+engine: AggregatingMergeTree
+engine_full: AggregatingMergeTree PARTITION BY session_year ORDER BY (traversal_path,
+  user_id, session_id, flow_type, project_id, environment) SETTINGS index_granularity
+  = 8192
+partition_key: session_year
+primary_key: traversal_path, user_id, session_id, flow_type, project_id, environment
+sorting_key: traversal_path, user_id, session_id, flow_type, project_id, environment
+settings:
+  index_granularity: '8192'
+columns:
+- name: user_id
+  type: UInt64
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: traversal_path
+  type: String
+  default_kind: DEFAULT
+  default_expression: "'0/'"
+  compression_codec: CODEC(ZSTD(3))
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: namespace_path
+  type: SimpleAggregateFunction(any, String)
+- name: project_id
+  type: UInt64
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: session_id
+  type: UInt64
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: flow_type
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: environment
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: session_year
+  type: UInt16
+  is_in_partition_key: true
+- name: created_event_at
+  type: AggregateFunction(anyIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: started_event_at
+  type: AggregateFunction(anyIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: finished_event_at
+  type: AggregateFunction(anyIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: dropped_event_at
+  type: AggregateFunction(anyIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: stopped_event_at
+  type: AggregateFunction(anyIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: resumed_event_at
+  type: AggregateFunction(anyIf, Nullable(DateTime64(6, 'UTC')), UInt8)

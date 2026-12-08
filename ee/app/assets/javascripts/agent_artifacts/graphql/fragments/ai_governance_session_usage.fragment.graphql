@@ -1,0 +1,7 @@
+fragment AiGovernanceSessionUsageFields on AiGovernanceSessionUsage {
+  status
+  unavailableReason
+  credits
+  primaryModel
+  updatedAt
+}

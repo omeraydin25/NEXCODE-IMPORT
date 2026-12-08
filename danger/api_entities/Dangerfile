@@ -1,0 +1,8 @@
+# frozen_string_literal: true
+
+if api_entities.adds_entity_field?
+  warn 'This merge request adds fields to REST API entities. If a list endpoint returns one of these ' \
+    'entities, make sure its N+1 test adds a record that has the new field set, so a missing preload ' \
+    'makes the test fail. See ' \
+    '[Verifying with tests](https://docs.gitlab.com/development/api_styleguide/#verifying-with-tests).'
+end

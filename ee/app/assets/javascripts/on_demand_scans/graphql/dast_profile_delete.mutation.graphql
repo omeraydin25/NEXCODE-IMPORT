@@ -1,0 +1,6 @@
+# @feature_category: dynamic_application_security_testing
+mutation dastProfileDelete($input: DastProfileDeleteInput!) {
+  dastProfileDelete(input: $input) {
+    errors
+  }
+}

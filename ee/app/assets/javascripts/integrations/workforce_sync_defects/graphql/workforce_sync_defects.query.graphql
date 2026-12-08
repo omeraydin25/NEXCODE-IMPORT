@@ -1,0 +1,34 @@
+# @feature_category: value_stream_management
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getWorkforceSyncDefects(
+  $fullPath: ID!
+  $subjectKind: WorkforceSyncDefectSubjectKind
+  $first: Int
+  $last: Int
+  $after: String
+  $before: String
+) {
+  group(fullPath: $fullPath) {
+    id
+    workforceSyncDefects(
+      subjectKind: $subjectKind
+      first: $first
+      last: $last
+      after: $after
+      before: $before
+    ) @gl_introduced(version: "19.7.0") {
+      nodes {
+        id
+        subjectKind
+        reason
+        externalXid
+        relatedXid
+        rowNumber
+      }
+      pageInfo {
+        ...PageInfo
+      }
+    }
+  }
+}

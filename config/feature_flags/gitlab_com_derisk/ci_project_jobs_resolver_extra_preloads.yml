@@ -1,0 +1,11 @@
+---
+name: ci_project_jobs_resolver_extra_preloads
+description: Preload tags, sources and artifacts archives in the project jobs GraphQL
+  resolver
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640053
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272653
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/641268
+milestone: '19.7'
+group: group::pipeline execution
+type: gitlab_com_derisk
+default_enabled: false

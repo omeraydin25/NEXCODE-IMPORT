@@ -1,0 +1,14 @@
+---
+Rails/Exit:
+  Exclude:
+    - 'ee/app/services/search/zoekt/health_service.rb'
+    - 'ee/lib/gitlab/geo/geo_tasks.rb'
+    - 'ee/lib/search/rake_task/zoekt.rb'
+    - 'ee/lib/secrets_management/rake_task/seed.rb'
+    - 'ee/lib/secrets_management/rake_task/update_secrets_manager_policy.rb'
+    - 'ee/lib/vulnerabilities/rake/fix_auto_resolved_vulnerabilities.rb'
+    - 'ee/lib/vulnerabilities/rake/restore_incorrect_vulnerability_states.rb'
+    - 'qa/qa/tools/lib/group.rb'
+    - 'tooling/lib/tooling/image.rb'
+    - 'tooling/lib/tooling/parallel_rspec_runner.rb'
+    - 'tooling/lib/tooling/predictive_tests/duo_test_selector.rb'

@@ -1,0 +1,10 @@
+---
+name: skip_unchanged_advisory_scans
+description: Queue an advisory scan only for new advisories or ones whose CVSS vectors, identifiers, published date or affected packages changed.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639454
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272277
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641051
+milestone: '19.7'
+group: group::composition analysis
+type: gitlab_com_derisk
+default_enabled: false

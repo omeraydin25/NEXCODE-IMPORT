@@ -1,0 +1,8 @@
+---
+event: ProjectAuthorizations::AuthorizationsRemovedEvent
+description: Published after project authorization rows are deleted, but only for
+  users who are truly removed - not for those whose access level merely changes (those
+  users are excluded by comparing against authorizations being added in the same operation).
+  Events are batched. Each event carries either one `project_id` or a `project_ids`
+  array, so subscribers must handle both.
+feature_category: permissions

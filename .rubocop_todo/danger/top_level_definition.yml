@@ -1,0 +1,27 @@
+---
+Danger/TopLevelDefinition:
+  Details: grace period
+  Exclude:
+    - 'Dangerfile'
+    - 'danger/architecture/Dangerfile'
+    - 'danger/ce_ee_vue_templates/Dangerfile'
+    - 'danger/ci_config/Dangerfile'
+    - 'danger/ci_tables/Dangerfile'
+    - 'danger/clickhouse/Dangerfile'
+    - 'danger/code_suggestions/Dangerfile'
+    - 'danger/database/Dangerfile'
+    - 'danger/eslint/Dangerfile'
+    - 'danger/gitaly/Dangerfile'
+    - 'danger/no_gl_depreacted_design_tokens/Dangerfile'
+    - 'danger/pipeline/Dangerfile'
+    - 'danger/puma/Dangerfile'
+    - 'danger/qa_selector/Dangerfile'
+    - 'danger/roulette/Dangerfile'
+    - 'danger/ruby_version_next/Dangerfile'
+    - 'danger/saas_feature/Dangerfile'
+    - 'danger/search_gems/Dangerfile'
+    - 'danger/sidekiq_queues/Dangerfile'
+    - 'danger/specialization_labels/Dangerfile'
+    - 'danger/specs/Dangerfile'
+    - 'danger/utility_css/Dangerfile'
+    - 'danger/vue_shared_documentation/Dangerfile'

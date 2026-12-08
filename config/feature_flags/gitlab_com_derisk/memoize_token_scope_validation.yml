@@ -1,0 +1,11 @@
+---
+name: memoize_token_scope_validation
+description: Memoize the token scope validation result per permitted scope set for
+  the lifetime of a request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640053
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271147
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640770
+milestone: '19.7'
+group: group::authentication
+type: gitlab_com_derisk
+default_enabled: false

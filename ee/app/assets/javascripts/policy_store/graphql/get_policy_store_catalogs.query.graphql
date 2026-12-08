@@ -1,0 +1,30 @@
+# @feature_category: security_policy_management
+
+query getPolicyStoreCatalogs($id: OrganizationsOrganizationID!) {
+  organization(id: $id) {
+    id
+    policyStore {
+      triggers {
+        id
+        name
+      }
+      rules {
+        id
+        name
+      }
+      actions {
+        id
+        name
+      }
+      toolCallPresets @gl_introduced(version: "19.7.0") {
+        id
+        name
+        description
+        target
+        value
+        action
+        message
+      }
+    }
+  }
+}

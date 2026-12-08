@@ -1,0 +1,9 @@
+---
+event: Ai::DuoWorkflows::WorkflowTurnEndedEvent
+description: Published when a turn of a Duo session ends with an answer and the
+  session rests at :idle for the next message. Carries the turn's final checkpoint,
+  so a late delivery still posts that turn's answer. Only emitted while the session's
+  callback context answers the turn that ended. Built inside the status transition,
+  published via run_after_commit.
+feature_category: duo_agent_platform
+ee_only: true

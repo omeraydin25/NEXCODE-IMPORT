@@ -1,0 +1,11 @@
+%p
+  = safe_format(s_('AiFlowSchedules|GitLab is skipping scheduled runs in project %{project} because no GitLab Credits remain for this billing period.'), project: link_to(@project.full_name, project_url(@project)))
+%p
+  - if ::Gitlab::Saas.feature_available?(:gitlab_com_subscriptions)
+    = safe_format(s_('AiFlowSchedules|Credits are shared across %{namespace}, so other projects in it might be affected too.'), namespace: link_to(@project.root_ancestor.full_name, group_url(@project.root_ancestor)))
+  - else
+    = s_('AiFlowSchedules|Credits are shared across this GitLab instance, so other projects might be affected too.')
+%p
+  = s_('AiFlowSchedules|Scheduled runs start again when credits are available. GitLab doesn\'t email you for each skipped run.')
+%p
+  = safe_format(s_('AiFlowSchedules|Review the affected automations in %{link_start}%{menu_path}%{link_end}.'), tag_pair(link_to('', project_automate_flow_triggers_url(@project)), :link_start, :link_end), menu_path: @triggers_menu_path)

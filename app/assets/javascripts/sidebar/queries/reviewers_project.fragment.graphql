@@ -1,0 +1,4 @@
+fragment ReviewersProject on Project {
+  # Overridden in EE
+  id
+}

@@ -1,0 +1,11 @@
+---
+name: add_to_merge_train_skip_availability_check
+description: Add a merge request to the merge train after the uncached mergeability
+  check passes, without re-running the cached availability check
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/596177
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272779
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642274
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

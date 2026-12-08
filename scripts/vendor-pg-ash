@@ -1,0 +1,54 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Vendors a pg_ash release into db/pg_ash. See db/pg_ash/README.md.
+
+require 'optparse'
+require 'tmpdir'
+require_relative '../tooling/lib/tooling/pg_ash_vendor'
+
+options = { require_published_checksum: true }
+
+parser = OptionParser.new do |opts|
+  opts.banner = 'Usage: scripts/vendor-pg-ash TAG [--upstream PATH] [--without-published-checksum]'
+
+  opts.on('--upstream PATH', 'Clone of the pg_ash repository to read the tag from. Default: a fresh clone') do |path|
+    options[:upstream] = path
+  end
+
+  opts.on('--without-published-checksum', 'Do not check the SHA-256 in the release notes') do
+    options[:require_published_checksum] = false
+  end
+end
+
+parser.parse!
+tag = ARGV.first || abort(parser.banner)
+
+def vendor(tag, upstream, require_published_checksum)
+  result = Tooling::PgAshVendor.new(
+    tag: tag,
+    upstream: upstream,
+    root: File.expand_path('..', __dir__),
+    published_checksum: (Tooling::PgAshVendor.published_checksum(tag) if require_published_checksum),
+    require_published_checksum: require_published_checksum
+  ).execute
+
+  checksum = result[:checksum_verified] ? 'matches the release notes' : 'not checked against the release notes'
+
+  puts <<~MESSAGE
+    Vendored pg_ash #{result[:version]} from #{result[:tag]}, commit #{result[:commit]} (#{result[:date]}).
+    SHA-256 of sql/ash-install.sql: #{result[:sha256]} (#{checksum}).
+    Next: run the real-install checks and the license check in db/pg_ash/README.md, then commit.
+  MESSAGE
+rescue Tooling::PgAshVendor::Error => e
+  abort(e.message)
+end
+
+if options[:upstream]
+  vendor(tag, options[:upstream], options[:require_published_checksum])
+else
+  Dir.mktmpdir('pg_ash') do |clone|
+    system('git', 'clone', '--quiet', Tooling::PgAshVendor::UPSTREAM_URL, clone, exception: true)
+    vendor(tag, clone, options[:require_published_checksum])
+  end
+end

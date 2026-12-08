@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Authored scope of a policy store policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "match_mode": {
+      "enum": [
+        "all",
+        "any"
+      ]
+    },
+    "compliance_frameworks": {
+      "$ref": "#/definitions/id_list"
+    },
+    "projects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "including": {
+          "$ref": "#/definitions/id_list"
+        },
+        "excluding": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "if": {
+              "type": "object",
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "enum": [
+                    "personal",
+                    "archived"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "$ref": "#/definitions/id_entry"
+            }
+          }
+        }
+      }
+    },
+    "groups": {
+      "$ref": "#/definitions/dimension"
+    },
+    "business_impact": {
+      "$ref": "#/definitions/dimension"
+    },
+    "application": {
+      "$ref": "#/definitions/dimension"
+    },
+    "business_unit": {
+      "$ref": "#/definitions/dimension"
+    },
+    "exposure": {
+      "$ref": "#/definitions/dimension"
+    }
+  },
+  "definitions": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "id_entry": {
+      "if": {
+        "type": "object"
+      },
+      "then": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/id"
+          }
+        }
+      },
+      "else": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 9223372036854775807
+      }
+    },
+    "id_list": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/definitions/id_entry"
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "including": {
+          "$ref": "#/definitions/id_list"
+        },
+        "excluding": {
+          "$ref": "#/definitions/id_list"
+        }
+      }
+    }
+  }
+}

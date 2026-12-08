@@ -1,0 +1,10 @@
+---
+name: fix_pipeline_experimental_user
+description: Limit the experimental version of Fix Pipeline flow to specific users
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/604562
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277622
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629675
+milestone: '19.7'
+group: group::pipeline execution
+type: experiment
+default_enabled: false

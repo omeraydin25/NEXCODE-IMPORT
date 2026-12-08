@@ -1,0 +1,10 @@
+---
+name: personal_agents
+description: Personal agents, service accounts owned by one user
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/25042
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275565
+rollout_issue_url:
+milestone: '19.7'
+group: group::authorization
+type: wip
+default_enabled: false

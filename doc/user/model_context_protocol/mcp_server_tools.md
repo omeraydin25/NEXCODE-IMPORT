@@ -1,0 +1,40 @@
+---
+stage: Agent Foundations
+group: Agent Execution
+info: To determine the technical writer assigned to the Stage/Group associated with this page, see <https://handbook.gitlab.com/handbook/marketing/product-and-technical-marketing/technical-writing/#assignments>
+description: Use these tools to interact with GitLab through the GitLab MCP server.
+title: GitLab MCP server tools
+---
+
+{{< details >}}
+
+- Tier: Free, Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+- Status: Generally available
+
+{{< /details >}}
+
+> [!warning]
+> To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
+
+The GitLab MCP server provides a set of tools that integrate with your existing GitLab workflows.
+You can use these tools to interact directly with GitLab and perform common GitLab operations.
+
+Each tool belongs to a [toolset](mcp_server.md#select-tool-groups-toolsets), which controls whether
+the GitLab MCP server returns it for a given connection. If an agent can't find a tool you expect,
+check whether its toolset is enabled.
+
+## Tools by toolset
+
+| Toolset | Description | Tools |
+|---------|-------------|-------|
+| [`meta`](mcp_server_tools_meta.md) | Get information about the GitLab MCP server, such as its version. | [`get_mcp_server_version`](mcp_server_tools_meta.md#get_mcp_server_version) |
+| [`core`](mcp_server_tools_core.md) | Get and create projects, get users and groups, and list projects, groups, project members, to-do items, contribution events, and milestones. Mark to-do items done, add comments, search GitLab, search labels, search code semantically, and read GitLab Pages content. | [`get_project`](mcp_server_tools_core.md#get_project), [`save_project`](mcp_server_tools_core.md#save_project), [`get_user`](mcp_server_tools_core.md#get_user), [`get_group`](mcp_server_tools_core.md#get_group), [`list_groups`](mcp_server_tools_core.md#list_groups), [`list_projects`](mcp_server_tools_core.md#list_projects), [`list_project_members`](mcp_server_tools_core.md#list_project_members), [`list_todos`](mcp_server_tools_core.md#list_todos), [`list_user_events`](mcp_server_tools_core.md#list_user_events), [`list_milestones`](mcp_server_tools_core.md#list_milestones), [`save_note`](mcp_server_tools_core.md#save_note), [`save_todo`](mcp_server_tools_core.md#save_todo), [`search`](mcp_server_tools_core.md#search), [`search_labels`](mcp_server_tools_core.md#search_labels), [`semantic_search`](mcp_server_tools_core.md#semantic_search), [`get_pages_content`](mcp_server_tools_core.md#get_pages_content) |
+| [`merge_requests`](mcp_server_tools_merge_requests.md) | Create, update, read, list, review, and accept merge requests, and apply suggestions. | [`save_merge_request`](mcp_server_tools_merge_requests.md#save_merge_request), [`get_merge_request`](mcp_server_tools_merge_requests.md#get_merge_request), [`list_merge_requests`](mcp_server_tools_merge_requests.md#list_merge_requests), [`get_merge_request_commits`](mcp_server_tools_merge_requests.md#get_merge_request_commits) (unlisted, superseded), [`get_merge_request_diffs`](mcp_server_tools_merge_requests.md#get_merge_request_diffs) (unlisted, superseded), [`get_merge_request_pipelines`](mcp_server_tools_merge_requests.md#get_merge_request_pipelines) (unlisted, superseded), [`get_merge_request_conflicts`](mcp_server_tools_merge_requests.md#get_merge_request_conflicts) (unlisted, superseded), [`get_merge_request_notes`](mcp_server_tools_merge_requests.md#get_merge_request_notes) (unlisted, superseded), [`save_merge_request_review`](mcp_server_tools_merge_requests.md#save_merge_request_review), [`accept_merge_request`](mcp_server_tools_merge_requests.md#accept_merge_request), [`apply_suggestion`](mcp_server_tools_merge_requests.md#apply_suggestion) |
+| [`work_items`](mcp_server_tools_work_items.md) | Create, update, read, list, and link work items, and list work item types and saved views. | [`get_work_item`](mcp_server_tools_work_items.md#get_work_item), [`get_workitem_notes`](mcp_server_tools_work_items.md#get_workitem_notes) (unlisted, superseded), [`get_work_item_types`](mcp_server_tools_work_items.md#get_work_item_types), [`link_work_items`](mcp_server_tools_work_items.md#link_work_items), [`get_saved_view_work_items`](mcp_server_tools_work_items.md#get_saved_view_work_items), [`list_work_item_saved_views`](mcp_server_tools_work_items.md#list_work_item_saved_views), [`save_work_item`](mcp_server_tools_work_items.md#save_work_item), [`list_work_items`](mcp_server_tools_work_items.md#list_work_items), [`create_issue`](mcp_server_tools_work_items.md#create_issue) (unlisted, superseded), [`get_issue`](mcp_server_tools_work_items.md#get_issue) (unlisted, superseded) |
+| [`repository`](mcp_server_tools_repository.md) | Create branches and commits, fork projects, and read branches, files, the repository tree, commits, releases, and tags. | [`add_branch`](mcp_server_tools_repository.md#add_branch), [`fork_repository`](mcp_server_tools_repository.md#fork_repository), [`list_branches`](mcp_server_tools_repository.md#list_branches), [`get_repository_file`](mcp_server_tools_repository.md#get_repository_file), [`list_repository_tree`](mcp_server_tools_repository.md#list_repository_tree), [`get_commit`](mcp_server_tools_repository.md#get_commit), [`list_commits`](mcp_server_tools_repository.md#list_commits), [`list_releases`](mcp_server_tools_repository.md#list_releases), [`list_tags`](mcp_server_tools_repository.md#list_tags), [`add_commit`](mcp_server_tools_repository.md#add_commit) |
+| [`ci`](mcp_server_tools_ci.md) | Read pipelines, jobs, job artifacts, and pipeline schedules. Run, retry, cancel, rename, and delete pipelines, and play manual jobs. | [`get_pipeline`](mcp_server_tools_ci.md#get_pipeline), [`get_pipeline_jobs`](mcp_server_tools_ci.md#get_pipeline_jobs) (unlisted, superseded), [`get_job`](mcp_server_tools_ci.md#get_job), [`get_artifact_file`](mcp_server_tools_ci.md#get_artifact_file), [`list_pipelines`](mcp_server_tools_ci.md#list_pipelines), [`list_pipeline_schedules`](mcp_server_tools_ci.md#list_pipeline_schedules), [`save_pipeline`](mcp_server_tools_ci.md#save_pipeline), [`save_pipeline_job`](mcp_server_tools_ci.md#save_pipeline_job), [`delete_pipeline`](mcp_server_tools_ci.md#delete_pipeline), [`validate_ci_file`](mcp_server_tools_ci.md#validate_ci_file), [`manage_pipeline`](mcp_server_tools_ci.md#manage_pipeline) (unlisted, superseded) |
+| [`duo_agent_platform`](mcp_server_tools_duo_agent_platform.md) | List GitLab Duo agents and flows, start sessions, check session status, and send input to a session. | [`list_duo_agents_and_flows`](mcp_server_tools_duo_agent_platform.md#list_duo_agents_and_flows), [`start_duo_session`](mcp_server_tools_duo_agent_platform.md#start_duo_session), [`list_duo_sessions`](mcp_server_tools_duo_agent_platform.md#list_duo_sessions), [`get_duo_session`](mcp_server_tools_duo_agent_platform.md#get_duo_session), [`send_duo_session_input`](mcp_server_tools_duo_agent_platform.md#send_duo_session_input) |
+| [`wikis`](mcp_server_tools_wikis.md) | List and read wiki pages. | [`list_wiki_pages`](mcp_server_tools_wikis.md#list_wiki_pages), [`get_wiki_page`](mcp_server_tools_wikis.md#get_wiki_page) |
+| [`code_security`](mcp_server_tools_code_security.md) | List, read, and update vulnerabilities, and attach security scan profiles to projects and groups. | [`list_vulnerabilities`](mcp_server_tools_code_security.md#list_vulnerabilities), [`get_vulnerability`](mcp_server_tools_code_security.md#get_vulnerability), [`save_vulnerability`](mcp_server_tools_code_security.md#save_vulnerability), [`attach_scan_profile`](mcp_server_tools_code_security.md#attach_scan_profile) |
+| [`orbit`](mcp_server_tools_orbit.md) | Query GitLab Orbit and read an entity and its graph neighborhood. | One tool for each Orbit command, such as `query_graph`, and the `get_orbit_context` tool |

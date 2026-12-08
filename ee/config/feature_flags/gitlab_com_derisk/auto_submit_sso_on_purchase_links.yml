@@ -1,0 +1,11 @@
+---
+name: auto_submit_sso_on_purchase_links
+description: Adds auto_submit_sso to GitLab.com purchase and credits links so the
+  Customers Portal starts OAuth without the user clicking "Sign in with GitLab.com".
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632950
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271870
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640777
+milestone: '19.7'
+group: group::acquisition
+type: gitlab_com_derisk
+default_enabled: false

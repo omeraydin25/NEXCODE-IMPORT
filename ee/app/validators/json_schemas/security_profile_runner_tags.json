@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Runner tags for a scan profile job. Commas and CI/CD variable references are rejected because CI splits or expands tags on them.",
+  "type": "array",
+  "maxItems": 20,
+  "uniqueItems": true,
+  "items": {
+    "type": "string",
+    "maxLength": 255
+  }
+}

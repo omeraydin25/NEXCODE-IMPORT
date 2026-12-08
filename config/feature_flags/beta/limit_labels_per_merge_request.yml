@@ -1,0 +1,10 @@
+---
+name: limit_labels_per_merge_request
+description: Enforce a maximum of 100 labels per merge request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/606719
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273457
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641998
+milestone: '19.7'
+group: group::code review
+type: beta
+default_enabled: false

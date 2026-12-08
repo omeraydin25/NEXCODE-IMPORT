@@ -1,0 +1,12 @@
+# @feature_category: knowledge_graph
+mutation orbitExcludedGroupCreate($groupPath: ID!) {
+  orbitExcludedGroupCreate(input: { groupPath: $groupPath }) {
+    group {
+      id
+      name
+      fullPath
+      avatarUrl
+    }
+    errors
+  }
+}

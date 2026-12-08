@@ -1,0 +1,8 @@
+# @feature_category: deployment_management
+#import "./workload_item.fragment.graphql"
+
+query getK8sDashboardCronJobs($configuration: K8sDashboardConfig) {
+  k8sCronJobs(configuration: $configuration) @client {
+    ...WorkloadItem
+  }
+}

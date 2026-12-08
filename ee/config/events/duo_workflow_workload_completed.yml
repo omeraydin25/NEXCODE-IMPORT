@@ -1,0 +1,40 @@
+---
+description: A Duo Workflow workload CI pipeline completed (success or failure), tracking E2E job metrics
+internal_events: true
+status: active
+action: duo_workflow_workload_completed
+classification: duo
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: Pipeline status (success, failed, canceled)
+  property:
+    description: Build failure reason (e.g. stuck_or_timeout_failure, runner_system_failure, script_failure). Only present for failed jobs.
+  value:
+    description: Pipeline duration in seconds (pipeline created_at to finished_at)
+  workflow_id:
+    description: Duo Workflow ID
+  workflow_definition:
+    description: Workflow definition name (e.g. fix_pipeline/v1)
+  reference_repository:
+    description: >-
+      Whether the job was set up to clone using a reference repository in the image (the string
+      'true' or 'false'). Read from the job, so it is also sent for jobs that failed before the
+      agent connected. 'true' does not prove the reference repository was found: the job falls
+      back to a full clone when the path is missing from the image. Resumed sessions also send
+      this event for each new job, which usually keeps the repository it already has, so only
+      the first job for a workflow_id reflects a clone. Flow triggers that run an external
+      agent rather than a catalog flow never use git_strategy, so their jobs always report 'false'.
+extra_trackers:
+- tracking_class: Gitlab::Tracking::AiTracking
+product_group: pipeline_execution
+product_categories:
+- continuous_integration
+milestone: '19.0'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/233868
+tiers:
+- premium
+- ultimate

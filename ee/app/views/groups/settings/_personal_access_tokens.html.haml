@@ -1,0 +1,7 @@
+- show_pat_settings = group.disable_personal_access_tokens_available? || (group.root? && ::Gitlab::Saas.enabled?)
+- return unless show_pat_settings
+
+%h5= s_('AccessTokens|Personal access tokens')
+
+.form-group.gl-mb-3
+  = render_if_exists 'groups/settings/service_accounts_pats_expiration_enforced', f: f, group: @group

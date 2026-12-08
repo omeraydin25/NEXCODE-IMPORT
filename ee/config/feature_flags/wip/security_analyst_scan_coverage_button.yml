@@ -1,0 +1,11 @@
+---
+name: security_analyst_scan_coverage_button
+description: Show the Improve my coverage button on group and project security
+  configuration, which starts a Security Analyst chat
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24689
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278709
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645327
+milestone: '19.7'
+group: group::security controls
+type: wip
+default_enabled: false

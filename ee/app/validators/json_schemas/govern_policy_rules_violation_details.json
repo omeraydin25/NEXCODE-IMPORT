@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Context paths a policy's rules constrain, as the policy engine reports them on validation. Null until derived for a policy saved before the column existed",
+  "type": [
+    "array",
+    "null"
+  ],
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "path"
+    ],
+    "properties": {
+      "path": {
+        "type": "string",
+        "minLength": 1
+      },
+      "expected": {
+        "not": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}

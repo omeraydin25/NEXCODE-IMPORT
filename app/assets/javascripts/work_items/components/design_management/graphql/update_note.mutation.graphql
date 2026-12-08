@@ -1,0 +1,11 @@
+# @feature_category: design_management
+#import "./fragments/design_note.fragment.graphql"
+
+mutation updateWorkItemDesignNote($input: UpdateNoteInput!) {
+  updateNote(input: $input) {
+    note {
+      ...DesignNote
+    }
+    errors
+  }
+}

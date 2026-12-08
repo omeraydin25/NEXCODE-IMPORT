@@ -1,0 +1,11 @@
+---
+name: read_persisted_mr_mentioned_issues
+description: Read the issues a merge request description mentions from saved links
+  instead of parsing the description
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644549
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277367
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644549
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

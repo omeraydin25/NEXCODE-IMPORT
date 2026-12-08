@@ -1,0 +1,78 @@
+edition = "2023";
+
+package gitlab.policy_platform.v1;
+
+option features.field_presence = IMPLICIT;
+option go_package = "gitlab.com/gitlab-org/primitives/policy-platform/gen/gitlab/policy_platform/v1;policyv1";
+
+// CatalogService describes the vocabulary a policy save accepts, so a client
+// that authors policies keeps no second list of it. The catalog is the same
+// for every caller and changes only with a release of the service.
+service CatalogService {
+  // GetCatalog returns the whole catalog. The request selects nothing.
+  rpc GetCatalog(GetCatalogRequest) returns (GetCatalogResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message GetCatalogRequest {}
+
+message GetCatalogResponse {
+  Catalog catalog = 1;
+}
+
+// Catalog lists exactly the values a save accepts. Within each part the order
+// of the entries is part of the contract and is stable across calls.
+//
+// Field number 5 is left unused for the limits a later change will add.
+message Catalog {
+  // Every trigger key a save accepts.
+  repeated CatalogTrigger triggers = 1;
+  // Every action type a save accepts.
+  repeated CatalogAction actions = 2;
+  // Every rule type a save compiles.
+  repeated CatalogRuleType rule_types = 3;
+  // Every role a require_approval action may name on some trigger.
+  repeated CatalogRole roles = 4;
+}
+
+// CatalogTrigger is one trigger key, with what a save decides by it.
+message CatalogTrigger {
+  // The trigger key a policy carries.
+  string id = 1;
+  // An English name for the trigger. It is not localized.
+  string display_name = 2;
+  // Whether a policy with an owning group may carry this trigger.
+  bool namespace_scoped = 3;
+  // The roles a require_approval action may name on this trigger. Each is the
+  // id of an entry in Catalog.roles, in the order of that list.
+  repeated string role_ids = 4;
+  // The rule types that compile on this trigger: every rule type, less
+  // setting_validation on a deployment trigger. Each is the id of an entry in
+  // Catalog.rule_types, in the order of that list.
+  repeated string rule_type_ids = 5;
+}
+
+// CatalogAction is one action type.
+message CatalogAction {
+  // The type an action in a policy carries.
+  string id = 1;
+  // An English name for the action. It is not localized.
+  string display_name = 2;
+}
+
+// CatalogRuleType is one rule type.
+message CatalogRuleType {
+  // The name of the field that holds a rule of this type in a policy.
+  string id = 1;
+  // An English name for the rule type. It is not localized.
+  string display_name = 2;
+}
+
+// CatalogRole is one role.
+message CatalogRole {
+  // The role as a require_approval action names it.
+  string id = 1;
+  // An English name for the role. It is not localized.
+  string display_name = 2;
+}

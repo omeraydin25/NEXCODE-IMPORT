@@ -1,0 +1,44 @@
+---
+description: >-
+  A decision could not be created in a work item decision log because the
+  work item already has the maximum number of decisions. Fires for every way
+  a decision is created, including GitLab Duo questions from the workplan
+  flow.
+internal_events: true
+status: active
+action: work_item_decision_limit_reached
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: work item type
+  property:
+    description: user role
+  value:
+    description: The maximum number of decisions a work item can have.
+  source:
+    description: |
+      How the request was authenticated. `ai_workflows`: an agent (Duo
+      workflows or coding agents) using an `ai_workflows`-scoped token.
+      `api`: a human using any other token. `internal`: no token; for
+      decisions this is the web UI.
+  work_item_id:
+    description: Id of the work item that owns the decision log.
+  workflow_id:
+    description: |
+      Id of the Duo workflow run that tried to create the decision. For a
+      GitLab Duo question, the workplan flow run that posted it. Otherwise
+      taken from the `X-Gitlab-Duo-Workflow-Id` header, and omitted when the
+      header is absent or not a positive integer within the bigint range. The
+      header is client-supplied and is not authorized or looked up, so use it
+      for analytics joins only.
+product_group: work_items
+product_categories:
+- team_planning
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277170
+tiers:
+- premium
+- ultimate

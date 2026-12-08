@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Dependency firewall policy rule content",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "license",
+        "malicious",
+        "age",
+        "risk_severity",
+        "package_version"
+      ],
+      "description": "Specifies the type of the rule"
+    },
+    "age_unknown": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "warn",
+        "block"
+      ],
+      "description": "For 'age' rules only. Specifies what happens to a package version that has no known release date."
+    },
+    "denied": {
+      "type": "array",
+      "description": "Entries that are denied. For 'license' rules, list of license names. For 'malicious' rules, if the package has been flagged as malicious. For 'age' rules, a minimum age in days, for every package type or for one package type. For 'risk_severity' rules, a maximum vulnerability count per severity level. For 'package_version' rules, a package name and an exact version, a version wildcard, or a version range. Mutually exclusive with 'allowed'.",
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "allowed": {
+      "type": "array",
+      "description": "Entries that are allowed. For 'license' rules, list of license names. Mutually exclusive with 'denied'.",
+      "minItems": 1,
+      "maxItems": 1000
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "List of exceptions that bypass this rule. Each entry can specify either a package URL (PURL) or a vulnerability identifier (e.g. CVE).",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "purl": {
+            "type": "string",
+            "pattern": "^pkg:",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Package URL (PURL) format for the exception"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Vulnerability identifier (e.g. CVE) for the exception"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "purl"
+            ]
+          },
+          {
+            "required": [
+              "id"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "type",
+        "denied"
+      ]
+    },
+    {
+      "required": [
+        "type",
+        "allowed"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "license"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "denied": {
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "description": "The name of the license (SPDX human-readable name)"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "allowed": {
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "description": "The name of the license (SPDX human-readable name)"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "malicious"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "denied"
+        ],
+        "not": {
+          "required": [
+            "allowed"
+          ]
+        },
+        "properties": {
+          "denied": {
+            "items": {
+              "type": "object",
+              "required": [
+                "is_malicious"
+              ],
+              "properties": {
+                "is_malicious": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ],
+                  "description": "Whether the package is flagged by the malicious packages data feed."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "age"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "denied"
+        ],
+        "not": {
+          "required": [
+            "allowed"
+          ]
+        },
+        "properties": {
+          "denied": {
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": [
+                "newer_than"
+              ],
+              "properties": {
+                "newer_than": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 365,
+                  "description": "Specifies the minimum age in days. Package versions released fewer days ago than this are denied."
+                },
+                "purl_type": {
+                  "type": "string",
+                  "enum": [
+                    "maven",
+                    "npm",
+                    "pypi",
+                    "gem",
+                    "composer",
+                    "conan",
+                    "golang",
+                    "nuget",
+                    "cargo",
+                    "swift",
+                    "pub"
+                  ],
+                  "description": "Specifies the package type this entry applies to. An entry without a purl_type applies to every package type that has no entry of its own."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "dependentSchemas": {
+          "denied": {
+            "properties": {
+              "denied": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "type": "object",
+                      "not": {
+                        "required": [
+                          "purl_type"
+                        ]
+                      }
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "maven"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "npm"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "pypi"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "gem"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "composer"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "conan"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "golang"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "nuget"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "cargo"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "swift"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "purl_type": {
+                          "const": "pub"
+                        }
+                      },
+                      "required": [
+                        "purl_type"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "age_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "risk_severity"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "denied"
+        ],
+        "not": {
+          "required": [
+            "allowed"
+          ]
+        },
+        "properties": {
+          "denied": {
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "severity",
+                "threshold"
+              ],
+              "properties": {
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "critical",
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "description": "Severity level this count applies to."
+                },
+                "threshold": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Maximum number of vulnerabilities permitted at this severity. Strictly more than this is denied; 0 denies any vulnerability at this severity."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "dependentSchemas": {
+          "denied": {
+            "properties": {
+              "denied": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "severity": {
+                          "const": "critical"
+                        }
+                      },
+                      "required": [
+                        "severity"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "severity": {
+                          "const": "high"
+                        }
+                      },
+                      "required": [
+                        "severity"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "severity": {
+                          "const": "medium"
+                        }
+                      },
+                      "required": [
+                        "severity"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "type": "object",
+                      "properties": {
+                        "severity": {
+                          "const": "low"
+                        }
+                      },
+                      "required": [
+                        "severity"
+                      ]
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "package_version"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "denied"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "allowed"
+              ]
+            },
+            {
+              "required": [
+                "exceptions"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "denied": {
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "version"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "description": "The exact package name to deny."
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255,
+                  "pattern": "^(\\*|v?[0-9]([^*\\s,]*[^*.\\s,])?\\.\\*|[^*]+)$",
+                  "not": {
+                    "pattern": "[\\r\\n]"
+                  },
+                  "description": "The package version to deny. Either an exact version, such as 4.17.20, a wildcard at the end, such as * or 1.*, or <, <=, >, >= or = comparisons separated by spaces or commas, all of which must match, such as >=1.0.0 <2.0.0."
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20,
+                  "not": {
+                    "pattern": "[\\r\\n]"
+                  },
+                  "description": "Short reason shown to developers in the block message for this entry."
+                },
+                "reference_link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048,
+                  "pattern": "^https?://.+",
+                  "not": {
+                    "pattern": "[\\r\\n]"
+                  },
+                  "description": "Link to more information about this entry, such as a CVE page. Stored and shown in the UI only."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

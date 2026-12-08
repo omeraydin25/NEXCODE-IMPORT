@@ -1,0 +1,31 @@
+---
+# Translation coverage per locale, as a percentage of approved translations.
+# Updated daily by the Crowdin sync job, see
+# https://docs.gitlab.com/development/i18n/merging_translations/#translation-levels
+bg: 0
+cs_CZ: 57
+da_DK: 9
+de: 81
+en: 100
+eo: 4
+es: 87
+fil_PH: 0
+fr: 87
+gl_ES: 0
+ga_IE: 98
+id_ID: 99
+it: 87
+ja: 96
+ko: 85
+nb_NO: 10
+nl_NL: 0
+pl_PL: 0
+pt_BR: 87
+ro_RO: 24
+ru: 41
+si_LK: 4
+tr_TR: 84
+uk: 99
+zh_CN: 96
+zh_HK: 0
+zh_TW: 98

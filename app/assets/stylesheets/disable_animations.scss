@@ -1,0 +1,7 @@
+*:not(
+  /* Keep transition enabled where it would otherwise break specs */
+  .always-animate
+) {
+  transition: none !important;
+  animation: none !important;
+}

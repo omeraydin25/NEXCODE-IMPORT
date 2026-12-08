@@ -1,0 +1,9 @@
+---
+name: create_workforce_sync
+description: Grants the ability to start a workforce hierarchy sync
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - create_workforce_sync

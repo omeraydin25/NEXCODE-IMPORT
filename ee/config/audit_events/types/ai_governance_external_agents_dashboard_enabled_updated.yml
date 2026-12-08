@@ -1,0 +1,10 @@
+---
+name: ai_governance_external_agents_dashboard_enabled_updated
+description: The AI Governance setting for the external agents dashboard is changed on a group or project
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/642466
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276011
+feature_category: ai_governance
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Group, Project]

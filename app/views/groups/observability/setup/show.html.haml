@@ -1,0 +1,4 @@
+-# Group-level setup page -- delegates to the shared partial.
+- scope_label = s_('Observability|this group')
+
+= render 'shared/observability/setup/setup_page', setting: @setup_setting, access_requests_path: group_observability_access_requests_path(@group), enable_scope_label: scope_label, endpoint_configuration_partial: 'groups/observability/setup/endpoint_configuration', endpoint_configuration_locals: { configuration_settings: @setup_setting, has_pipelines_since_setup: @has_pipelines_since_setup, export_variable: @export_variable, covering_group: @covering_group, setup_details_visible: @setup_details_visible, group: @group }

@@ -1,0 +1,27 @@
+---
+table: members
+database: main
+ignored_columns:
+  - invite_token
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_members
+    consistency_checks:
+      - identifier: members
+        columns:
+          - access_level
+          - id
+          - member_namespace_id
+          - source_id
+          - source_type
+          - type
+          - updated_at
+    dedup_by:
+      - id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - member_namespace_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id

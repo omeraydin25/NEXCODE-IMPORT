@@ -1,0 +1,11 @@
+---
+name: merge_request_approval_policy_auto_bypass
+description: Allow service accounts and access tokens in bypass_settings to automatically bypass merge
+  request approval policies
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/579429
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273576
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642085
+milestone: '19.7'
+group: group::policy management
+type: wip
+default_enabled: false

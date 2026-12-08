@@ -1,0 +1,10 @@
+---
+name: duo_chat_effort_selection
+description: Shows an Effort row in the Duo Agentic Chat model picker and sends the chosen reasoning effort level with the request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634592
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266755
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640811
+milestone: '19.7'
+group: group::ai core infra
+type: gitlab_com_derisk
+default_enabled: false

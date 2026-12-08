@@ -1,0 +1,10 @@
+---
+name: record_code_owner_rule_syncs
+description: Record which merge request diff a merge request's code owner approval rules were last built from, and stop a sync from overwriting rules built from a newer diff
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/501768
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276195
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643741
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

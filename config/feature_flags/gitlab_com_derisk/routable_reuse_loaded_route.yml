@@ -1,0 +1,11 @@
+---
+name: routable_reuse_loaded_route
+description: Reuse the route found by Routable.find_by_full_path as the source's route
+  instead of reloading it
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644365
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276362
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643817
+milestone: '19.7'
+group: group::repository services
+type: gitlab_com_derisk
+default_enabled: false

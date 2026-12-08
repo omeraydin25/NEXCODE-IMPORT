@@ -1,0 +1,10 @@
+---
+name: artifact_registry_usage_limit_block
+description: Set and lift the Artifact Registry usage-limit block from the CustomersDot resolve verdict
+feature_issue_url: https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/2019
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275379
+rollout_issue_url:
+milestone: '19.7'
+group: group::container registry
+type: wip
+default_enabled: false

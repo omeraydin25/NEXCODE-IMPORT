@@ -1,0 +1,20 @@
+# @feature_category: duo_agent_platform
+
+query getMemoryGroups($search: String, $ids: [ID!]) {
+  groups(
+    topLevelOnly: true
+    allAvailable: false
+    search: $search
+    ids: $ids
+    sort: "name_asc"
+    first: 20
+  ) {
+    count
+    nodes {
+      id
+      name
+      fullPath
+      avatarUrl
+    }
+  }
+}

@@ -1,0 +1,100 @@
+# Included from rails.gitlab-ci.yml only when ENABLE_RSPEC_GITALY_MVCC is set or the MR has the
+# pipeline:run-gitaly-mvcc label. Keep that include rule in sync with .rails:rules:gitaly-mvcc.
+
+# Variants of Gitaly jobs where repositories will be created with the MVCC backend enabled.
+# These do not run automatically; set the pipeline:run-gitaly-mvcc label to trigger them all.
+rspec migration pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec migration pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc", rules]
+
+rspec background_migration pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec background_migration pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc", rules]
+
+rspec unit-a pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec unit-a pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc", rules]
+
+rspec unit-b pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec unit-b pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc", rules]
+
+rspec integration pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec integration pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc", rules]
+
+rspec system pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec system pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-system", rules]
+
+rspec-ee migration pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec-ee migration pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-ee", rules]
+
+rspec-ee background_migration pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec-ee background_migration pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-ee", rules]
+
+rspec-ee unit-a pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec-ee unit-a pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-ee", rules]
+
+rspec-ee unit-b pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec-ee unit-b pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-ee", rules]
+
+rspec-ee integration pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec-ee integration pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-ee", rules]
+
+rspec-ee system pg17 gitaly-mvcc:
+  description: "Catches specs that fail when Gitaly creates repositories with the MVCC backend; label-gated, allowed to fail"
+  extends:
+    - rspec-ee system pg17
+    - .gitaly-mvcc
+  rules:
+    - !reference [".rails:rules:gitaly-mvcc-ee-system", rules]

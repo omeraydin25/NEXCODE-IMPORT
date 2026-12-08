@@ -1,0 +1,11 @@
+---
+name: restrict_mcp_scope_to_mcp_server
+description: Reject mcp-scoped tokens on REST tool routes unless the MCP server dispatched
+  the request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638125
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270745
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644669
+milestone: '19.7'
+group: group::authorization
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,11 @@
+---
+name: ai_agent_session_reopen
+description: Reopen an ended external agent session that receives events from after
+  its end
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640561
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276073
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644366
+milestone: '19.7'
+group: group::ai governance
+type: gitlab_com_derisk
+default_enabled: false

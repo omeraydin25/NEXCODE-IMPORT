@@ -1,0 +1,9 @@
+---
+name: package_registry_swift_support
+description: Enables the Swift package registry API for a project.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/12233
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269486
+milestone: '19.7'
+group: group::package registry
+type: wip
+default_enabled: false

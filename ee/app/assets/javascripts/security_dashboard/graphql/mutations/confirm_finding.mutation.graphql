@@ -1,0 +1,10 @@
+# @feature_category: vulnerability_management
+mutation confirmFinding($projectPath: ID!, $uuid: String!, $comment: String) {
+  securityFindingConfirm(input: { projectPath: $projectPath, uuid: $uuid, comment: $comment }) {
+    errors
+    securityFinding {
+      id: uuid
+      state
+    }
+  }
+}

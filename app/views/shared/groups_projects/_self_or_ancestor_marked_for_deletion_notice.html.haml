@@ -1,0 +1,11 @@
+- return unless deletion_in_progress_or_scheduled_in_hierarchy_chain?(context)
+- action = deletion_scheduled_banner_action(context)
+
+= render Pajamas::AlertComponent.new(variant: :warning,
+  dismissible: false) do |c|
+  = c.with_body do
+    = self_or_ancestors_deletion_in_progress_or_scheduled_message(context)
+  - if action
+    - c.with_actions do
+      = render Pajamas::ButtonComponent.new(href: action[:path], button_options: { class: 'gl-alert-action' }) do
+        = action[:text]

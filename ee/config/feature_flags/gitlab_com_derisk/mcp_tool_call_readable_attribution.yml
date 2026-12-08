@@ -1,0 +1,10 @@
+---
+name: mcp_tool_call_readable_attribution
+description: Attribute MCP tool-call events and logs only to projects and groups the caller can read
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634984
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274161
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643273
+milestone: '19.7'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

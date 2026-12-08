@@ -1,0 +1,11 @@
+---
+name: sf_impact_m1
+description: Shows the Software Factory impact system dashboard in GitLab Intelligence.
+  Can be enabled for users or top-level groups.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642213
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274238
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642241
+milestone: '19.7'
+group: group::optimize
+type: wip
+default_enabled: false

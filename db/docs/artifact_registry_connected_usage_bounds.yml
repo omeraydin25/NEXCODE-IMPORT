@@ -1,0 +1,13 @@
+---
+table_name: artifact_registry_connected_usage_bounds
+classes:
+- ArtifactRegistry::ConnectedUsageBound
+feature_categories:
+- artifact_registry
+description: The start time of the last successful connected Artifact Registry usage run on a Self-Managed or
+  Dedicated instance, which the next connected run reads to choose where it starts. One row per instance.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275599
+milestone: '19.7'
+gitlab_schema: gitlab_main_cell_local
+notes: Exempted because Cell local table storing one instance-level value
+table_size: small

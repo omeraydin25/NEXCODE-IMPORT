@@ -1,0 +1,70 @@
+# @feature_category: continuous_delivery
+
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query cdApplicationServiceVersions(
+  $applicationId: CdApplicationID!
+  $first: Int
+  $after: String
+  $last: Int
+  $before: String
+) {
+  organization {
+    id
+    cdApplication(id: $applicationId) {
+      id
+      services(first: $first, after: $after, last: $last, before: $before) {
+        nodes {
+          id
+          name
+          artifactSources(first: 20) {
+            nodes {
+              id
+              sourceRef
+              versions(first: 100) {
+                nodes {
+                  id
+                  name
+                  createdAt
+                  verified
+                }
+              }
+            }
+          }
+          serviceEnvironmentHealths(first: 20) {
+            nodes {
+              id
+              environment {
+                id
+                name
+                tier
+              }
+              deployedVersions(first: 20) {
+                nodes {
+                  id
+                }
+              }
+            }
+          }
+        }
+        pageInfo {
+          ...PageInfo
+        }
+      }
+      versionSets(first: 1) {
+        nodes {
+          id
+          versionSetEntries(first: 100) {
+            nodes {
+              id
+              version {
+                id
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

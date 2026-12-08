@@ -1,0 +1,10 @@
+---
+name: interim_org_billing_ui
+description: Show the interim Organization billing page to owners of a nominated Organization
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633332
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273920
+rollout_issue_url:
+milestone: '19.7'
+group: group::subscription lifecycle
+type: wip
+default_enabled: false

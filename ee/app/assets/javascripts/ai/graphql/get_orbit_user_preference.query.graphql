@@ -1,0 +1,10 @@
+# @feature_category: web_chat
+
+query GetOrbitUserPreference {
+  currentUser {
+    id
+    userPreferences {
+      orbitSettings
+    }
+  }
+}

@@ -1,0 +1,14 @@
+---
+name: read_devops_adoption
+description: Grants the ability to read DevOps adoption data for a namespace.
+boundaries:
+  - group
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_devops_adoption
+assignable_when:
+  - condition: admin
+    boundaries:
+      - instance

@@ -1,0 +1,4 @@
+---
+name: create_project_repository
+description: Grants the ability to create a project's repository when it does not
+  exist yet

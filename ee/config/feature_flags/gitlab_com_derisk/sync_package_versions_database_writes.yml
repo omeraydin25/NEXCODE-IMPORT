@@ -1,0 +1,11 @@
+---
+name: sync_package_versions_database_writes
+description: Lets the package version sync write to the package metadata database.
+  Disable it to stop syncs, including runs already in progress, within about two minutes.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639688
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276532
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639698
+milestone: '19.7'
+group: group::composition analysis
+type: gitlab_com_derisk
+default_enabled: false

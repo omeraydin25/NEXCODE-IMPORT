@@ -1,0 +1,3 @@
+---
+name: update_aws_configuration
+description: Grants the ability to configure the AWS integration of a project.

@@ -1,0 +1,27 @@
+fragment ArtifactRegistryListedVersion on ArtifactRegistryVersion {
+  id
+  version
+  distTags
+  epoch @gl_introduced(version: "19.7.0")
+  release @gl_introduced(version: "19.7.0")
+  architecture @gl_introduced(version: "19.7.0")
+  sizeBytes
+  createdAt
+  createdBy {
+    id
+    name
+  }
+  project {
+    id
+    name
+    fullPath
+    webPath
+  }
+  gitCommitSha: commitSha
+  job @gl_introduced(version: "19.7.0") {
+    id
+    webPath
+    refName
+    refPath
+  }
+}

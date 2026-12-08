@@ -1,0 +1,18 @@
+# @feature_category: deployment_management
+query agentConfigurations($projectPath: ID!) {
+  project(fullPath: $projectPath) {
+    id
+    agentConfigurations {
+      nodes {
+        agentName
+      }
+    }
+
+    clusterAgents {
+      nodes {
+        id
+        name
+      }
+    }
+  }
+}

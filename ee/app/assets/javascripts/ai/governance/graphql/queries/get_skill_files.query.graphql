@@ -1,0 +1,20 @@
+# @feature_category: compliance_management
+query getSkillFiles($fullPath: ID!, $path: String!, $ref: String!) {
+  project(fullPath: $fullPath) {
+    id
+    repository {
+      tree(path: $path, ref: $ref, recursive: true) {
+        blobs(first: 100) {
+          nodes {
+            id
+            path
+            webPath
+          }
+          pageInfo {
+            hasNextPage
+          }
+        }
+      }
+    }
+  }
+}

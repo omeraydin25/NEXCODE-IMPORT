@@ -1,0 +1,6 @@
+# @feature_category: infrastructure_as_code
+mutation unlockState($stateID: TerraformStateID!) {
+  terraformStateUnlock(input: { id: $stateID }) {
+    errors
+  }
+}

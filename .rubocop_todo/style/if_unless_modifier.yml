@@ -1,0 +1,26 @@
+---
+# Cop supports --autocorrect.
+Style/IfUnlessModifier:
+  Exclude:
+    - 'app/models/container_registry/event.rb'
+    - 'app/validators/addressable_url_validator.rb'
+    - 'ee/app/models/concerns/elastic/application_versioned_search.rb'
+    - 'ee/app/workers/audit_events/audit_event_streaming_worker.rb'
+    - 'ee/db/geo/migrate/20170627195211_add_index_to_project_registry.rb'
+    - 'ee/db/geo/migrate/20180402170913_add_missing_on_primary_to_job_artifact_registry.rb'
+    - 'ee/lib/elastic/latest/custom_language_analyzers.rb'
+    - 'ee/lib/elastic/latest/git_instance_proxy.rb'
+    - 'ee/lib/gitlab/geo/oauth/logout_token.rb'
+    - 'lib/container_registry/base_client.rb'
+    - 'lib/container_registry/client.rb'
+    - 'lib/gitlab/cache/ci/project_pipeline_status.rb'
+    - 'lib/gitlab/ci/parsers/coverage/documents/cobertura_document.rb'
+    - 'lib/gitlab/ci/reports/security/finding.rb'
+    - 'lib/gitlab/content_security_policy/config_loader.rb'
+    - 'lib/gitlab/data_builder/deployment.rb'
+    - 'lib/gitlab/database/background_migration/batched_job.rb'
+    - 'lib/gitlab/database/background_migration/batched_migration_wrapper.rb'
+    - 'lib/gitlab/event_store/event.rb'
+    - 'lib/gitlab/usage_data_counters/base_counter.rb'
+    - 'lib/gitlab/usage_data_counters/hll_redis_counter.rb'
+    - 'rubocop/cop/gitlab/event_store_subscriber.rb'

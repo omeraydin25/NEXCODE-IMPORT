@@ -1,0 +1,84 @@
+# Included from rails.gitlab-ci.yml only when these jobs can run. Keep that include rule in sync
+# with .rails:rules:single-db-sec-connection.
+
+rspec unit-a pg17 single-db-sec-connection:
+  description: "Repeats the single-db unit-a run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec unit-a pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-unit-a-parallel
+    - .rails:rules:single-db-sec-connection
+
+rspec unit-b pg17 single-db-sec-connection:
+  description: "Repeats the single-db unit-b run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec unit-b pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-unit-b-parallel
+    - .rails:rules:single-db-sec-connection
+
+rspec integration pg17 single-db-sec-connection:
+  description: "Repeats the single-db integration run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec integration pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-integration-parallel
+    - .rails:rules:single-db-sec-connection
+
+rspec system pg17 single-db-sec-connection:
+  description: "Repeats the single-db system run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec system pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-system-parallel
+  rules:
+    - !reference [".rails:rules:only-run-system-if-medium-runners-available", rules]
+    - !reference [".rails:rules:single-db-sec-connection", rules]
+
+rspec-ee migration pg17 single-db-sec-connection:
+  description: "Repeats the EE single-db migration run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec-ee migration pg17
+    - .single-db-sec-connection-rspec
+    - .rails:rules:single-db-sec-connection-ee
+
+rspec-ee background_migration pg17 single-db-sec-connection:
+  description: "Repeats the EE single-db background_migration run under the sec-connection label; SEC_CONNECTION_DB is not read"
+  extends:
+    - rspec-ee background_migration pg17
+    - .single-db-sec-connection-rspec
+    - .rails:rules:single-db-sec-connection-ee
+
+rspec-ee unit-a pg17 single-db-sec-connection:
+  description: "Repeats the EE single-db unit-a run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec-ee unit-a pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-ee-unit-a-parallel
+    - .rails:rules:single-db-sec-connection-ee
+
+rspec-ee unit-b pg17 single-db-sec-connection:
+  description: "Repeats the EE single-db unit-b run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec-ee unit-b pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-ee-unit-b-parallel
+    - .rails:rules:single-db-sec-connection-ee
+
+rspec-ee integration pg17 single-db-sec-connection:
+  description: "Repeats the EE single-db integration run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec-ee integration pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-ee-integration-parallel
+    - .rails:rules:single-db-sec-connection-ee
+
+rspec-ee system pg17 single-db-sec-connection:
+  description: "Repeats the EE single-db system run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - rspec-ee system pg17
+    - .single-db-sec-connection-rspec
+    - .rspec-ee-system-parallel
+  rules:
+    - !reference [".rails:rules:only-run-system-if-medium-runners-available", rules]
+    - !reference [".rails:rules:single-db-sec-connection-ee", rules]

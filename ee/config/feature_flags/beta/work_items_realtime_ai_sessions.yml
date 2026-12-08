@@ -1,0 +1,10 @@
+---
+name: work_items_realtime_ai_sessions
+description: Broadcast namespace work item change events when an AI session on a work item is created or changes status
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/631871
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270128
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645189
+milestone: '19.7'
+group: group::planning views
+type: beta
+default_enabled: false

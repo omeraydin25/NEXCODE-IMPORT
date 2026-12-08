@@ -1,0 +1,12 @@
+---
+name: AddActiveToProjects
+version: '20261119120000'
+description: Adds an active boolean field to the projects ES index mapping. Like
+  archived it is ancestor-aware, and it also folds in deletion scheduling so it can
+  express the self_and_ancestors_active scope ProjectsFinder filters on
+group: group::global search
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272800
+obsolete: false
+marked_obsolete_by_url:
+marked_obsolete_in_milestone:

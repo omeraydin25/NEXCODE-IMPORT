@@ -1,0 +1,6 @@
+# @feature_category: pipeline_composition
+query getAppStatus {
+  app @client {
+    status
+  }
+}

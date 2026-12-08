@@ -1,0 +1,10 @@
+---
+name: credit_caps_daily_cap
+description: Enables setting per-user daily credit caps on the Credit caps page
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639092
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272630
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641253
+milestone: '19.7'
+group: group::cost management
+type: beta
+default_enabled: false

@@ -1,0 +1,10 @@
+---
+name: read_workspace
+description: Grants the ability to read a workspace and its variables.
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_workspace
+  - read_workspace_variable

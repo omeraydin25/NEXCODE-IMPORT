@@ -1,0 +1,9 @@
+---
+name: track_job_interventions
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/17941
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230091
+rollout_issue_url: ''
+milestone: '19.7'
+group: group::pipeline execution
+type: wip
+default_enabled: false

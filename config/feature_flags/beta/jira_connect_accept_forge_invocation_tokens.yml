@@ -1,0 +1,10 @@
+---
+name: jira_connect_accept_forge_invocation_tokens
+description: Accept Forge Invocation Tokens on the Jira Connect controllers
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642893
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274997
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643121
+milestone: '19.7'
+group: group::work items
+type: beta
+default_enabled: false

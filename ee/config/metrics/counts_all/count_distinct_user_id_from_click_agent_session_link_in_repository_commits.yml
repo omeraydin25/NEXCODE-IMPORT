@@ -1,0 +1,24 @@
+---
+key_path: redis_hll_counters.count_distinct_user_id_from_click_agent_session_link_in_repository_commits
+description: Count of unique users who clicked a link that opens a GitLab Duo Agent session from the repository commits list
+product_group: agentic_preview
+product_categories:
+- source_code_management
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.5'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260624
+time_frame:
+- 28d
+- 7d
+data_source: internal_events
+data_category: optional
+tiers:
+- premium
+- ultimate
+events:
+- name: click_agent_session_link
+  unique: user.id
+  filter:
+    label: repository_commits

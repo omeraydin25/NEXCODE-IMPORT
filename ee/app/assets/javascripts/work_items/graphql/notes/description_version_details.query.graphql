@@ -1,0 +1,15 @@
+# @feature_category: team_planning
+query workItemDescriptionVersionDetails($noteId: NoteID!) {
+  note(id: $noteId) {
+    id
+    systemNoteMetadata {
+      id
+      descriptionVersion {
+        id
+        diffPath
+        deletePath
+        canDelete
+      }
+    }
+  }
+}

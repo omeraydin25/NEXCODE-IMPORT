@@ -1,0 +1,21 @@
+---
+key_path: counts.count_external_agent_audit_events_by_agent_type
+description: Number of AI audit events from external agent sessions stored in PostgreSQL, broken down by agent type
+product_group: ai_governance
+product_categories:
+- ai_governance
+performance_indicator_type: []
+value_type: object
+status: active
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269816
+time_frame:
+- 28d
+- all
+data_source: database
+data_category: optional
+instrumentation_class: CountExternalAgentAuditEventsByAgentTypeMetric
+value_json_schema: ee/config/metrics/object_schemas/external_agent_audit_events_by_agent_type.json
+tiers:
+- premium
+- ultimate

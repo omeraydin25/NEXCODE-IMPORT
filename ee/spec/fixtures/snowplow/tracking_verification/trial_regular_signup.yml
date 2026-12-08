@@ -1,0 +1,19 @@
+---
+page_view_events:
+  - /-/trial_registrations/new
+  - /users/identity_verification
+  - /users/identity_verification/success
+  - /users/sign_up/welcome
+structured_events:
+  - category: 'trial_registrations:new'
+    action: 'register'
+    label: 'trial_registration'
+  - category: 'users:identity_verification:show'
+    action: 'render'
+    label: 'trial_registration'
+  - category: 'users:identity_verification:success'
+    action: 'render'
+    label: 'trial_registration'
+  - category: 'registrations:welcome:show'
+    action: 'render'
+    label: 'trial_registration'

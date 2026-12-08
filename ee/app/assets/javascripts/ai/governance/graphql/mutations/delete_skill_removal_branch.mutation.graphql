@@ -1,0 +1,6 @@
+# @feature_category: compliance_management
+mutation deleteSkillRemovalBranch($projectPath: ID!, $name: String!) {
+  branchDelete(input: { projectPath: $projectPath, name: $name }) {
+    errors
+  }
+}

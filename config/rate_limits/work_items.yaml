@@ -1,0 +1,20 @@
+# Rate limit contract for the Work Items limiters.
+# Loaded at boot by Gitlab::RateLimit::RuleDocument and checked in CI by
+# `bundle exec rake gitlab:rate_limits:validate`.
+# Schema: gitlab.ratelimit.config.v1 AvailableLimiters, from gitlab-org/protos.
+#
+# A limiter is declared with its description in exactly one file. A later file
+# may list it again with available_properties only.
+available_limiters:
+  applimiter_graphql_participant_fields:
+    description: Gitlab::ApplicationRateLimiter key graphql_participant_fields. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - ip
+      - rate_limit_enforced
+  applimiter_participant_walk_seconds:
+    description: Gitlab::ApplicationRateLimiter key participant_walk_seconds. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - ip
+      - rate_limit_enforced

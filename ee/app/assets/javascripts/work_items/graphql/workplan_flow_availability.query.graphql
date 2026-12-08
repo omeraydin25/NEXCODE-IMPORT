@@ -1,0 +1,24 @@
+# @feature_category: team_planning
+
+# Kept out of the shared WorkItemPermissions fragment, because `generateWorkItemAgentPlan`
+# is evaluated per project and would add queries to work item lists.
+query workplanFlowAvailability($fullPath: ID!, $workItemId: WorkItemID!) {
+  workItem(id: $workItemId) {
+    id
+    userPermissions {
+      generateWorkItemAgentPlan @gl_introduced(version: "19.7.0")
+    }
+  }
+  project(fullPath: $fullPath) {
+    id
+    namespace {
+      id
+    }
+    duoFeaturesEnabled
+    duoWorkflowStatusCheck {
+      remoteFlowsEnabled
+      foundationalFlowsEnabled
+      enabledFoundationalFlows
+    }
+  }
+}

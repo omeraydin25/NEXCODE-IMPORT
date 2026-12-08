@@ -1,0 +1,10 @@
+---
+name: work_item_test_case_migration
+description: Migrate legacy test cases to work item test cases
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/20594
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274965
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643059
+milestone: '19.7'
+group: group::work items
+type: wip
+default_enabled: false

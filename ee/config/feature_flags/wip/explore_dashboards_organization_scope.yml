@@ -1,0 +1,11 @@
+---
+name: explore_dashboards_organization_scope
+description: Shows an Organization option in the Explore analytics dashboards
+  scope picker for users who can read organization-wide analytics.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/628028
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270970
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640161
+milestone: '19.7'
+group: group::optimize
+type: wip
+default_enabled: false

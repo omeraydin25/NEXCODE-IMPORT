@@ -1,0 +1,9 @@
+---
+migration_job_name: BackfillTermAgreementsTermUuid
+description: Copies the UUID of each agreement's terms from application_setting_terms into term_agreements.term_uuid
+feature_category: system_access
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273428
+milestone: '19.7'
+queued_migration_version: 20261123033954
+gitlab_schema: gitlab_main_cell_setting
+finalized_by: # version of the migration that finalized this BBM

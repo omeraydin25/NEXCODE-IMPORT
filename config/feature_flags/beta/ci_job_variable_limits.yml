@@ -1,0 +1,10 @@
+---
+name: ci_job_variable_limits
+description: Checks job variables against the plan count and value size limits for top-level namespaces.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/613417
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271800
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640709
+milestone: '19.7'
+group: group::pipeline authoring
+type: beta
+default_enabled: true

@@ -1,0 +1,16 @@
+---
+name: read_member_approval
+description: Grants the ability to read billable member promotion requests.
+boundaries:
+  - group
+  - project
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_member_approval
+assignable_when:
+  - condition: self_managed
+  - condition: admin
+    boundaries:
+      - instance

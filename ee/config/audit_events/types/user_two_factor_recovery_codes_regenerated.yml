@@ -1,0 +1,12 @@
+---
+name: user_two_factor_recovery_codes_regenerated
+description:
+  A user regenerates their two-factor authentication recovery codes from their profile or over SSH.
+  Group scope is only available for enterprise users.
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/377621
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274558
+milestone: '19.7'
+feature_category: system_access
+saved_to_database: true
+streamed: true
+scope: [User, Group]

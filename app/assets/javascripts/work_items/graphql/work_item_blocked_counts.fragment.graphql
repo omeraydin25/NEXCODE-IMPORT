@@ -1,0 +1,3 @@
+fragment WorkItemBlockedCounts on WorkItem {
+  id
+}

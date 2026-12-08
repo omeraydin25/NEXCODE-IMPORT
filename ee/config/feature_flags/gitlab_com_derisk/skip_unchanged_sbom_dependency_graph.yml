@@ -1,0 +1,11 @@
+---
+name: skip_unchanged_sbom_dependency_graph
+description: Skip rewriting sbom_graph_paths when a project's dependency graph has
+  not changed
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639884
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271677
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640601
+milestone: '19.7'
+group: group::security foundations
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,10 @@
+---
+name: arcade
+description: Show Arcade games in global search results.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com/-/work_items/3673
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267814
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/631409
+milestone: '19.7'
+type: wip
+group: group::design system
+default_enabled: false

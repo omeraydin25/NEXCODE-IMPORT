@@ -1,0 +1,9 @@
+# @feature_category: knowledge_graph
+mutation orbitExcludedGroupDestroy($groupPath: ID!) {
+  orbitExcludedGroupDestroy(input: { groupPath: $groupPath }) {
+    group {
+      id
+    }
+    errors
+  }
+}

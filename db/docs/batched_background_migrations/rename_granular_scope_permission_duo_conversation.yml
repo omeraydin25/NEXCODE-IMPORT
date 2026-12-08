@@ -1,0 +1,10 @@
+---
+migration_job_name: RenameGranularScopePermissionDuoConversation
+description: Renames the delete_conversation_thread assignable permission to
+  delete_duo_conversation in granular scopes.
+feature_category: permissions
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277033
+milestone: '19.7'
+queued_migration_version: 20261202131806
+gitlab_schema: gitlab_main_org
+finalized_by: # version of the migration that finalized this BBM

@@ -1,0 +1,5 @@
+- breadcrumb_title s_('DependencyFirewall|Dependency firewall')
+- page_title s_('DependencyFirewall|Dependency firewall')
+- dashboard_data = { namespace_type: 'project', full_path: @project.full_path, new_policy_path: new_project_security_policy_path(@project, type: 'dependency_firewall_policy', continue: { to: project_security_dependency_firewall_path(@project) }), disable_new_policy: (!can_create_or_modify_security_policy?(@project)).to_s, package_rules_enabled: Security::DependencyFirewall::Availability.package_version_rules_enabled?(@project).to_s }
+
+#js-dependency-firewall-dashboard{ data: dashboard_data }

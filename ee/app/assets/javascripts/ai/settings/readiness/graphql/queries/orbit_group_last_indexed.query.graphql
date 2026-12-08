@@ -1,0 +1,12 @@
+# @feature_category: knowledge_graph
+
+query getOrbitGroupLastIndexed($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    orbit {
+      indexing {
+        lastCompletedAt
+      }
+    }
+  }
+}

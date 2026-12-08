@@ -1,0 +1,377 @@
+{
+  "version": 3,
+  "name": "NIST AI RMF",
+  "description": "NIST AI Risk Management Framework compliance requirements",
+  "color": "#1F4E79",
+  "requirements": [
+    {
+      "name": "GV-1.6-001 AI system inventory",
+      "description": "Enumerate organizational GAI systems for incorporation into AI system inventory and adjust AI system inventory requirements to account for GAI risks.",
+      "controls": [
+        {
+          "name": "model_registry_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_registry_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "model_experiments_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_experiments_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "GV-1.6-003 Inventory entry details",
+      "description": "In addition to general model, governance, and risk information, consider the following items in GAI system inventory entries: Data provenance information (e.g., source, signatures, versioning, watermarks); Known issues reported from internal bug tracking or external information sharing resources [...]; Human oversight roles and responsibilities; [...] Underlying foundation models, versions of underlying models, and access modes.",
+      "controls": [
+        {
+          "name": "model_registry_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_registry_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "model_experiments_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_experiments_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS-2.6-004 Review AI outputs, including generated code",
+      "description": "Review GAI system outputs for validity and safety: Review generated code to assess risks that may arise from unreliable downstream decision-making.",
+      "controls": [
+        {
+          "name": "scanner_sast_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_sast_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_code_quality_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_code_quality_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "minimum_approvals_required_2",
+          "control_type": "internal",
+          "expression": {
+            "field": "minimum_approvals_required",
+            "operator": ">=",
+            "value": 2
+          }
+        },
+        {
+          "name": "merge_request_prevent_author_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_author_approval",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS-2.7-001 Security measures",
+      "description": "Apply established security measures to: Assess likelihood and magnitude of vulnerabilities and threats such as backdoors, compromised dependencies, data breaches, eavesdropping, man-in-the-middle attacks, reverse engineering, autonomous agents, model theft or exposure of model weights, AI inference, bypass, extraction, and other baseline security concerns.",
+      "controls": [
+        {
+          "name": "scanner_dep_scanning_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_dep_scanning_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_container_scanning_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_container_scanning_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_sast_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_sast_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_secret_detection_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_secret_detection_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "delete_tools_require_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "delete_tools_require_approval",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS-2.7-006 Rate of implementing security recommendations",
+      "description": "Measure the rate at which recommendations from security checks and incidents are implemented. Assess how quickly the AI system can adapt and improve based on lessons learned from security incidents and feedback.",
+      "controls": [
+        {
+          "name": "vulnerabilities_slo_days_over_threshold",
+          "control_type": "internal",
+          "expression": {
+            "field": "vulnerabilities_slo_days_over_threshold",
+            "operator": "=",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS-2.8-003 Version control across the AI lifecycle",
+      "description": "Use digital content transparency solutions to enable the documentation of each instance where content is generated, modified, or shared to provide a tamper-proof history of the content, promote transparency, and enable traceability. Robust version control systems can also be applied to track changes across the AI lifecycle over time.",
+      "controls": [
+        {
+          "name": "require_signed_commits",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_signed_commits",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "force_push_disabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "force_push_disabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "default_branch_protected",
+          "control_type": "internal",
+          "expression": {
+            "field": "default_branch_protected",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "branch_deletion_disabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "branch_deletion_disabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "duo_agentic_flow_audit_events_streaming",
+          "control_type": "internal",
+          "expression": {
+            "field": "duo_agentic_flow_audit_events_streaming",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MS-2.9-002 Model details documentation",
+      "description": "Document GAI model details including: Proposed use and organizational value; Assumptions and limitations, Data collection methodologies; Data provenance; Data quality; Model architecture (e.g., convolutional neural network, transformers, etc.); Optimization objectives; Training algorithms; RLHF approaches; Fine-tuning or retrieval-augmented generation approaches; Evaluation data; Ethical considerations; Legal and regulatory requirements.",
+      "controls": [
+        {
+          "name": "model_registry_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_registry_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "model_experiments_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_experiments_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MG-2.2-001 Compare AI outputs against risk tolerance",
+      "description": "Compare GAI system outputs against pre-defined organization risk tolerance, guidelines, and principles, and review and test AI-generated content against these guidelines.",
+      "controls": [
+        {
+          "name": "minimum_approvals_required_2",
+          "control_type": "internal",
+          "expression": {
+            "field": "minimum_approvals_required",
+            "operator": ">=",
+            "value": 2
+          }
+        },
+        {
+          "name": "merge_request_prevent_author_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_author_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "code_owner_approval_required",
+          "control_type": "internal",
+          "expression": {
+            "field": "code_owner_approval_required",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "duo_agentic_flow_governance_oversight_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "duo_agentic_flow_governance_oversight_configured",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MG-3.1-002 Value-chain risk testing",
+      "description": "Test GAI system value chain risks (e.g., data poisoning, malware, other software and hardware vulnerabilities; labor practices; data privacy and localization compliance; geopolitical alignment).",
+      "controls": [
+        {
+          "name": "scanner_dep_scanning_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_dep_scanning_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_container_scanning_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_container_scanning_running",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MG-3.2-002 Pre-trained model adaptation documentation",
+      "description": "Document how pre-trained models have been adapted (e.g., fine-tuned, or retrieval-augmented generation) for the specific generative task, including any data augmentations, parameter adjustments, or other modifications. Access to un-tuned (baseline) models supports debugging the relative influence of the pre-trained weights compared to the fine-tuned model weights or other system updates.",
+      "controls": [
+        {
+          "name": "model_registry_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_registry_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "model_experiments_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_experiments_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MG-3.2-003 Training data and architecture documentation",
+      "description": "Document sources and types of training data and their origins, potential biases present in the data related to the GAI application and its content provenance, architecture, training process of the pre-trained model including information on hyperparameters, training duration, and any fine-tuning or retrieval-augmented generation processes applied.",
+      "controls": [
+        {
+          "name": "model_registry_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_registry_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "model_experiments_access_level_configured",
+          "control_type": "internal",
+          "expression": {
+            "field": "model_experiments_access_level_configured",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "MG-4.3-002 Record and track AI errors and near-misses",
+      "description": "Establish and maintain policies and procedures to record and track GAI system reported errors, near-misses, and negative impacts.",
+      "controls": [
+        {
+          "name": "issue_tracking_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "issue_tracking_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "error_tracking_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "error_tracking_enabled",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

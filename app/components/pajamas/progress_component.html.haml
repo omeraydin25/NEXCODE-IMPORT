@@ -1,0 +1,5 @@
+.gl-progress-bar.progress
+  .gl-progress{ class: "gl-progress-bar-#{@variant}",
+    style: "transform: scaleX(#{@value / @max});",
+    role: "progressbar",
+    aria: { label: @aria_label, valuemin: 0, valuemax: format_number(@max), valuenow: format_number(@value) } }

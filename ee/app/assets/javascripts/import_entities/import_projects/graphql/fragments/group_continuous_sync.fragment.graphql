@@ -1,0 +1,6 @@
+fragment ImportGroupContinuousSync on Group {
+  id
+  licensedFeatureAvailability(feature: GITHUB_CONTINUOUS_SYNC) {
+    available
+  }
+}

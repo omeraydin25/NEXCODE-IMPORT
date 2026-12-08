@@ -1,0 +1,12 @@
+---
+name: read_cloud_connector_status
+description: Grants the ability to run the Cloud Connector status checks and read their results
+available_for:
+  - granular_access_token
+permissions:
+  - read_cloud_connector_status
+boundaries:
+  - instance
+assignable_when:
+  - condition: admin
+  - condition: self_managed

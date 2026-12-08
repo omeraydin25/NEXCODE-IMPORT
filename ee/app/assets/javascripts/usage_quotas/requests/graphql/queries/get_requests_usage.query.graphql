@@ -1,0 +1,19 @@
+# @feature_category: consumables_cost_management
+query getRequestsUsage($fullPath: ID!) {
+  requestsUsage(fullPath: $fullPath) @client {
+    updatedAt
+    planName
+    requestCount
+    wouldBlockCount
+    busiestMinutes {
+      startedAt
+      used
+      limit
+    }
+    busiestHours {
+      startedAt
+      used
+      limit
+    }
+  }
+}

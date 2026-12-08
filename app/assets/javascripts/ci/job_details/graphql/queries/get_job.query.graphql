@@ -1,0 +1,22 @@
+#import "~/ci/job_details/graphql/fragments/ci_job.fragment.graphql"
+#import "~/graphql_shared/fragments/ci_icon.fragment.graphql"
+
+query getJob($fullPath: ID!, $id: JobID!) {
+  project(fullPath: $fullPath) {
+    id
+    job(id: $id) {
+      ...BaseCiJob
+      manualJob
+      jobDescription @gl_introduced(version: "19.7.0")
+      inputsSpec {
+        name
+      }
+      name
+      detailedStatus {
+        ...CiIcon
+      }
+      startedAt
+      createdAt
+    }
+  }
+}

@@ -1,0 +1,11 @@
+---
+name: zoekt_prioritize_delete_tasks
+description: Hand Zoekt nodes their delete tasks before indexing tasks, and cap pending
+  delete tasks per node instead of across all nodes.
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269048
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638994
+milestone: '19.7'
+group: group::global search
+type: gitlab_com_derisk
+default_enabled: false

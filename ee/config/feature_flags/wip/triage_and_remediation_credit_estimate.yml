@@ -1,0 +1,10 @@
+---
+name: triage_and_remediation_credit_estimate
+description: Estimate the monthly credits of a triage and remediation profile in the profile wizard
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639406
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274691
+rollout_issue_url:
+milestone: '19.7'
+group: group::security controls
+type: wip
+default_enabled: false

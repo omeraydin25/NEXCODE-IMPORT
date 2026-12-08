@@ -1,0 +1,132 @@
+# A change is a new file with a higher `version`. A breaking change also raises `minimum_version`, which turns
+# off the triggers of every project built from a lower version until it updates (ADR 008).
+version: 1
+minimum_version: 1
+
+flows:
+  triage:
+    foundational: triage/v1
+    catalog: { project: gitlab-org/gitlab, name: Software Factory Triage }
+  generate_workplan:
+    foundational: workplan/v1
+  developer:
+    foundational: developer/v1
+  relay:
+    foundational: relay/v1
+    catalog: { project: gitlab-org/gitlab, name: Software Factory Relay }
+
+stages:
+  triage: { flow: triage }
+  plan: { flow: generate_workplan }
+  build: { flow: developer }
+  review: { flow: developer }
+
+requires:
+  flows_enabled: [triage, generate_workplan, developer, relay]
+  project_settings: [auto_duo_code_review_enabled, duo_code_review_decisions_enabled]
+
+entry_work_item_types: [Issue]
+
+triggers:
+  triage:
+    stage: triage
+    flow: $[[ stages.triage.flow ]]
+    description: 'Software Factory: triage'
+    event_types: [work_item]
+    filter:
+      work_item:
+        match: all
+        rules:
+          - { field: action, operator: in, value: [status_changed] }
+          - { field: status.name, operator: in, value: ['$[[ status.triage ]]'] }
+          - { field: work_item_type_id, operator: in, value: ['$[[ entry_work_item_type_ids ]]'] }
+    on_finish: null
+
+  approved_plan:
+    stage: triage
+    only_if: $[[ status.plan_approved ]]
+    flow: $[[ stages.triage.flow ]]
+    description: 'Software Factory: approved plan'
+    event_types: [work_item]
+    filter:
+      work_item:
+        match: all
+        rules:
+          - { field: action, operator: in, value: [status_changed] }
+          - { field: status.name, operator: in, value: ['$[[ status.plan_approved ]]'] }
+          - { field: work_item_type_id, operator: in, value: ['$[[ entry_work_item_type_ids ]]'] }
+          - { field: software_factory_enabled, operator: in, value: [true] }
+    on_finish: null
+
+  plan:
+    stage: plan
+    flow: $[[ stages.plan.flow ]]
+    description: 'Software Factory: plan'
+    event_types: [work_item]
+    filter:
+      work_item:
+        match: all
+        rules:
+          - { field: action, operator: in, value: [status_changed] }
+          - { field: status.name, operator: in, value: ['$[[ status.plan ]]'] }
+          - { field: work_item_type_id, operator: in, value: ['$[[ entry_work_item_type_ids ]]'] }
+    on_finish:
+      stage: triage
+
+  build:
+    stage: build
+    flow: $[[ stages.build.flow ]]
+    description: 'Software Factory: build'
+    event_types: [work_item]
+    filter:
+      work_item:
+        match: all
+        rules:
+          - { field: action, operator: in, value: [status_changed] }
+          - { field: status.name, operator: in, value: ['$[[ status.build ]]'] }
+          - { field: software_factory_enabled, operator: in, value: [true] }
+    on_finish:
+      stage: next
+      merge_requests_ready: $[[ stages.build.mark_merge_requests_ready ]]
+
+  review_loop:
+    stage: review
+    flow: $[[ stages.review.flow ]]
+    description: 'Software Factory: review loop'
+    event_types: [merge_request]
+    filter:
+      merge_request:
+        match: all
+        rules:
+          - { field: action, operator: in, value: [requested_changes, pipeline_failed] }
+          - { field: created_by_flow, operator: in, value: [true] }
+          - { field: draft, operator: in, value: [false] }
+    on_finish: null
+
+  merge_conflict:
+    stage: review
+    flow: $[[ stages.review.flow ]]
+    description: 'Software Factory: merge conflict'
+    event_types: [merge_request_code_conflict]
+    filter:
+      merge_request_code_conflict:
+        match: all
+        rules:
+          - { field: created_by_flow, operator: in, value: [true] }
+          - { field: draft, operator: in, value: [false] }
+    on_finish: null
+
+  relay:
+    requires_stage: build
+    flow: relay
+    description: 'Software Factory: relay'
+    event_types: [merge_request]
+    filter:
+      merge_request:
+        match: all
+        rules:
+          - { field: action, operator: in, value: [merged] }
+          - { field: created_by_flow, operator: in, value: [true] }
+          - { field: draft, operator: in, value: [false] }
+          - { field: closes_blocking_work_item, operator: in, value: [true] }
+    on_finish: null

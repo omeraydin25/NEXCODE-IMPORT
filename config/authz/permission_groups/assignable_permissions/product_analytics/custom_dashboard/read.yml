@@ -1,0 +1,10 @@
+---
+name: read_custom_dashboard
+description: Grants the ability to read custom dashboards.
+boundaries:
+  - group
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_custom_dashboard

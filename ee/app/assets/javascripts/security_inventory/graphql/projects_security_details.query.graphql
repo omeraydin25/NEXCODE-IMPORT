@@ -1,0 +1,99 @@
+# @feature_category: security_asset_inventories
+query ProjectsSecurityDetails(
+  $fullPath: ID!
+  $projectsFirst: Int
+  $projectsAfter: String
+  $projectsLast: Int
+  $projectsBefore: String
+  $hasSearch: Boolean!
+  $search: String
+  $namespaceId: NamespaceID!
+  $vulnerabilityCountFilters: [VulnerabilityCountFilterInput!]
+  $securityAnalyzerFilters: [AnalyzerFilterInput!]
+  $attributeFilters: [AttributeFilterInput!]
+  $hasScanners: Boolean
+  $hasFailedOrWarning: Boolean
+  $hasStale: Boolean
+  $triggerType: ScanProfileTriggerType
+  $hasTriageCoverage: Boolean
+  $canReadAttributes: Boolean!
+  $showCapabilities: Boolean!
+) {
+  group(fullPath: $fullPath) {
+    id
+  }
+  namespaceSecurityProjects(
+    namespaceId: $namespaceId
+    vulnerabilityCountFilters: $vulnerabilityCountFilters
+    securityAnalyzerFilters: $securityAnalyzerFilters
+    attributeFilters: $attributeFilters
+    hasScanners: $hasScanners
+    hasFailedOrWarning: $hasFailedOrWarning
+    hasStale: $hasStale
+    triggerType: $triggerType
+    hasTriageCoverage: $hasTriageCoverage
+    first: $projectsFirst
+    after: $projectsAfter
+    last: $projectsLast
+    before: $projectsBefore
+    search: $search
+    includeSubgroups: $hasSearch
+  ) {
+    edges {
+      node {
+        __typename
+        id
+        name
+        path
+        fullPath
+        avatarUrl
+        webPath
+        updatedAt
+        containerScanningForRegistryEnabled
+        vulnerabilityStatistic {
+          critical
+          high
+          low
+          info
+          medium
+          unknown
+          updatedAt
+        }
+        analyzerStatuses {
+          status
+          analyzerType
+          lastCall
+          buildId
+          updatedAt
+        }
+        securityAttributes @include(if: $canReadAttributes) {
+          nodes {
+            id
+            securityCategory {
+              id
+              name
+            }
+            name
+            description
+            color
+          }
+        }
+        duoFeaturesEnabled @include(if: $showCapabilities)
+        triageAndRemediationCoverage @include(if: $showCapabilities) {
+          capabilities {
+            triggerType
+            enabled
+            runMode
+            flowStatus
+          }
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+      hasPreviousPage
+      startCursor
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# @feature_category: pipeline_composition
+mutation updatePipelineEtag($pipelineEtag: String) {
+  updatePipelineEtag(pipelineEtag: $pipelineEtag) @client
+}

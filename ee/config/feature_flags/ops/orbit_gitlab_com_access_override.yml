@@ -1,0 +1,13 @@
+---
+name: orbit_gitlab_com_access_override
+description: On GitLab.com only, gives the chosen top-level groups the Orbit access
+  of the orbit_promo add-on and exempts their users' Orbit usage from the credit quota.
+  Enable only for top-level group actors, never globally or by percentage.
+feature_issue_url: https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1545
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272615
+rollout_issue_url: https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1545
+milestone: '19.7'
+group: group::context-systems
+type: ops
+default_enabled: false
+log_state_changes: true

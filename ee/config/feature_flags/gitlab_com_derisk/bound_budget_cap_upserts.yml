@@ -1,0 +1,10 @@
+---
+name: bound_budget_cap_upserts
+description: Checks namespace eligibility only for the listed users in budget cap overrides
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637118
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268359
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638619
+milestone: '19.7'
+group: group::cost management
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,11 @@
+---
+name: triage_and_remediation_profile_authoring
+description: Allow creating, duplicating and editing custom triage and remediation
+  profiles in the profile drawer.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24451
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273918
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645613
+milestone: '19.7'
+group: group::security controls
+type: beta
+default_enabled: false

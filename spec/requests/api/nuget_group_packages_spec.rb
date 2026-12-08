@@ -1,0 +1,334 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe API::NugetGroupPackages, feature_category: :package_registry do
+  include_context 'nuget api setup'
+
+  using RSpec::Parameterized::TableSyntax
+
+  let_it_be_with_reload(:group) { create(:group) }
+  let_it_be_with_reload(:subgroup) { create(:group, parent: group) }
+  let_it_be_with_reload(:project) { create(:project, namespace: subgroup) }
+  let_it_be(:deploy_token) { create(:deploy_token, :group, read_package_registry: true, write_package_registry: true) }
+  let_it_be(:group_deploy_token) { create(:group_deploy_token, deploy_token: deploy_token, group: group) }
+
+  let(:target_type) { 'groups' }
+  let(:snowplow_gitlab_standard_context) { snowplow_context }
+  let(:target) { subgroup }
+
+  def snowplow_context(user_role: :developer)
+    if user_role == :anonymous
+      { namespace: target, property: 'i_package_nuget_user' }
+    else
+      { namespace: target, property: 'i_package_nuget_user', user: user }
+    end
+  end
+
+  shared_examples 'handling all endpoints' do
+    describe 'GET /api/v4/groups/:id/-/packages/nuget' do
+      it_behaves_like 'handling nuget service requests', allow_full_path: true do
+        let(:url) { "/groups/#{target.id}/-/packages/nuget/index.json" }
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/v2' do
+      it_behaves_like 'handling nuget service requests', v2: true, allow_full_path: true do
+        let(:url) { "/groups/#{target.id}/-/packages/nuget/v2" }
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/index' do
+      let(:url) { "/groups/#{target.id}/-/packages/nuget/metadata/#{package_name}/index.json" }
+
+      it_behaves_like 'handling nuget metadata requests with package name',
+        allow_full_path: true,
+        example_names_with_status:
+        {
+          anonymous_requests_example_name: 'rejects nuget packages access',
+          anonymous_requests_status: :unauthorized
+        }
+
+      it_behaves_like 'allows anyone to pull public nuget packages on group level' do
+        let(:json_schema) { 'public_api/v4/packages/nuget/packages_metadata' }
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/*package_version' do
+      let(:url) { "/groups/#{target.id}/-/packages/nuget/metadata/#{package_name}/#{package.version}.json" }
+
+      it_behaves_like 'handling nuget metadata requests with package name and package version',
+        allow_full_path: true,
+        example_names_with_status:
+        {
+          anonymous_requests_example_name: 'rejects nuget packages access',
+          anonymous_requests_status: :unauthorized
+        }
+
+      it_behaves_like 'allows anyone to pull public nuget packages on group level' do
+        let(:json_schema) { 'public_api/v4/packages/nuget/package_metadata' }
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/query' do
+      let(:url) { "/groups/#{target.id}/-/packages/nuget/query?#{query_parameters.to_query}" }
+
+      it_behaves_like 'handling nuget search requests',
+        allow_full_path: true,
+        example_names_with_status: {
+          anonymous_requests_example_name: 'rejects nuget packages access',
+          anonymous_requests_status: :unauthorized
+        }
+
+      it_behaves_like 'allows anyone to pull public nuget packages on group level' do
+        let(:query_parameters) { { q: 'uMmy', take: 26, skip: 0, prerelease: true } }
+        let(:json_schema) { 'public_api/v4/packages/nuget/search' }
+        let(:not_found_response) { :ok }
+      end
+    end
+  end
+
+  context 'with a subgroup' do
+    # Bug: deploy tokens at parent group will not see the subgroup.
+    # https://gitlab.com/gitlab-org/gitlab/-/issues/285495
+    let_it_be(:group_deploy_token) { create(:group_deploy_token, deploy_token: deploy_token, group: subgroup) }
+
+    let(:target) { subgroup }
+
+    it_behaves_like 'handling all endpoints'
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/index.json with a URL-encoded path' do
+      let(:url) { "/groups/#{CGI.escape(target.full_path)}/-/packages/nuget/index.json" }
+
+      it 'returns the service index and uses numeric IDs in resource URLs' do
+        get api(url)
+
+        expect(response).to have_gitlab_http_status(:success)
+        expect(json_response['resources']).not_to be_empty
+        expect(json_response['resources']).to all(
+          include('@id' => a_string_including("/groups/#{target.id}/-/"))
+        )
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/query with a URL-encoded path' do
+      let_it_be(:path_package) { create(:nuget_package, project: project, name: 'Dummy.PathPackage') }
+      let(:url) { "/groups/#{CGI.escape(target.full_path)}/-/packages/nuget/query?q=PathPackage" }
+
+      before_all do
+        subgroup.add_developer(user)
+        [project, subgroup, group].each do |record|
+          record.update!(visibility_level: Gitlab::VisibilityLevel::PRIVATE)
+        end
+      end
+
+      it 'resolves the path on a private group and returns packages' do
+        get api(url), headers: basic_auth_header(user.username, personal_access_token.token)
+
+        expect(response).to have_gitlab_http_status(:success)
+        expect(json_response['data']).to include(
+          a_hash_including('id' => 'Dummy.PathPackage')
+        )
+      end
+    end
+
+    def update_visibility_to(visibility)
+      project.reload.update!(visibility_level: visibility)
+      subgroup.reload.update!(visibility_level: visibility)
+    end
+  end
+
+  context 'for a group' do
+    let(:target) { group }
+
+    it_behaves_like 'handling all endpoints'
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/index.json with a full group path' do
+      let(:url) { "/groups/#{target.full_path}/-/packages/nuget/index.json" }
+
+      it 'returns the service index and uses numeric IDs in resource URLs' do
+        get api(url)
+
+        expect(response).to have_gitlab_http_status(:success)
+        expect(json_response['resources']).not_to be_empty
+        expect(json_response['resources']).to all(
+          include('@id' => a_string_including("/groups/#{target.id}/-/"))
+        )
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/v2 with a full group path' do
+      let(:url) { "/groups/#{target.full_path}/-/packages/nuget/v2" }
+
+      it 'returns the v2 service index and uses numeric IDs in resource URLs' do
+        get api(url)
+
+        expect(response).to have_gitlab_http_status(:success)
+        expect(response.body).to include("/groups/#{target.id}/-/")
+      end
+    end
+
+    context 'with dummy packages and anonymous request' do
+      let_it_be(:package_name) { 'Dummy.Package' }
+      let_it_be(:packages) { create_list(:nuget_package, 5, :with_metadatum, name: package_name, project: project) }
+      let_it_be(:tags) { packages.each { |pkg| create(:packages_tag, package: pkg, name: 'test') } }
+
+      let(:search_term) { 'umm' }
+      let(:take) { 26 }
+      let(:skip) { 0 }
+      let(:include_prereleases) { true }
+      let(:query_parameters) { { q: search_term, take: take, skip: skip, prerelease: include_prereleases }.compact }
+
+      subject { get api(url), headers: {} }
+
+      shared_examples 'handling mixed visibilities' do
+        where(:group_visibility, :subgroup_visibility, :expected_status) do
+          'PUBLIC'   | 'PUBLIC'   | :unauthorized
+          'PUBLIC'   | 'INTERNAL' | :unauthorized
+          'PUBLIC'   | 'PRIVATE'  | :unauthorized
+          'INTERNAL' | 'INTERNAL' | :unauthorized
+          'INTERNAL' | 'PRIVATE'  | :unauthorized
+          'PRIVATE'  | 'PRIVATE'  | :unauthorized
+        end
+
+        with_them do
+          before do
+            project.update!(visibility_level: Gitlab::VisibilityLevel.const_get(subgroup_visibility, false))
+            subgroup.update!(visibility_level: Gitlab::VisibilityLevel.const_get(subgroup_visibility, false))
+            group.update!(visibility_level: Gitlab::VisibilityLevel.const_get(group_visibility, false))
+          end
+
+          it_behaves_like 'returning response status', params[:expected_status]
+        end
+      end
+
+      describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/index' do
+        it_behaves_like 'handling mixed visibilities' do
+          let(:url) { "/groups/#{target.id}/-/packages/nuget/metadata/#{package_name}/index.json" }
+        end
+      end
+
+      describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/*package_version' do
+        it_behaves_like 'handling mixed visibilities' do
+          let(:url) { "/groups/#{target.id}/-/packages/nuget/metadata/#{package_name}/#{packages.first.version}.json" }
+        end
+      end
+
+      describe 'GET /api/v4/groups/:id/-/packages/nuget/query' do
+        it_behaves_like 'handling mixed visibilities' do
+          let(:url) { "/groups/#{target.id}/-/packages/nuget/query?#{query_parameters.to_query}" }
+        end
+      end
+    end
+
+    context 'with a reporter of subgroup' do
+      let_it_be(:package_name) { 'Dummy.Package' }
+      let_it_be(:package) do
+        create(:nuget_package, :with_metadatum, name: package_name, project: project)
+      end
+
+      let(:headers) { basic_auth_header(user.username, personal_access_token.token) }
+
+      subject { get api(url), headers: headers }
+
+      before_all do
+        subgroup.add_reporter(user)
+      end
+
+      before do
+        project.update_column(:visibility_level, Gitlab::VisibilityLevel.level_value('private'))
+        subgroup.update_column(:visibility_level, Gitlab::VisibilityLevel.level_value('private'))
+        group.update_column(:visibility_level, Gitlab::VisibilityLevel.level_value('private'))
+      end
+
+      describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/index' do
+        let(:url) { "/groups/#{group.id}/-/packages/nuget/metadata/#{package_name}/index.json" }
+
+        it_behaves_like 'returning response status', :success
+      end
+
+      describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/*package_version' do
+        let(:url) { "/groups/#{group.id}/-/packages/nuget/metadata/#{package_name}/#{package.version}.json" }
+
+        it_behaves_like 'returning response status', :success
+      end
+
+      describe 'GET /api/v4/groups/:id/-/packages/nuget/query' do
+        let(:search_term) { 'uMmy' }
+        let(:take) { 26 }
+        let(:skip) { 0 }
+        let(:include_prereleases) { false }
+        let(:query_parameters) { { q: search_term, take: take, skip: skip, prerelease: include_prereleases }.compact }
+        let(:url) { "/groups/#{group.id}/-/packages/nuget/query?#{query_parameters.to_query}" }
+
+        it_behaves_like 'returning response status', :success
+      end
+
+      context 'when the project package registry is disabled' do
+        before do
+          project.project_feature.update!(package_registry_access_level: ::ProjectFeature::DISABLED)
+        end
+
+        describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/index' do
+          let(:url) { "/groups/#{group.id}/-/packages/nuget/metadata/#{package_name}/index.json" }
+
+          it_behaves_like 'returning response status', :not_found
+        end
+
+        describe 'GET /api/v4/groups/:id/-/packages/nuget/metadata/*package_name/*package_version' do
+          let(:url) { "/groups/#{group.id}/-/packages/nuget/metadata/#{package_name}/#{package.version}.json" }
+
+          it_behaves_like 'returning response status', :not_found
+        end
+
+        describe 'GET /api/v4/groups/:id/-/packages/nuget/query' do
+          let(:url) { "/groups/#{group.id}/-/packages/nuget/query?#{{ q: 'uMmy' }.to_query}" }
+
+          it 'returns no packages' do
+            get api(url), headers: headers
+
+            expect(response).to have_gitlab_http_status(:ok)
+            expect(json_response['totalHits']).to eq(0)
+            expect(json_response['data']).to be_empty
+          end
+        end
+      end
+    end
+
+    describe 'GET /api/v4/groups/:id/-/packages/nuget/token/*token/symbolfiles/*file_name/*signature/*file_name' do
+      it_behaves_like 'nuget symbol file endpoint' do
+        let(:url) do
+          "/groups/#{target.id}/-/packages/nuget/symbolfiles/#{filename}/#{signature}/#{filename}"
+        end
+      end
+    end
+
+    describe 'X-NuGet-Warning header' do
+      context 'with an unauthorized request' do
+        let(:url) { "/groups/#{target.id}/-/packages/nuget/metadata/Dummy.Package/index.json" }
+        let(:expected_status) { :unauthorized }
+
+        subject { get api(url) }
+
+        it_behaves_like 'setting the X-NuGet-Warning header on error responses',
+          expected_warning: '401 Unauthorized'
+      end
+
+      context 'with a not found request' do
+        let(:url) { "/groups/#{non_existing_record_id}/-/packages/nuget/metadata/Dummy.Package/index.json" }
+        let(:expected_status) { :not_found }
+
+        subject { get api(url), headers: basic_auth_header(user.username, personal_access_token.token) }
+
+        it_behaves_like 'setting the X-NuGet-Warning header on error responses',
+          expected_warning: '404 Not Found'
+      end
+    end
+
+    def update_visibility_to(visibility)
+      project.reload.update!(visibility_level: visibility)
+      subgroup.reload.update!(visibility_level: visibility)
+      group.reload.update!(visibility_level: visibility)
+    end
+  end
+end

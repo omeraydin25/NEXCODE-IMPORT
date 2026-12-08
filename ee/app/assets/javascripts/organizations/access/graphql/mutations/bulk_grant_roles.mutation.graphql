@@ -1,0 +1,7 @@
+# @feature_category: organization
+mutation organizationAccessBulkGrantRoles($assignments: [ArtifactRegistryRoleAssignmentInput!]!) {
+  artifactRegistryRoleBulkGrant(input: { assignments: $assignments }) {
+    grantedRoleCount
+    errors
+  }
+}

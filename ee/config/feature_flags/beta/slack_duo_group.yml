@@ -1,0 +1,10 @@
+---
+name: slack_duo_group
+description: Run every GitLab Duo session from a Slack workspace in one top-level group, instead of each user's default Duo namespace.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633566
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265962
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633582
+milestone: '19.6'
+group: group::ai catalog
+type: beta
+default_enabled: true

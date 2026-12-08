@@ -1,0 +1,15 @@
+- title = s_('ProjectSettings|Secure')
+- breadcrumb_title title
+- page_title title
+- @hide_search_settings = true
+
+%h1.gl-sr-only= title
+
+= render ::Layouts::SettingsBlockComponent.new(s_('AiGovernance|AI Governance'), id: 'js-ai-governance-settings-block', expanded: true) do |c|
+  - c.with_description do
+    = s_('AiGovernance|Control AI Governance for this project.')
+  - c.with_body do
+    = render Pajamas::AlertComponent.new(variant: :warning, dismissible: false, alert_options: { class: 'gl-mb-5', data: { testid: 'ai-governance-billing-alert' } }) do |alert|
+      - alert.with_body do
+        = s_('AiGovernance|AI Governance is free during public beta. GitLab notifies you before general availability, so that you have time to start a trial or opt into on-demand billing for GitLab Credits.')
+    #js-ai-governance-settings{ data: project_ai_governance_settings_data(@project) }

@@ -1,0 +1,9 @@
+---
+name: read_system_dashboard
+description: Grants the ability to read system dashboards, the dashboards GitLab provides.
+boundaries:
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_system_dashboard

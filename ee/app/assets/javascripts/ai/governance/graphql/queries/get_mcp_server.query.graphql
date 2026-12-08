@@ -1,0 +1,13 @@
+# @feature_category: compliance_management
+
+query getMcpServer($id: AiCatalogMcpServerID!, $groupFullPath: ID, $projectFullPath: ID) {
+  aiCatalogMcpServer(id: $id) {
+    id
+    name
+    description
+    url
+    transport
+    authType
+    blockStatus(groupFullPath: $groupFullPath, projectFullPath: $projectFullPath)
+  }
+}

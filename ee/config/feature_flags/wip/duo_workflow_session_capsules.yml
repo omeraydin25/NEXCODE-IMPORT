@@ -1,0 +1,11 @@
+---
+name: duo_workflow_session_capsules
+description: Lets Duo Agent Platform CI sessions save a session capsule at the end
+  of a job and restore it when the session resumes in a new pipeline.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/628514
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268367
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640999
+milestone: '19.7'
+group: group::agent execution
+type: wip
+default_enabled: false

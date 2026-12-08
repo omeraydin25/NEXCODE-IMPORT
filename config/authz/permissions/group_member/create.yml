@@ -1,0 +1,3 @@
+---
+name: create_group_member
+description: Grants the ability to add members to a group and resend their invitations

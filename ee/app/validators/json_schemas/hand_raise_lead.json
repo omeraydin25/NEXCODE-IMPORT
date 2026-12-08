@@ -1,0 +1,60 @@
+{
+  "description": "Params of POST leads/gitlab_com/hand_raises. Mirrors CustomersDot: read keys and the country check from app/controllers/leads/gitlab_com/hand_raises_controller.rb. Also allows provider, which GitLab sends and CustomersDot does not read on this endpoint.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "namespace_id": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ],
+      "minimum": 0,
+      "pattern": "^\\d+$"
+    },
+    "comment": true,
+    "company_name": true,
+    "company_size": true,
+    "country": true,
+    "existing_plan": true,
+    "first_name": true,
+    "glm_content": true,
+    "glm_source": true,
+    "jtbd": true,
+    "last_name": true,
+    "opt_in": true,
+    "phone_number": true,
+    "plan_id": true,
+    "preferred_language": true,
+    "product_interaction": true,
+    "provider": true,
+    "role": true,
+    "setup_for_company": true,
+    "skip_country_validation": true,
+    "state": true,
+    "uid": true,
+    "website_url": true,
+    "work_email": true
+  },
+  "if": {
+    "required": [
+      "skip_country_validation"
+    ],
+    "properties": {
+      "skip_country_validation": {
+        "const": true
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "country"
+    ],
+    "properties": {
+      "country": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    }
+  }
+}

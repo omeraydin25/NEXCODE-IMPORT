@@ -1,0 +1,24 @@
+---
+table: merge_requests_closing_issues
+database: main
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_merge_requests_closing_issues
+    consistency_checks:
+      - identifier: merge_requests_closing_issues
+        columns:
+          - id
+          - issue_id
+          - link_type
+          - merge_request_id
+          - project_id
+          - updated_at
+    dedup_by:
+      - id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id

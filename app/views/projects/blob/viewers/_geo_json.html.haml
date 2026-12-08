@@ -1,0 +1,7 @@
+-# The Vue repository app draws the map client-side; legacy pages (artifacts, expanded blobs) have no map renderer.
+-# Defer to the text viewer, so its server-side size limits and stored-externally error apply.
+- text_viewer = viewer.blob.simple_viewer
+- if text_viewer.render_error
+  = render 'projects/blob/render_error', viewer: text_viewer
+- else
+  = render 'projects/blob/viewers/text', viewer: text_viewer

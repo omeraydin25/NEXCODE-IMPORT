@@ -1,0 +1,14 @@
+fragment OrbitGroupStatusIndexing on Group {
+  id
+  orbit {
+    enabled
+    enabledAt
+    indexing {
+      state
+      areas {
+        name
+        state
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+#commit-pipeline-table-view{ data: { endpoint: endpoint,
+  graphql_path: api_graphql_path,
+  new_pipeline_path: new_project_pipeline_path(@project),
+  project_full_path: @project.full_path,
+  commit_sha: @commit&.id,
+  "project-id": @project.id,
+  source_branch: local_assigns[:source_branch],
+  source_sha: local_assigns[:source_sha],
+  target_branch: local_assigns[:target_branch],
+  source_project_full_path: local_assigns[:source_project_full_path],
+  target_project_full_path: local_assigns[:target_project_full_path],
+  pipelines_count_limit: local_assigns[:pipelines_count_limit],
+} }

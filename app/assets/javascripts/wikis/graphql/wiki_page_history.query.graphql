@@ -1,0 +1,26 @@
+# @feature_category: wiki
+
+query wikiPageHistory(
+  $slug: String!
+  $projectId: ProjectID
+  $namespaceId: NamespaceID
+  $first: Int!
+  $after: String
+) {
+  wikiPage(slug: $slug, projectId: $projectId, namespaceId: $namespaceId) {
+    id
+    versions(first: $first, after: $after) @gl_introduced(version: "19.7.0") {
+      count
+      nodes {
+        sha
+        authorName
+        message
+        authoredDate
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}

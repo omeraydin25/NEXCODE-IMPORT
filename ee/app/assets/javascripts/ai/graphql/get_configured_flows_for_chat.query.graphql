@@ -1,0 +1,13 @@
+# @feature_category: web_chat
+query getConfiguredFlowsForChat($projectId: ProjectID!) {
+  aiCatalogConfiguredItems(projectId: $projectId, itemTypes: [FLOW]) {
+    nodes {
+      id
+      item {
+        id
+        name
+        description
+      }
+    }
+  }
+}

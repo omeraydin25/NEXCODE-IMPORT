@@ -1,0 +1,11 @@
+---
+name: duo_cli_developer_4
+description: Advertise developer/4.0.0, Duo Developer on the chat engine, as the default
+  flow for new Duo CLI and IDE sessions
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24023
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273612
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642114
+milestone: '19.7'
+group: group::agent developer
+type: wip
+default_enabled: false

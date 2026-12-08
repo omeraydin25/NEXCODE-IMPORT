@@ -1,0 +1,327 @@
+include:
+  - local: .gitlab/ci/rails/shared.gitlab-ci.yml
+
+.db:setup pg17:
+  stage: prepare
+  needs:
+    - !reference [.repo-from-artifacts, needs]
+    - job: cache:workhorse-hash
+    - job: cache:ruby-gems
+      optional: true
+  extends:
+    - .use-pg17
+    - .rails:rules:setup-test-env
+    - .repo-from-artifacts
+  variables:
+    GLCI_DB_SETUP_DUMP_CACHE_DIR: "tmp/db-setup-dump-cache"
+  cache:
+    - !reference [.ruby-gems-cache]
+    - !reference [.db-setup-dump-cache]
+  before_script:
+    - !reference [.default-utils-before_script, before_script]
+    - |
+      if restore_db_setup_dump_from_cache; then
+        export GLCI_DB_SETUP_DUMP_CACHE_HIT="true"
+      else
+        source scripts/prepare_build.sh
+      fi
+  script:
+    - |
+      if [[ "${GLCI_DB_SETUP_DUMP_CACHE_HIT}" != "true" ]]; then
+        pg_dumpall -h postgres -U postgres > pg_dumpall.sql
+        save_db_setup_dump_to_cache
+      fi
+  artifacts:
+    paths:
+      - pg_dumpall.sql
+      - db/*schema_cache.yml
+
+clickhouse:check-schema:
+  description: "Catches ClickHouse migrations added without regenerated main.sql, schema cache or version files"
+  variables:
+    DISABLE_WEBMOCK: "true"
+    ENABLE_CLICKHOUSE_DB_DUMP: "true"
+  extends:
+    - .rspec-base
+    - .use-pg17-clickhouse25
+    - .rails:rules:clickhouse-migration-changes
+  script:
+    - !reference [.clickhouse-setup, script]
+    - ruby scripts/validate_clickhouse_schema.rb
+
+# https://docs.gitlab.com/development/database/clickhouse/multi_version_upgrade_job/
+clickhouse:migrate:multi-version-upgrade:
+  variables:
+    DISABLE_WEBMOCK: "true"
+    ENABLE_CLICKHOUSE_DB_DUMP: "true"
+    CLICKHOUSE_DATABASE: "$CLICKHOUSE_DB"
+  extends:
+    - .rspec-base
+    - .use-pg17-clickhouse25
+    - .rails:rules:clickhouse:migrate:multi-version-upgrade
+  # Allowed to fail until it proves stable: https://gitlab.com/gitlab-org/gitlab/-/work_items/635169
+  allow_failure: true
+  script:
+    - !reference [.clickhouse-setup, script]
+    - scripts/click_house/multi_version_upgrade.sh
+
+db:setup pg17:
+  description: "Builds one PG17 test-database dump that RSpec, fixture and static-analysis jobs restore instead of migrating"
+  extends:
+    - .db:setup pg17
+
+# Job name is detected in scripts/utils.sh to set up EE-only databases.
+db:setup-ee pg17:
+  description: "Builds one PG17 dump with Geo and embedding databases that EE RSpec jobs restore"
+  extends:
+    - .db:setup pg17
+    - .rails:rules:setup-test-env-ee
+
+db:rollback single-db-ci-connection:
+  description: "Catches migrations that misbehave when the ci connection shares the main database"
+  extends:
+    - db:rollback
+    - .single-db-ci-connection
+    - .rails:rules:single-db-ci-connection
+
+db:migrate:reset single-db-ci-connection:
+  description: "Catches migrations that fail from scratch on one database with separate main and ci connections"
+  extends:
+    - .db:migrate:reset
+    - .single-db-ci-connection
+    - .rails:rules:single-db-ci-connection
+
+db:post_deployment_migrations_validator-single-db-ci-connection:
+  description: "Catches post-deployment migration ordering faults on one database with a separate ci connection"
+  extends:
+    - db:post_deployment_migrations_validator
+    - .single-db-ci-connection
+    - .rails:rules:db:check-migrations-single-db-ci-connection
+
+db:backup_and_restore single-db-ci-connection:
+  description: "Catches backups that dump or restore the shared database twice with a separate ci connection"
+  extends:
+    - db:backup_and_restore
+    - .single-db-ci-connection
+    - .rails:rules:db-backup
+
+db:rollback single-db-sec-connection:
+  description: "Repeats the db:rollback single-db run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - db:rollback
+    - .single-db-sec-connection
+    - .rails:rules:single-db-sec-connection
+
+db:migrate:reset single-db-sec-connection:
+  description: "Repeats the db:migrate:reset single-db run under the sec-connection label; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - .db:migrate:reset
+    - .single-db-sec-connection
+    - .rails:rules:single-db-sec-connection
+
+db:post_deployment_migrations_validator-single-db-sec-connection:
+  description: "Repeats the single-db post-deployment migration check under the sec-connection label; SEC_CONNECTION_DB is not read"
+  extends:
+    - db:post_deployment_migrations_validator
+    - .single-db-sec-connection
+    - .rails:rules:db:check-migrations-single-db-sec-connection
+
+db:backup_and_restore single-db-sec-connection:
+  description: "Repeats the single-db backup and restore run on database changes; SEC_CONNECTION_DB is not read yet"
+  extends:
+    - db:backup_and_restore
+    - .single-db-sec-connection
+    - .rails:rules:db-backup
+
+db:rollback:
+  description: "Catches broken or irreversible down steps in any migration since InitSchema"
+  extends:
+    - .db-job-base
+    - .rails:rules:db-rollback
+  script:
+    - first_migration_version=$(bundle exec rake db:migrate:status | grep '^\s*up' | awk 'NR==2 {print $2}')  # Rollback to the first migration after InitSchema
+    - |
+      if [ -z "$first_migration_version" ]; then
+        echo "Error: Could not determine first migration version"
+        exit 1
+      fi
+    - echo "Rolling back to version $first_migration_version"
+    - bundle exec rake db:migrate VERSION=$first_migration_version
+    - bundle exec rake db:migrate
+
+db:rollback single-db:
+  description: "Catches migrations whose rollback or re-apply fails with no ci connection on one database"
+  extends:
+    - db:rollback
+    - .single-db
+    - .rails:rules:single-db
+
+# https://docs.gitlab.com/development/database/dbmigrate_multi_version_upgrade_job/
+db:migrate:multi-version-upgrade:
+  description: "Catches migrations that fail on a populated database upgraded from the last required stop"
+  extends:
+    - .single-db
+    - .db-job-base
+    - .rails:rules:db:migrate:multi-version-upgrade
+  variables:
+    UPGRADE_STOP_DUMP_URL: "https://gitlab.com/gitlab-org/quality/pg-dump-generator/-/raw/main/pg_dumps/ee/latest_upgrade_stop.gz"
+    METRICS_FILE: "metrics.txt"
+    FIXTURE_COVERAGE_FILE: "fixture_coverage.txt"
+  artifacts:
+    when: always
+    # Plain paths rather than `reports: metrics`: that report is keyed by metric name alone, and
+    # run-dev-fixtures publishes these same four names from a database seeded with SIZE: 0.
+    paths:
+      - "${METRICS_FILE}"
+      - "${FIXTURE_COVERAGE_FILE}"
+  script:
+    - |
+      curl -o latest_upgrade_stop.gz $UPGRADE_STOP_DUMP_URL
+      gunzip -c latest_upgrade_stop.gz > gitlabhq_production
+      bundle exec rake db:drop db:create
+      apt-get update -qq && apt-get install -y -qq postgresql-client
+      psql --output /dev/null -v "ON_ERROR_STOP=1" -h postgres -U postgres -d gitlabhq_test < gitlabhq_production
+      bundle exec rake gitlab:db:configure
+      # The coverage sweep reads the dictionary, so it runs once the migrations have brought the
+      # restored schema up to this branch; it shares the invocation to save a second Rails boot.
+      bundle exec rake gitlab:db:execute_batched_migrations gitlab:seed:value_class_metrics
+
+# Validate PG version supported by GitLab
+db:migrate:multi-version-upgrade-pg18:
+  description: "Catches upgrade-path migrations that fail on PostgreSQL 18 after the last required stop"
+  extends:
+    - db:migrate:multi-version-upgrade
+    - .use-pg18
+
+.db:migrate:reset:
+  extends: .db-job-base
+  script:
+    - bundle exec rake db:migrate:reset
+
+db:migrate:reset single-db:
+  description: "Catches migrations that fail to apply from scratch on a single database"
+  extends:
+    - .db:migrate:reset
+    - .single-db
+
+db:check-schema:
+  description: "Catches migrations that no longer apply from scratch and bad migration checksum files"
+  extends:
+    - .db-job-base
+    - .single-db
+    - .rails:rules:db:check-schema
+  script:
+    - bundle exec rake db:drop db:create db:migrate
+    - scripts/validate_migration_checksum
+
+db:check-migrations:
+  description: "Catches structure.sql drift, missing checksums or ignore_columns, and broken down migrations"
+  extends:
+    - .db-job-base
+    - .use-pg17  # Should match the db same version used by GDK
+    - .rails:rules:ee-and-foss-mr-with-migration
+  script:
+    - set_migrations_diff_base
+    - scripts/validate_migration_timestamps
+    - scripts/validate_migration_schema
+
+db:check-migrations-single-db:
+  description: "Catches new migrations whose result or rollback differs when all tables share one database"
+  extends:
+    - db:check-migrations
+    - .single-db
+    - .rails:rules:db:check-migrations-single-db
+
+db:post_deployment_migrations_validator:
+  description: "Catches regular migrations that fail when they deploy before post-deployment migrations"
+  extends:
+    - .db-job-base
+    - .rails:rules:ee-and-foss-mr-with-migration
+  script:
+    - set_migrations_diff_base
+    - scripts/post_deployment_migrations_validator
+  allow_failure: true
+
+db:post_deployment_migrations_validator-single-db:
+  description: "Catches post-deployment migration ordering faults when all tables share one database"
+  extends:
+    - db:post_deployment_migrations_validator
+    - .single-db
+    - .rails:rules:db:check-migrations-single-db
+
+db:migrate-non-superuser:
+  description: "Catches migrations that need superuser rights, which break Omnibus and Helm upgrades"
+  extends:
+    - .db-job-base
+    - .rails:rules:db:migrate-non-superuser
+  script: bundle exec rake gitlab:db:reset_as_non_superuser
+
+db:gitlabcom-database-testing:
+  extends: .rails:rules:db:gitlabcom-database-testing
+  stage: test
+  image: ${GITLAB_DEPENDENCY_PROXY_ADDRESS}ruby:${RUBY_VERSION}-alpine
+  needs: []
+  allow_failure: true
+  script:
+    - source scripts/utils.sh
+    - install_gitlab_gem
+    - scripts/trigger-build.rb gitlab-com-database-testing
+
+db:backup_and_restore:
+  description: "Catches backup create or restore failures on the current schema across the main, ci and sec databases"
+  extends:
+    - .db-job-base
+    - .rails:rules:db-backup
+  variables:
+    SETUP_DB: "false"
+    GITLAB_ASSUME_YES: "1"
+  script:
+    - |
+      . scripts/prepare_build.sh
+      bundle exec rake db:drop db:create db:schema:load db:seed_fu
+      mkdir -p tmp/tests/public/uploads tmp/tests/{artifacts,pages,lfs-objects,terraform_state,registry,packages,ci_secure_files,external-diffs,agent_plan_content,ci_catalog_bundles}
+      bundle exec rake gitlab:backup:create
+      date
+      bundle exec rake gitlab:backup:restore
+
+db:backup_and_restore single-db:
+  description: "Catches backup and restore failures on single-database installs with one connection"
+  extends:
+    - db:backup_and_restore
+    - .single-db
+    - .rails:rules:db-backup
+
+db:rollback geo:
+  description: "Catches broken up or down steps in Geo tracking database migrations"
+  extends:
+    - db:rollback
+    - .rails:rules:ee-only-migration
+  script:
+    - bundle exec rake db:migrate:geo VERSION=20170627195211
+    - bundle exec rake db:migrate:geo
+
+db:docs-up-to-date:
+  description: "Catches stale or missing db/docs dictionary files after table or model changes"
+  extends:
+    - .db-job-base
+    - .db:rules:docs-up-to-date
+  script:
+    - bundle exec rake gitlab:db:dictionary:generate
+    - git diff --exit-code db/docs
+
+db:invalidate-old-pipeline-results:
+  description: "Marks database testing comments as outdated so reviewers skip results from old commits"
+  extends:
+    - .db-job-base
+    - .db:rules:invalidate-old-pipeline-results
+  stage: post-test
+  allow_failure: true
+  needs:
+    - job: cache:ruby-gems
+      optional: true
+    - !reference [.repo-from-artifacts, needs]
+  script:
+    # The script resolves the source branch tip itself, with a shallow fetch, and only once
+    # it has found a note that could be invalidated. Most runs find none, so fetching here
+    # spent a full-depth fetch of the branch on every run to read one timestamp.
+    - bundle exec ruby scripts/database/mark_pipeline_comments.rb $CI_MERGE_REQUEST_IID

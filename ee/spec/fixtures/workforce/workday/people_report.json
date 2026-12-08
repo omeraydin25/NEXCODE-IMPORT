@@ -1,0 +1,141 @@
+{
+  "Report_Entry": [
+    {
+      "Worker_ID": "100001",
+      "Full_Name": "Alex Rivera",
+      "Work_Email": "arivera@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0001"
+    },
+    {
+      "Worker_ID": "100002",
+      "Full_Name": "Sam Okafor",
+      "Work_Email": "sokafor@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0002"
+    },
+    {
+      "Worker_ID": "100003",
+      "Full_Name": "Kim Larsen",
+      "Work_Email": "klarsen@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0002"
+    },
+    {
+      "Worker_ID": "100004",
+      "Full_Name": "Jo Tanaka",
+      "Work_Email": "jtanaka@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0004"
+    },
+    {
+      "Worker_ID": "100005",
+      "Full_Name": "Ria Mendes",
+      "Supervisory_Org_ID": "SUP_ORG_0004"
+    },
+    {
+      "Worker_ID": "100006",
+      "Full_Name": "Tom Becker",
+      "Work_Email": "tbecker@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0004"
+    },
+    {
+      "Worker_ID": "C-200001",
+      "Full_Name": "Lee Novak",
+      "Work_Email": "lnovak@contractor.example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0004"
+    },
+    {
+      "Worker_ID": "100009",
+      "Full_Name": "Nia Brooks",
+      "Work_Email": "nbrooks@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0005"
+    },
+    {
+      "Worker_ID": "100010",
+      "Full_Name": "Raj Iyer",
+      "Work_Email": "riyer@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0005"
+    },
+    {
+      "Worker_ID": "100011",
+      "Full_Name": "Zoe Martin",
+      "Work_Email": "ZMartin@Example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0005"
+    },
+    {
+      "Worker_ID": "100012",
+      "Full_Name": "Ivo Petrov",
+      "Work_Email": "ipetrov@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0005"
+    },
+    {
+      "Worker_ID": "100013",
+      "Full_Name": "Mia Chen",
+      "Work_Email": "mchen@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0006"
+    },
+    {
+      "Worker_ID": "100014",
+      "Full_Name": "Ben Adler",
+      "Work_Email": "badler@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0006"
+    },
+    {
+      "Worker_ID": "100015",
+      "Full_Name": "Ana Costa",
+      "Work_Email": "acosta@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0007"
+    },
+    {
+      "Worker_ID": "100016",
+      "Full_Name": "Eli Ward",
+      "Work_Email": "eward@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0007"
+    },
+    {
+      "Worker_ID": "100017",
+      "Full_Name": "Lia Rossi",
+      "Work_Email": "lrossi@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0007"
+    },
+    {
+      "Worker_ID": "C-200002",
+      "Full_Name": "Max Fischer",
+      "Work_Email": "mfischer@agency.example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0007"
+    },
+    {
+      "Worker_ID": "100018",
+      "Full_Name": "Omar Haddad",
+      "Work_Email": "ohaddad@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0008"
+    },
+    {
+      "Worker_ID": "100019",
+      "Full_Name": "Eva Lind",
+      "Work_Email": "elind@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0008"
+    },
+    {
+      "Worker_ID": "100020",
+      "Full_Name": "Luca Bianchi",
+      "Work_Email": "lbianchi@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0009"
+    },
+    {
+      "Worker_ID": "100021",
+      "Full_Name": "Sara Nowak",
+      "Work_Email": "snowak@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0009"
+    },
+    {
+      "Worker_ID": "100022",
+      "Full_Name": "Dan Murphy",
+      "Work_Email": "dmurphy@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0010"
+    },
+    {
+      "Worker_ID": "100023",
+      "Full_Name": "Ida Holm",
+      "Work_Email": "iholm@example.com",
+      "Supervisory_Org_ID": "SUP_ORG_0010"
+    }
+  ]
+}

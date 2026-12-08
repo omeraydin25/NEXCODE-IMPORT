@@ -1,0 +1,11 @@
+---
+name: duo_interactive_flow_authorization
+description: Gives GitLab Duo in Slack sessions the same access check as GitLab Duo
+  Agentic Chat, instead of the Developer floor for flows run in CI.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641673
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273202
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641713
+milestone: '19.7'
+group: group::ai catalog
+type: gitlab_com_derisk
+default_enabled: false

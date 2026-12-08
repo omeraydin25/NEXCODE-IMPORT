@@ -1,0 +1,10 @@
+---
+name: authz_refresh_sidekiq_memberships
+description: Keep the Sidekiq project_authorizations refreshes for membership and share changes running. Disabled, they stop and the refresh queue alone writes these changes. Refresh jobs keep flag values for their whole run, so changes take up to 5 minutes to apply everywhere
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637588
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270473
+rollout_issue_url:
+milestone: '19.6'
+group: group::authorization
+type: ops
+default_enabled: true

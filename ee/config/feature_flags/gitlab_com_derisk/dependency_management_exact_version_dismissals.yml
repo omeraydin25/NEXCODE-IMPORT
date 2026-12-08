@@ -1,0 +1,11 @@
+---
+name: dependency_management_exact_version_dismissals
+description: Keep an auto-remediation dismissal only for the exact version that was
+  closed
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635921
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273632
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642147
+milestone: '19.7'
+group: group::code security
+type: gitlab_com_derisk
+default_enabled: false

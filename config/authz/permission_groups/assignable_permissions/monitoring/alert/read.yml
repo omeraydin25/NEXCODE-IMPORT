@@ -1,0 +1,9 @@
+---
+name: read_alert
+description: Grants the ability to read alerts
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_alert

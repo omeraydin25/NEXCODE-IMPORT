@@ -1,0 +1,11 @@
+---
+name: concurrency_limit_fewer_redis_round_trips
+description: Read the concurrency limit and count in one Redis round trip, and track
+  admitted free-slot jobs once
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274683
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644727
+milestone: '19.7'
+group: group::tenant services
+type: gitlab_com_derisk
+default_enabled: false

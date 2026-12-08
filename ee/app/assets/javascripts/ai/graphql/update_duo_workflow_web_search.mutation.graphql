@@ -1,0 +1,14 @@
+# @feature_category: web_chat
+mutation updateDuoWorkflowWebSearch(
+  $workflowId: AiDuoWorkflowsWorkflowID!
+  $webSearchEnabled: Boolean!
+) {
+  updateDuoWorkflowWebSearch(
+    input: { workflowId: $workflowId, webSearchEnabled: $webSearchEnabled }
+  ) {
+    workflow {
+      id
+    }
+    errors
+  }
+}

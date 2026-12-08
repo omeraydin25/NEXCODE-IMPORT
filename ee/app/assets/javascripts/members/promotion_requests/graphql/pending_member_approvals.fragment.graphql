@@ -1,0 +1,39 @@
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+fragment pendingMemberApprovals on MemberApprovalConnection {
+  count
+  nodes {
+    user {
+      id
+      name
+      username
+      avatarUrl
+      webPath
+      publicEmail
+      lastActivityOn
+    }
+    member {
+      id
+      accessLevel {
+        stringValue
+      }
+    }
+    requestedBy {
+      id
+      username
+      webPath
+      name
+    }
+    newAccessLevel {
+      stringValue
+    }
+    oldAccessLevel {
+      stringValue
+    }
+    status
+    createdAt
+  }
+  pageInfo {
+    ...PageInfo
+  }
+}

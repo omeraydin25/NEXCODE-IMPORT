@@ -1,0 +1,51 @@
+#import "~/work_items/graphql/work_item_parent_fields.fragment.graphql"
+#import "ee_else_ce/work_items/graphql/work_item_blocked_counts.fragment.graphql"
+#import "ee_else_ce/work_items/graphql/work_item_child_metadata_features.fragment.graphql"
+
+fragment WorkItemLinkedItemsFeaturesFragment on WorkItemFeatures {
+  linkedItems {
+    type
+    linkedItems {
+      nodes {
+        linkId
+        linkType
+        workItemState
+        workItem {
+          id
+          iid
+          confidential
+          namespace {
+            id
+            fullPath
+          }
+          author {
+            id
+            username
+          }
+          workItemType {
+            id
+            name
+            iconName
+          }
+          title
+          titleHtml
+          state
+          createdAt
+          closedAt
+          webUrl
+          webPath
+          reference(full: true)
+          ...WorkItemBlockedCounts
+          features {
+            hierarchy {
+              parent {
+                ...WorkItemParentFields
+              }
+            }
+            ...WorkItemChildMetadataFeatures
+          }
+        }
+      }
+    }
+  }
+}

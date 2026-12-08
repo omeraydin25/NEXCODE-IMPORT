@@ -1,0 +1,75 @@
+edition = "2023";
+
+package gitlab.policy_platform.v1;
+
+option features.field_presence = IMPLICIT;
+option go_package = "gitlab.com/gitlab-org/primitives/policy-platform/gen/gitlab/policy_platform/v1;policyv1";
+
+// Closed vocabularies for triggers, trigger kinds, actions, rule types, and roles.
+// Each enum value's persisted string id is in its comment.
+
+enum TriggerType {
+  TRIGGER_TYPE_UNSPECIFIED = 0;
+  // "deployment_requested"
+  TRIGGER_TYPE_DEPLOYMENT_REQUESTED = 1;
+  // "environment_advanced"
+  TRIGGER_TYPE_ENVIRONMENT_ADVANCED = 2;
+  // "deployment_promoted"
+  TRIGGER_TYPE_DEPLOYMENT_PROMOTED = 3;
+  // "project.before_settings_update"
+  TRIGGER_TYPE_PROJECT_SETTINGS_CHANGE_REQUESTED = 4;
+  // "project.scheduled_settings_drift_check"
+  TRIGGER_TYPE_PROJECT_SETTINGS_DRIFT_CHECKED = 5;
+  // "project.after_create"
+  TRIGGER_TYPE_PROJECT_CREATED = 6;
+  // "project.after_transfer"
+  TRIGGER_TYPE_PROJECT_TRANSFERRED = 7;
+}
+
+enum TriggerKind {
+  TRIGGER_KIND_UNSPECIFIED = 0;
+  // "gate"
+  TRIGGER_KIND_GATE = 1;
+  // "event"
+  TRIGGER_KIND_EVENT = 2;
+  // "schedule"
+  TRIGGER_KIND_SCHEDULE = 3;
+}
+
+enum ActionType {
+  ACTION_TYPE_UNSPECIFIED = 0;
+  // "block"
+  ACTION_TYPE_BLOCK = 1;
+  // "require_approval"
+  ACTION_TYPE_REQUIRE_APPROVAL = 2;
+  // "set_setting"
+  ACTION_TYPE_SET_SETTING = 3;
+  // "log_audit_trail"
+  ACTION_TYPE_LOG_AUDIT_TRAIL = 4;
+}
+
+enum RuleType {
+  RULE_TYPE_UNSPECIFIED = 0;
+  // "custom"
+  RULE_TYPE_CUSTOM = 1;
+  // "calendar"
+  RULE_TYPE_CALENDAR = 2;
+  // "environment"
+  RULE_TYPE_ENVIRONMENT = 3;
+  // "setting_validation"
+  RULE_TYPE_SETTING_VALIDATION = 4;
+}
+
+enum RoleType {
+  ROLE_TYPE_UNSPECIFIED = 0;
+  // "developer"
+  ROLE_TYPE_DEVELOPER = 1;
+  // "maintainer"
+  ROLE_TYPE_MAINTAINER = 2;
+  // "owner"
+  ROLE_TYPE_OWNER = 3;
+  // "deployment_observer"
+  ROLE_TYPE_DEPLOYMENT_OBSERVER = 4;
+  // "release_manager"
+  ROLE_TYPE_RELEASE_MANAGER = 5;
+}

@@ -1,0 +1,19 @@
+# @feature_category: artifact_registry
+
+query getArtifactRegistryRepositoryCurrentUserAccess(
+  $organizationId: OrganizationsOrganizationID!
+  $name: String!
+) {
+  organization(id: $organizationId) {
+    id
+    artifactRegistryRepository(name: $name) {
+      id
+      name
+      currentUserAccess @gl_introduced(version: "19.7.0") {
+        retainsAccess
+        remainsAdmin
+        canReadInheritedRoles
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+---
+table_name: pm_published_versions
+classes:
+- PackageMetadata::PublishedVersion
+feature_categories:
+- software_composition_analysis
+description: Publish date of each package version, synced from the Package Metadata Database for the dependency firewall rules.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270488
+milestone: '19.7'
+gitlab_schema: gitlab_pm
+table_size: small

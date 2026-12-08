@@ -1,0 +1,6 @@
+# @feature_category: pipeline_composition
+query getPipelineEtag {
+  etags @client {
+    pipeline
+  }
+}

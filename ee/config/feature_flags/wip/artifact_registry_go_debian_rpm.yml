@@ -1,0 +1,10 @@
+---
+name: artifact_registry_go_debian_rpm
+description: Offer the Go, Debian and RPM formats in Artifact Registry
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640932
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276738
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644257
+milestone: '19.7'
+group: group::container registry
+type: wip
+default_enabled: false

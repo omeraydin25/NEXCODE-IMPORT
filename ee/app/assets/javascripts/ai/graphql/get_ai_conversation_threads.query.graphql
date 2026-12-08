@@ -1,0 +1,16 @@
+# @feature_category: web_chat
+query getAiConversationThreads {
+  aiConversationThreads(conversationType: DUO_CHAT) {
+    nodes {
+      id
+      lastUpdatedAt
+      createdAt
+      conversationType
+      title
+    }
+    pageInfo {
+      endCursor
+      hasNextPage
+    }
+  }
+}

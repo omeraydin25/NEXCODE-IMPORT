@@ -1,0 +1,4 @@
+# @feature_category: infrastructure_as_code
+mutation addDataToTerraformState($terraformState: State!) {
+  addDataToTerraformState(terraformState: $terraformState) @client
+}

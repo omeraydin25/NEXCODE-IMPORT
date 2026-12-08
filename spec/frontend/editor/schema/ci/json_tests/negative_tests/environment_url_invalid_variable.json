@@ -1,0 +1,34 @@
+{
+  "environment-url-variable-starting-with-a-digit": {
+    "stage": "deploy",
+    "script": "echo",
+    "environment": {
+      "name": "pages",
+      "url": "$1BAD"
+    }
+  },
+  "environment-url-variable-missing-closing-brace": {
+    "stage": "deploy",
+    "script": "echo",
+    "environment": {
+      "name": "pages",
+      "url": "${CI_PAGES_URL"
+    }
+  },
+  "environment-url-variable-stray-closing-brace": {
+    "stage": "deploy",
+    "script": "echo",
+    "environment": {
+      "name": "pages",
+      "url": "$CI_PAGES_URL}"
+    }
+  },
+  "environment-url-variable-trailing-junk": {
+    "stage": "deploy",
+    "script": "echo",
+    "environment": {
+      "name": "pages",
+      "url": "$CI_PAGES_URL junk"
+    }
+  }
+}

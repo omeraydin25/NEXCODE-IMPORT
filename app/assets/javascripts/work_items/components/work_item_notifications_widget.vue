@@ -1,0 +1,143 @@
+<script>
+import { GlButton, GlAnimatedNotificationIcon, GlTooltipDirective } from '@gitlab/ui';
+
+import * as Sentry from '~/sentry/sentry_browser_wrapper';
+
+import { __, s__ } from '~/locale';
+import toast from '~/vue_shared/plugins/global_toast';
+import { isLoggedIn } from '~/lib/utils/common_utils';
+
+import getWorkItemNotificationsByIdQuery from '../graphql/get_work_item_notifications_by_id.query.graphql';
+import updateWorkItemNotificationsMutation from '../graphql/update_work_item_notifications.mutation.graphql';
+import { WIDGET_TYPE_NOTIFICATIONS } from '../constants';
+import { findNotificationsWidget } from '../utils';
+
+export default {
+  name: 'WorkItemNotificationsWidget',
+  components: {
+    GlButton,
+    GlAnimatedNotificationIcon,
+  },
+  directives: {
+    GlTooltip: GlTooltipDirective,
+  },
+  props: {
+    workItemId: {
+      type: String,
+      required: false,
+      default: null,
+    },
+  },
+  emits: ['error'],
+  data() {
+    return {
+      workItemNotificationsSubscribed: false,
+    };
+  },
+  apollo: {
+    workItemNotificationsSubscribed: {
+      query: () => {
+        return getWorkItemNotificationsByIdQuery;
+      },
+      variables() {
+        return {
+          id: this.workItemId,
+        };
+      },
+      skip() {
+        return !this.workItemId;
+      },
+      update(data) {
+        return Boolean(findNotificationsWidget(data?.workItem)?.subscribed);
+      },
+      error(error) {
+        Sentry.captureException(error);
+      },
+    },
+  },
+  computed: {
+    notificationTooltip() {
+      return this.workItemNotificationsSubscribed
+        ? __('Notifications are on')
+        : __('Notifications are off');
+    },
+    isLoggedIn() {
+      return isLoggedIn();
+    },
+    workItemNotificationsSubscribedStateText() {
+      return this.workItemNotificationsSubscribed ? 'true' : 'false';
+    },
+  },
+  methods: {
+    toggleNotifications(subscribed) {
+      const notificationWidget = {
+        type: WIDGET_TYPE_NOTIFICATIONS,
+        subscribed,
+        __typename: 'WorkItemWidgetNotifications',
+      };
+
+      this.$apollo
+        .mutate({
+          mutation: updateWorkItemNotificationsMutation,
+          variables: {
+            input: {
+              id: this.workItemId,
+              subscribed,
+            },
+          },
+          optimisticResponse: {
+            workItemSubscribe: {
+              errors: [],
+              workItem: {
+                __typename: 'WorkItem',
+                id: this.workItemId,
+                features: {
+                  __typename: 'WorkItemFeatures',
+                  notifications: notificationWidget,
+                },
+              },
+            },
+          },
+        })
+        .then(({ data }) => {
+          const { errors } = data.workItemSubscribe;
+          if (errors?.length) {
+            throw new Error(errors[0]);
+          }
+
+          toast(
+            subscribed
+              ? s__('WorkItem|Notifications turned on.')
+              : s__('WorkItem|Notifications turned off.'),
+          );
+        })
+        .catch((error) => {
+          this.$emit('error', error.message);
+          Sentry.captureException(error);
+        });
+    },
+  },
+};
+</script>
+
+<template>
+  <gl-button
+    v-if="isLoggedIn"
+    ref="tooltip"
+    v-gl-tooltip.bottom="notificationTooltip"
+    category="tertiary"
+    size="small"
+    :selected="workItemNotificationsSubscribed"
+    data-testid="subscribe-button"
+    :data-subscribed="workItemNotificationsSubscribedStateText"
+    :aria-label="__('Notifications')"
+    :aria-pressed="workItemNotificationsSubscribedStateText"
+    class="btn-icon"
+    @click="toggleNotifications(!workItemNotificationsSubscribed)"
+  >
+    <gl-animated-notification-icon
+      :is-on="!workItemNotificationsSubscribed"
+      class="gl-button-icon"
+    />
+  </gl-button>
+</template>

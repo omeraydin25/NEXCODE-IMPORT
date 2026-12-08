@@ -1,0 +1,29 @@
+.rebased-promo {
+  --rebased-promo-scrim: rgba(247, 247, 245, 0.7);
+  // Light mode keeps a lighter scrim over the mark: its pastels wash out against undimmed dots.
+  --rebased-promo-scrim-end: rgba(247, 247, 245, 0.5);
+  background: radial-gradient(
+      circle at 88% 105%,
+      rgba(160, 120, 255, 0.5),
+      rgba(255, 170, 205, 0.22) 45%,
+      rgba(160, 120, 255, 0) 68%
+    )
+    #f7f7f5;
+
+  /* stylelint-disable-next-line gitlab/no-gl-class -- mode class, not utility */
+  .gl-dark & {
+    --rebased-promo-scrim: rgba(5, 4, 8, 0.7);
+    --rebased-promo-scrim-end: transparent;
+    background: radial-gradient(circle at 88% 105%, rgba(104, 72, 196, 0.8), rgba(104, 72, 196, 0) 62%)
+      #050408;
+  }
+}
+
+// Dims the shimmer behind the text column (left of the mark) to keep text at 4.5:1 or above.
+.rebased-promo-scrim {
+  background: linear-gradient(
+    90deg,
+    var(--rebased-promo-scrim) calc(100% - 96px),
+    var(--rebased-promo-scrim-end) calc(100% - 16px)
+  );
+}

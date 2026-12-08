@@ -1,0 +1,10 @@
+---
+name: ml_delete_models_in_batches
+description: Delete the versions of deleted ML models in batches in a background job
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635216
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274896
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/643014
+milestone: '19.7'
+group: group::mlops
+type: gitlab_com_derisk
+default_enabled: false

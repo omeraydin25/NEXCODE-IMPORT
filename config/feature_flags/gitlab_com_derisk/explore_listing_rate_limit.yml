@@ -1,0 +1,9 @@
+---
+name: explore_listing_rate_limit
+description: Enforce a rate limit on the Explore groups and topics pages
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267014
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637710
+milestone: '19.7'
+type: gitlab_com_derisk
+group: group::organizations
+default_enabled: false

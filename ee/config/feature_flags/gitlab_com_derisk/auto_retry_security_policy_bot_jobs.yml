@@ -1,0 +1,11 @@
+---
+name: auto_retry_security_policy_bot_jobs
+description: Automatically retry failed jobs in scheduled security policy pipelines
+  run by the security policy bot
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640243
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271117
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640274
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

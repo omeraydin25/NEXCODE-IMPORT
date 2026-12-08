@@ -1,0 +1,34 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../config/bundler_setup'
+require_relative '../spec/simplecov_env_core'
+require_relative 'coverage/as_if_foss_resultsets'
+require 'etc'
+require 'fileutils'
+
+module MergeSimplecov
+  def self.run
+    SimpleCovEnvCore.configure_profile
+    SimpleCovEnvCore.configure_formatter
+
+    coverage_path = SimpleCov.coverage_path
+    resultset_files = Dir.glob(File.join(coverage_path, '*', '.resultset.json'))
+    return if resultset_files.empty?
+
+    rewritten = AsIfFossResultsets.new(root: SimpleCov.root).rewrite(resultset_files)
+    puts "Rewrote the gitlab-foss paths in #{rewritten} as-if-foss resultset(s)"
+
+    # Also removed here, because the formatter only removes them once it runs.
+    FileUtils.rm_f(SplitCoberturaFormatter.report_paths(coverage_path))
+
+    SimpleCov.collate(resultset_files, processes: Etc.nprocessors)
+
+    # SimpleCov's MultiFormatter only warns when a formatter raises, which would drop the MR's test coverage silently.
+    return unless SplitCoberturaFormatter.report_paths(coverage_path).empty?
+
+    abort "No Cobertura report was generated in #{coverage_path}."
+  end
+end
+
+MergeSimplecov.run if $PROGRAM_NAME == __FILE__

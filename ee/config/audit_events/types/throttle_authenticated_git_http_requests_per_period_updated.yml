@@ -1,0 +1,10 @@
+---
+name: throttle_authenticated_git_http_requests_per_period_updated
+description: The per-project rate limit override for authenticated Git HTTP requests is updated
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/633619
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270525
+milestone: '19.6'
+feature_category: source_code_management
+saved_to_database: true
+streamed: true
+scope: [Project]

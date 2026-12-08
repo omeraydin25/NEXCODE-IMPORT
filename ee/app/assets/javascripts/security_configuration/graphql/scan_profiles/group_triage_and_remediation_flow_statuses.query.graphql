@@ -1,0 +1,11 @@
+# @feature_category: security_testing_configuration
+query GroupTriageAndRemediationFlowStatuses($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    triageAndRemediationFlowStatuses @gl_introduced(version: "19.6.0") {
+      triggerType
+      flowStatus
+      flowName
+    }
+  }
+}

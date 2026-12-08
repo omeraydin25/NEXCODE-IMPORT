@@ -1,0 +1,35 @@
+# @feature_category: continuous_delivery
+
+query cdEnvironment($id: CdEnvironmentID!) {
+  organization {
+    id
+    cdEnvironment(id: $id) {
+      id
+      name
+      tier
+      applicationsCount
+      applications {
+        nodes {
+          servicesCount
+          application {
+            id
+            name
+            lastDeployedAt
+          }
+          serviceEnvironmentHealths(first: 100) {
+            nodes {
+              id
+              deployedVersions(first: 20) {
+                nodes {
+                  id
+                  name
+                  createdAt
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+#import "ee/vue_merge_request_widget/queries/states/merge_train_car_index.fragment.graphql"
+#import "ee/vue_merge_request_widget/queries/states/merge_train_car_count.fragment.graphql"
+
+# @feature_category: code_review_workflow
+query getStateEE($projectPath: ID!, $iid: String!, $targetBranches: [String!]) {
+  project(fullPath: $projectPath) {
+    id
+    archived
+    onlyAllowMergeIfPipelineSucceeds
+    ...MergeTrainCarCount
+    mergeRequest(iid: $iid) {
+      id
+      autoMergeEnabled
+      commitCount
+      preparing @gl_introduced(version: "19.6.0")
+      mergeError
+      state
+      userPermissions {
+        canMerge
+      }
+      draft
+      ...MergeTrainCarIndex
+    }
+  }
+}

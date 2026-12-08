@@ -1,0 +1,9 @@
+# @feature_category: continuous_delivery
+mutation approveDeployment($input: ApproveDeploymentInput!) {
+  approveDeployment(input: $input) {
+    errors
+    deploymentApproval {
+      status
+    }
+  }
+}

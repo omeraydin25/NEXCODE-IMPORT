@@ -1,0 +1,14 @@
+---
+api_type: boolean
+attr: lock_ai_audit_events_storage_enabled
+clusterwide: true
+column: lock_ai_audit_events_storage_enabled
+db_type: boolean
+default: 'false'
+description: 'Indicates whether the `ai_audit_events_storage_enabled` setting is enforced
+  for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+  in GitLab 19.7.'
+encrypted: false
+gitlab_com_different_than_default: false
+jihu: false
+not_null: true

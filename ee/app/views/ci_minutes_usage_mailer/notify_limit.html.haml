@@ -1,0 +1,8 @@
+- buy_minutes_url = buy_additional_minutes_url(@namespace)
+- namespace_url = @namespace.group_namespace? ? group_url(@namespace) : user_url(@namespace.owner)
+- namespace_link = link_to @namespace.name, namespace_url
+
+%p
+  = safe_format(s_("Pipelines|The %{namespace_link} namespace has %{current_balance} / %{total} (%{percentage}%%) shared runner compute minutes remaining. For more details, see %{link_start}usage statistics%{link_end}."), tag_pair(link_to("", @usage_quotas_url), :link_start, :link_end), namespace_link: namespace_link, current_balance: @current_balance, total: @total, percentage: @percentage)
+%p
+  = safe_format(s_("Pipelines|When all compute minutes are used up, no new jobs or pipelines will run in this namespace's projects. To avoid any interruption of service you can %{link_start}buy additional compute minutes%{link_end}."), tag_pair(link_to("", buy_minutes_url), :link_start, :link_end))

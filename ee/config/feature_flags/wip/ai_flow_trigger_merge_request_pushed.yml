@@ -1,0 +1,11 @@
+---
+name: ai_flow_trigger_merge_request_pushed
+description: Runs flow triggers that select the Pushed merge request action on each
+  push to a merge request source branch
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640137
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271006
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640151
+milestone: '19.6'
+group: group::code review
+type: wip
+default_enabled: false

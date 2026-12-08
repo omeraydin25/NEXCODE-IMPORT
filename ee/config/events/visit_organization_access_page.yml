@@ -1,0 +1,18 @@
+---
+description: User visits an Organization Access page
+internal_events: true
+status: active
+action: visit_organization_access_page
+identifiers:
+- user
+additional_properties:
+  label:
+    description: "Page visited: 'index' for the landing page, 'artifact_registry' for Artifact Registry roles"
+product_group: container_registry
+product_categories:
+- artifact_registry
+milestone: '19.6'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269436
+tiers:
+- premium
+- ultimate

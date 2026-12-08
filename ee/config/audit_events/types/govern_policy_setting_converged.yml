@@ -1,0 +1,10 @@
+---
+name: govern_policy_setting_converged
+description: A settings enforcement policy converged a drifted project setting to its required value
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/642991
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274842
+milestone: '19.7'
+feature_category: security_policy_management
+saved_to_database: false
+streamed: true
+scope: [Project]

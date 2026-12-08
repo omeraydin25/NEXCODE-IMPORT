@@ -1,0 +1,30 @@
+- return unless can_create_organization_from_group_settings?(group)
+
+- organization_docs_url = link_to('', help_page_path('user/organization/_index.md'), target: '_blank', rel: 'noopener noreferrer')
+- link_group = link_group_to_new_organization?(group)
+- linked_organization = linked_organization_for_group(group) if link_group
+
+= render Pajamas::CardComponent.new do |card|
+  - card.with_header do
+    %h4.gl-text-base.gl-leading-24.gl-m-0= s_('GroupSettings|Create an organization')
+  - card.with_body do
+    - if linked_organization
+      %p.gl-mb-0{ data: { testid: 'linked-organization' } }
+        = safe_format(s_('GroupSettings|This group is linked to %{organization_link}.'), organization_link: link_to(linked_organization.name, organization_path(linked_organization)))
+    - else
+      = render Pajamas::AlertComponent.new(variant: :info, dismissible: false, alert_options: { class: 'gl-mb-4' }) do |alert|
+        - alert.with_body do
+          %h5.gl-heading-5= s_('GroupSettings|This will:')
+          %ul.gl-pl-5
+            - if link_group
+              %li= s_('GroupSettings|Add members of your group to the organization.')
+              %li= s_('GroupSettings|Keep your group and projects where they are. Their URLs and permissions do not change.')
+            - else
+              %li= s_('GroupSettings|Move your groups and projects into the organization.')
+              %li= s_('GroupSettings|Retain group and project access for members.')
+      %p= safe_format(s_('GroupSettings|Create an organization to manage your top-level group and its data. %{link_start}How do organizations work?%{link_end}'), tag_pair(organization_docs_url, :link_start, :link_end))
+      - if link_group
+        = render Pajamas::ButtonComponent.new(variant: :confirm, method: :post, href: create_organization_from_group_path(group), button_options: { aria: { label: s_('GroupSettings|Create organization') }, data: { testid: 'create-linked-organization-button', title: s_('GroupSettings|Create organization'), confirm: format(s_('GroupSettings|Create an organization linked to %{group_name}? Members of the group are added to the organization.'), group_name: group.name), confirm_btn_variant: 'confirm' } }) do
+          = s_('GroupSettings|Create organization')
+      - else
+        #js-group-settings-create-organization{ data: { app_data: group_settings_create_organization_app_data(group) } }

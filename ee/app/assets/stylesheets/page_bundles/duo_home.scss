@@ -1,0 +1,220 @@
+@import 'page_bundles/mixins_and_variables_and_functions';
+
+// Starting a conversation is choreographed in two beats rather than played at
+// once: the feed clears, and only then does the composer travel. duo_home_app.vue
+// measures the travel; the transitions live here. gitlab-ui's duration scale
+// stops at $gl-transition-duration-slow (400ms) while Pajamas asks 600ms for
+// position changes (design.gitlab.com/product-foundations/animation-fundamentals),
+// so these durations are local until the scale carries them.
+$duo-home-feed-exit-duration: 250ms;
+$duo-home-travel-duration: 800ms;
+
+// The panel chrome publishes the content region's height (panel_height_calc.js).
+.duo-home-column {
+  @apply gl-pt-9;
+  // Bounded at every width, not just the two-column range: the embedded chat
+  // scrolls its transcript inside this height the way it does in the panel.
+  // Left unbounded, a narrow viewport grows the document instead and carries
+  // the composer off the bottom of the page as the conversation runs.
+  height: var(--panel-content-inner-height, auto);
+
+  @include gl-container-width-up(md) {
+    // The feed bottom-anchors, so the prompt takes a share of the free height;
+    // short viewports keep every pixel for the feed.
+    @media (min-height: 800px) {
+      padding-top: calc(12vh + var(--gl-spacing-scale-6));
+    }
+  }
+}
+
+// Nothing needs the user: the prompt is the page, centred in the column.
+.duo-home-app.is-centred .duo-home-column {
+  @apply gl-justify-center;
+  padding-top: 0;
+}
+
+// The feed's own layout is independent of the column's, so the composer's
+// textarea growing a line never re-lays-out the rows behind it.
+.duo-home-feed {
+  contain: layout paint;
+}
+
+// Starting a conversation drops the feed away under the rising composer. The
+// leaving section is taken out of flow for the duration: the column resizes
+// once, immediately, instead of reflowing on every frame of the fade.
+.duo-home-feed-enter-active,
+.duo-home-feed-leave-active {
+  // The first beat, and a short one: the feed is out of the way before the
+  // composer sets off, so the two never travel over each other.
+  transition:
+    opacity $duo-home-feed-exit-duration $gl-easing-out-cubic,
+    transform $duo-home-feed-exit-duration $gl-easing-out-cubic;
+
+  @include gl-prefers-reduced-motion-transition;
+}
+
+.duo-home-feed-leave-active {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.duo-home-feed-enter,
+.duo-home-feed-enter-from,
+.duo-home-feed-leave-to {
+  opacity: 0;
+  transform: translateY(var(--gl-spacing-scale-6));
+}
+
+// The transcript is inverted up to the composer for the travel, which can put
+// its empty upper region outside the column. Clip while that is true; nothing
+// is hidden, so the message and Duo's loader are on screen from the moment
+// they are sent.
+.duo-home-app.is-travelling .duo-home-column {
+  overflow: hidden;
+}
+
+// The transcript travels with the composer, so the message just sent never slides
+// past it. Held for the feed's exit, so the pair sets off into a clear column.
+.duo-home-app.is-travelling :is(.agentic-chat-input, .duo-chat-history) {
+  transition: transform $duo-home-travel-duration $gl-easing-out-cubic $duo-home-feed-exit-duration;
+  will-change: transform;
+}
+
+// One frame, drawn back by the distance duo_home_app.vue measured, before the release.
+.duo-home-app.is-travel-inverted :is(.agentic-chat-input, .duo-chat-history) {
+  transform: translateY(var(--duo-home-travel-offset));
+  transition: none;
+}
+
+// The prompt's glide when sessions land, measured the same way as the travel.
+.duo-home-app.is-settling .duo-home-prompt {
+  transition: transform $duo-home-travel-duration $gl-easing-out-cubic;
+  will-change: transform;
+}
+
+.duo-home-app.is-settle-inverted .duo-home-prompt {
+  transform: translateY(var(--duo-home-settle-offset));
+  transition: none;
+}
+
+// The prompt is the page's one light source: a halo behind the box and a
+// hairline on it, both in the brand AI gradient (Pajamas, brand-design/color).
+.duo-home-app {
+  --duo-home-glow-start: var(--gl-color-brand-orange-01p);
+  --duo-home-glow-mid: var(--gl-color-brand-pink-01g);
+  --duo-home-glow-end: var(--gl-color-brand-purple-01p);
+  --duo-home-glow-halo-opacity: 0.5;
+  --duo-home-glow-halo-opacity-lit: 0.8;
+  --duo-home-glow-ring-tint: 40%;
+}
+
+.duo-home-prompt {
+  @apply gl-relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--gl-spacing-scale-2));
+    border-radius: var(--gl-border-radius-2xl);
+    background:
+      radial-gradient(ellipse 55% 150% at 10% 50%, var(--duo-home-glow-start), transparent 70%),
+      radial-gradient(ellipse 50% 150% at 50% 50%, var(--duo-home-glow-mid), transparent 70%),
+      radial-gradient(ellipse 55% 150% at 90% 50%, var(--duo-home-glow-end), transparent 70%);
+    filter: blur(var(--gl-spacing-scale-5));
+    opacity: var(--duo-home-glow-halo-opacity);
+    pointer-events: none;
+    // Its own layer: the blurred gradient stack is expensive to rasterize, so
+    // opacity changes composite rather than repaint it.
+    transform: translateZ(0);
+    transition: opacity $gl-transition-duration-slow $gl-easing-out-cubic;
+
+    @include gl-prefers-reduced-motion-transition;
+  }
+
+  &:focus-within::before {
+    opacity: var(--duo-home-glow-halo-opacity-lit);
+  }
+}
+
+// Out at once, not faded. The halo is drawn around the prompt section, and that
+// section becomes the full-height chat the instant a conversation starts, so any
+// fade here stretches the gradient across the whole column for its duration and
+// washes the page at the exact moment the user hits send. The prompt stops being
+// the page's light source when it becomes a composer, so it simply stops.
+.duo-home-app.is-chatting .duo-home-prompt::before {
+  opacity: 0;
+  transition: none;
+}
+
+// The embedded prompt input's markup belongs to the chat, so its reduced
+// presentation is applied here. The hairline is the input's own border: the
+// gradient paints under it and the tinted border dims it until focus.
+.duo-home-app {
+  .agentic-chat-input {
+    @apply gl-flex;
+    @apply gl-flex-row;
+    @apply gl-items-center;
+    @apply gl-min-h-10;
+    @apply gl-overflow-hidden;
+    @apply gl-rounded-xl;
+    @apply gl-border;
+    @apply gl-pr-4;
+    @apply gl-shadow-none;
+    border-color: rgb(from var(--gl-border-color-default) r g b / var(--duo-home-glow-ring-tint));
+    background:
+      linear-gradient(var(--gl-background-color-default), var(--gl-background-color-default))
+        padding-box,
+      linear-gradient(
+          90deg,
+          var(--duo-home-glow-start),
+          var(--duo-home-glow-mid),
+          var(--duo-home-glow-end)
+        )
+        border-box;
+    transition: border-color $gl-transition-duration-slow $gl-easing-out-cubic;
+
+    @include gl-prefers-reduced-motion-transition;
+
+    &:focus-within {
+      @include gl-focus($color: var(--gl-control-border-color-focus));
+      border-color: transparent;
+    }
+  }
+
+  // Named by content, not position: the composer adds siblings (file attachments,
+  // a goal token) ahead of the textarea under flags, and the row must survive them.
+  // stylelint-disable-next-line gitlab/no-has -- anchored to the composer's direct children, each a few nodes deep; the wrapper is rendered by the chat component, which sets no class on it, and the textarea sits inside GlFormTextarea's own wrapper.
+  .agentic-chat-input > div:has(.agentic-chat-textarea) {
+    @apply gl-flex-auto;
+    @apply gl-min-w-0;
+  }
+
+  // stylelint-disable-next-line gitlab/no-has -- same anchoring; the actions row carries only utility classes.
+  .agentic-chat-input > div:has(> .btn) {
+    @apply gl-p-0;
+  }
+
+  .agentic-chat-input .btn {
+    @apply gl-rounded-full;
+  }
+
+  // GlFormTextarea sets height and overflow-y inline, hence !important.
+  .agentic-chat-textarea {
+    @apply gl-h-auto #{!important};
+    @apply gl-min-h-0 #{!important};
+    @apply gl-max-h-26;
+    @apply gl-overflow-y-auto #{!important};
+    @apply gl-pl-5;
+  }
+
+  @supports (field-sizing: content) {
+    .agentic-chat-textarea {
+      // stylelint-disable-next-line property-no-unknown
+      field-sizing: content;
+    }
+  }
+}

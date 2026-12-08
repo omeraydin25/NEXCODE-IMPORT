@@ -1,0 +1,11 @@
+---
+name: approval_policy_sync_single_evaluation_job
+description: Run the per-merge-request evaluation steps of an approval policy sync
+  in one job per merge request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/607604
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277255
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644398
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

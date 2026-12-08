@@ -1,0 +1,37 @@
+- page_itemtype 'https://schema.org/Organization'
+- @skip_current_level_breadcrumb = true
+- add_page_specific_style 'page_bundles/group'
+
+= render_if_exists 'shared/qrtly_reconciliation_alert', group: @group
+
+= content_for :meta_tags do
+  = auto_discovery_link_tag(:atom, group_url(@group, rss_url_options), title: "#{@group.name} activity")
+
+= render partial: 'flash_messages'
+
+- if show_group_overview_sidebar?(@group)
+  - show_trial_checklist = show_trial_first_steps_checklist?(@group)
+  - sidebar_label = show_trial_checklist ? s_('TrialFirstSteps|Get started with your trial') : s_('GroupPage|Group information')
+  = render ::Layouts::DetailLayout.new(sidebar_first: true, sidebar_label: sidebar_label) do |c|
+    - c.with_heading_wrapper do
+      = render 'groups/home_panel_heading', group: @group
+    - if current_user
+      - c.with_actions do
+        = render 'groups/home_panel_actions'
+    - c.with_sidebar do
+      - if show_trial_checklist
+        = render_if_exists 'groups/trial_first_steps_checklist', group: @group
+      - else
+        = render 'groups/sidebar', group: @group
+
+    #js-groups-show-app{ data: { app_data: groups_show_app_data(@group) } }
+
+    = render partial: 'groups/group_readme', locals: { group: @group }
+- else
+  = render 'groups/home_panel'
+
+  = render_if_exists 'groups/group_activity_analytics', group: @group
+
+  #js-groups-show-app{ data: { app_data: groups_show_app_data(@group) } }
+
+  = render partial: 'groups/group_readme', locals: { group: @group }

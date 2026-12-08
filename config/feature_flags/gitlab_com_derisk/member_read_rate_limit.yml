@@ -1,0 +1,9 @@
+---
+name: member_read_rate_limit
+description: Enforce per-user or IP rate limits on the member listing and member lookup REST API endpoints. While disabled, requests over the limit are only logged.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264651
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635779
+milestone: '19.7'
+type: gitlab_com_derisk
+group: group::organizations
+default_enabled: false

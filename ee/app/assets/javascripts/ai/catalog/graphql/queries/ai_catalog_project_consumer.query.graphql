@@ -1,0 +1,19 @@
+# @feature_category: ai_catalog_curation
+
+query aiCatalogProjectConsumerForItem($itemId: AiCatalogItemID!, $fullPath: ID!) {
+  project(fullPath: $fullPath) {
+    id
+    aiCatalogItemConsumerForItem(id: $itemId, includeInherited: true) {
+      id
+      consumerKind
+      group {
+        id
+        fullName
+        webPath
+      }
+      userPermissions {
+        adminAiCatalogItemConsumer
+      }
+    }
+  }
+}

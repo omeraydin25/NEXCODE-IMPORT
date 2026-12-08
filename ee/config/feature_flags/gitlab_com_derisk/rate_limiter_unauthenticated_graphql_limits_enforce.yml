@@ -1,0 +1,11 @@
+---
+name: rate_limiter_unauthenticated_graphql_limits_enforce
+description: Count anonymous GraphQL requests against their own per-IP rate limit
+  instead of the shared one
+feature_issue_url: https://gitlab.com/gitlab-com/gl-infra/production-engineering/-/work_items/30311
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276277
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643771
+milestone: '19.7'
+group: group::Networking & Incident Management
+type: gitlab_com_derisk
+default_enabled: false

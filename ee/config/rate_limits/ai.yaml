@@ -1,0 +1,387 @@
+# Rate limit contract for the EE AI limiters.
+# Loaded at boot by Gitlab::RateLimit::RuleDocument and checked in CI by
+# `bundle exec rake gitlab:rate_limits:validate`.
+# Schema: gitlab.ratelimit.config.v1 AvailableLimiters, from gitlab-org/protos.
+#
+# A limiter is declared with its description in exactly one file. A later file
+# may list it again with available_properties only.
+available_limiters:
+  applimiter_ai_agent_audit_event_ingest:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_audit_event_ingest. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_ai_agent_audit_event_ingest_by_user_and_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 10
+        period_s: 60
+  applimiter_ai_agent_identity_registration:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_identity_registration. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_ai_agent_identity_registration_by_user_and_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 10
+        period_s: 60
+  applimiter_ai_agent_session_creation:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_session_creation. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_ai_agent_session_creation_by_user_and_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 10
+        period_s: 60
+  applimiter_ai_agent_session_token_creation:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_session_token_creation. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_ai_agent_session_token_creation_by_user_and_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 10
+        period_s: 60
+  applimiter_ai_agent_session_token_creation_by_user:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_session_token_creation_by_user. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_agent_session_token_creation_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 20
+        period_s: 60
+  applimiter_ai_agent_tool_call_evaluation:
+    description: Gitlab::ApplicationRateLimiter key ai_agent_tool_call_evaluation. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_ai_agent_tool_call_evaluation_by_user_and_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 600
+        period_s: 60
+  applimiter_ai_audit_event_ingest_by_top_level_namespace:
+    description: Gitlab::ApplicationRateLimiter key ai_audit_event_ingest_by_top_level_namespace. The rule is in default_rules below.
+    available_properties:
+      - namespace
+    default_rules:
+      - name: limit_ai_audit_event_ingest_by_top_level_namespace
+        action: ACTION_LIMIT
+        characteristics:
+          - namespace
+        limit: 20000
+        period_s: 60
+  applimiter_ai_catalog_item_consumer_bulk_create:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_consumer_bulk_create. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_catalog_item_consumer_bulk_create_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_ai_catalog_item_consumer_create:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_consumer_create. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_catalog_item_consumer_create_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 30
+        period_s: 60
+  applimiter_ai_catalog_item_consumer_delete:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_consumer_delete. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_catalog_item_consumer_delete_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 30
+        period_s: 60
+  applimiter_ai_catalog_item_report:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_item_report. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_catalog_item_reports_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_ai_catalog_save:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_save. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_catalog_save_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 30
+        period_s: 60
+  applimiter_ai_catalog_service_account_creation:
+    description: Gitlab::ApplicationRateLimiter key ai_catalog_service_account_creation. The rule is in default_rules below.
+    available_properties:
+      - group
+      - rate_limit_enforced
+    default_rules:
+      - name: limit_ai_catalog_service_account_creation_by_group
+        action: ACTION_LIMIT
+        characteristics:
+          - group
+        match:
+          rate_limit_enforced:
+            eq: "true"
+        limit: 50
+        period_s: 3600
+      - name: limit_ai_catalog_service_account_creation_by_group_log
+        action: ACTION_LOG
+        characteristics:
+          - group
+        match:
+          rate_limit_enforced:
+            eq: "false"
+        limit: 50
+        period_s: 3600
+  applimiter_ai_duo_workflow_audit_event_ingest:
+    description: Gitlab::ApplicationRateLimiter key ai_duo_workflow_audit_event_ingest. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_duo_workflow_audit_event_ingest_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 120
+        period_s: 60
+  applimiter_ai_governance_sessions_api:
+    description: Gitlab::ApplicationRateLimiter key ai_governance_sessions_api. The rule is in default_rules below.
+    available_properties:
+      - user
+      - namespace
+    default_rules:
+      - name: limit_ai_governance_sessions_api_by_user_and_namespace
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - namespace
+        limit: 120
+        period_s: 60
+  applimiter_ai_model_selection_namespace_update:
+    description: Gitlab::ApplicationRateLimiter key ai_model_selection_namespace_update. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_model_selection_namespace_updates_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 30
+        period_s: 60
+  applimiter_ai_session_artifact_download:
+    description: Gitlab::ApplicationRateLimiter key ai_session_artifact_download. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_session_artifact_download_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_ai_tool_rules_bulk_update:
+    description: Gitlab::ApplicationRateLimiter key ai_tool_rules_bulk_update. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_ai_tool_rules_bulk_updates_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_ai_users_per_ip:
+    description: Gitlab::ApplicationRateLimiter key ai_users_per_ip. The rule is in default_rules below.
+    available_properties:
+      - ip
+      - user_id
+    default_rules:
+      - name: limit_ai_distinct_users_by_ip
+        action: ACTION_LIMIT
+        characteristics:
+          - ip
+        limit: 10
+        period_s: 86400
+        count_distinct: user_id
+  applimiter_anthropic_compliance_key_verification_by_group:
+    description: Gitlab::ApplicationRateLimiter key anthropic_compliance_key_verification_by_group. The rule is in default_rules below.
+    available_properties:
+      - group
+    default_rules:
+      - name: limit_anthropic_compliance_key_verifications_by_group
+        action: ACTION_LIMIT
+        characteristics:
+          - group
+        limit: 10
+        period_s: 3600
+  applimiter_anthropic_compliance_key_verification_by_user:
+    description: Gitlab::ApplicationRateLimiter key anthropic_compliance_key_verification_by_user. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_anthropic_compliance_key_verifications_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 3600
+  applimiter_ai_suggested_reviewers_create:
+    description: Gitlab::ApplicationRateLimiter key ai_suggested_reviewers_create. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_ai_suggested_reviewers_creation_by_user_and_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 60
+        period_s: 60
+  applimiter_code_suggestions_connection_details:
+    description: Gitlab::ApplicationRateLimiter key code_suggestions_connection_details. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_code_suggestions_connection_details_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_code_suggestions_direct_access:
+    description: Gitlab::ApplicationRateLimiter key code_suggestions_direct_access. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_code_suggestions_direct_access_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 50
+        period_s: 60
+  applimiter_create_duo_otel_workflow:
+    description: Gitlab::ApplicationRateLimiter key create_duo_otel_workflow. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_duo_otel_workflow_creates_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 5
+        period_s: 60
+  applimiter_duo_code_review_mention:
+    description: Gitlab::ApplicationRateLimiter key duo_code_review_mention. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_duo_code_review_mentions_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 500
+        period_s: 3600
+  applimiter_duo_code_review_mention_limit_notice:
+    description: Gitlab::ApplicationRateLimiter key duo_code_review_mention_limit_notice. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_duo_code_review_mention_limit_notices_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 1
+        period_s: 3600
+  applimiter_duo_workflow_direct_access:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_direct_access. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_duo_workflow_direct_access_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 50
+        period_s: 60
+  applimiter_duo_workflow_project_search:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_project_search. The rule is in default_rules below.
+    available_properties:
+      - user
+      - project
+    default_rules:
+      - name: limit_duo_workflow_project_searches_by_user_project
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - project
+        limit: 30
+        period_s: 60
+  applimiter_duo_workflow_session_file_upload:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_session_file_upload. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_duo_workflow_session_file_uploads_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 15
+        period_s: 60
+  applimiter_duo_workflow_unauthorized_access:
+    description: Gitlab::ApplicationRateLimiter key duo_workflow_unauthorized_access. The rule is in default_rules below.
+    available_properties:
+      - user
+      - duo_workflow
+    default_rules:
+      - name: limit_duo_workflow_unauthorized_access_by_user_workflow
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+          - duo_workflow
+        limit: 1
+        period_s: 300
+  applimiter_third_party_agents_direct_access:
+    description: Gitlab::ApplicationRateLimiter key third_party_agents_direct_access. The rule and its limits live in SupportedRateLimits.
+    available_properties:
+      - user
+      - rate_limit_enforced

@@ -1,0 +1,10 @@
+---
+name: security_inventory_capabilities_card
+description: Show the Capabilities enabled card on the group Security Inventory page
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640166
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271441
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640373
+milestone: '19.7'
+group: group::security controls
+type: beta
+default_enabled: true

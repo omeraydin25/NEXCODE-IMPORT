@@ -1,0 +1,10 @@
+---
+name: mcp_security_rate_limits
+description: Enforce the per-user rate limits on MCP security tools
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/630441
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267785
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642212
+milestone: '19.7'
+group: group::compliance
+type: gitlab_com_derisk
+default_enabled: false

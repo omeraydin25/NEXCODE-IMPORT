@@ -1,0 +1,3 @@
+---
+name: delete_container_image
+description: Grants the ability to delete container images

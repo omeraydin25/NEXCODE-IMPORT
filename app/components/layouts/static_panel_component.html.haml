@@ -1,0 +1,29 @@
+.paneled-view.static-panel.js-static-panel.js-paneled-view.content-wrapper{ @html_options, class: panel_classes }
+  - if render_sidebar?
+    = render Layouts::PanelSidebarComponent.new(**@sidebar_options) do |c|
+      - c.with_actions do
+        = sidebar_actions
+      - c.with_body do
+        = sidebar
+  -# The header sits outside main's container, so it needs its own for `@*/panel:` utilities in header actions.
+  .panel-header.js-panel-header{ class: 'gl-@container/panel' }
+    .panel-header-inner.js-panel-header-inner{ class: panel_header_bar_classes }
+      - if render_sidebar?
+        .panel-sidebar-toggle{ class: 'print:gl-hidden' }
+          = render Pajamas::ButtonComponent.new(size: :small, icon: 'sidebar', button_options: { class: 'js-panel-sidebar-open has-tooltip', title: _('Open sidebar'), 'aria-label': _('Open sidebar'), data: { placement: 'bottom', testid: 'panel-sidebar-open' } })
+          %span.gl-border-r.gl-h-5
+      = header
+      %section.panel-header-inner-actions.js-panel-actions-landmark{ actions_landmark_attributes }
+        = actions
+        .panel-header-inner-actions-portal-target.js-panel-actions-portal-target
+        = trailing_actions
+        .panel-header-inner-actions-portal-target.js-panel-actions-trailing-portal-target
+  .panel-content.js-panel-content
+    .panel-content-inner.js-static-panel-inner
+      = before_body
+      %div{ @container_options }
+        -# No bottom padding here: inside the scroll container it traps sticky children (e.g. the detail-layout sidebar) above the bottom. The bottom gap comes from .panel-content.
+        %main#content-body.content{ **@main_options, class: "gl-@container/panel" }
+          = body
+      = after_body
+    = footer

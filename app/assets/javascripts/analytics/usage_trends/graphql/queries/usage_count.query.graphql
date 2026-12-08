@@ -1,0 +1,23 @@
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+#import "../fragments/count.fragment.graphql"
+
+query getCount(
+  $identifier: MeasurementIdentifier!
+  $recordedAfter: Time!
+  $recordedBefore: Time!
+  $after: String
+) {
+  usageTrendsMeasurements(
+    identifier: $identifier
+    recordedAfter: $recordedAfter
+    recordedBefore: $recordedBefore
+    after: $after
+  ) {
+    nodes {
+      ...Count
+    }
+    pageInfo {
+      ...PageInfo
+    }
+  }
+}

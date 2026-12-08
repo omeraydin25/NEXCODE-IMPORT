@@ -1,0 +1,12 @@
+---
+name: delete_phone_number_validation
+description: Grants the ability to delete user phone number validations
+boundaries:
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - delete_phone_number_validation
+assignable_when:
+  - condition: admin
+  - condition: saas

@@ -1,0 +1,23 @@
+# @feature_category: compliance_management
+mutation deleteSkillFiles(
+  $projectPath: ID!
+  $branch: String!
+  $startBranch: String!
+  $message: String!
+  $actions: [CommitAction!]!
+) {
+  commitCreate(
+    input: {
+      projectPath: $projectPath
+      branch: $branch
+      startBranch: $startBranch
+      message: $message
+      actions: $actions
+    }
+  ) {
+    commit {
+      id
+    }
+    errors
+  }
+}

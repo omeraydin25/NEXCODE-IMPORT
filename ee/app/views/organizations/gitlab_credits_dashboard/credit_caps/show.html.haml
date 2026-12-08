@@ -1,0 +1,6 @@
+- title_text = s_('UsageBilling|Credit caps')
+- page_title title_text
+- breadcrumb_title title_text
+- add_to_breadcrumbs(s_('UsageBilling|GitLab Credits dashboard'), gitlab_credits_dashboard_organization_path(@organization))
+
+#js-organization-credit-caps-dashboard{ data: { organization_id: @organization.to_global_id.to_s } }

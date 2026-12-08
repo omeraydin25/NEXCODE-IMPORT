@@ -1,0 +1,3 @@
+---
+name: revoke_user_credential
+description: Grants the ability to revoke, across the instance, a user's personal access tokens, OAuth tokens, and SSH keys, and stop their GitLab Duo sessions in the group. The user can still sign in and create new credentials.

@@ -1,0 +1,11 @@
+---
+name: ai_agent_tool_call_policies
+description: Offer the AI agent tool call trigger, AI tool call control rule and Ask
+  user action in the policy store editor
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643207
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275782
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/645223
+milestone: '19.7'
+group: group::ai governance
+type: wip
+default_enabled: false

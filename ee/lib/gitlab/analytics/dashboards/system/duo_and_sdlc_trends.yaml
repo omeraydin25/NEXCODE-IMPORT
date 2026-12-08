@@ -1,0 +1,513 @@
+---
+title: GitLab Duo and SDLC trends
+description: Visualize Duo usage and development trends side-by-side.
+version: '2'
+constraints:
+  data:
+    - clickhouse
+filters:
+  dateRange:
+    enabled: false
+  scope:
+    requirePermissions:
+    - readProAiAnalytics
+panels:
+- title: "GitLab Duo users"
+  tooltip:
+    description: Number of users who used at least one GitLab Duo or GitLab Duo Agent Platform feature.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      showTrends: true
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        glql: |
+          display: stat
+          mode: analytics
+          query: type = AiUsageEvent
+          metrics: usersCount
+  gridAttributes:
+    yPos: 0
+    xPos: 0
+    width: 4
+    height: 16
+- title: "GitLab Duo power users"
+  visualization:
+    type: SingleStat
+    data:
+      type: ai_impact_over_time
+      query:
+        metric: duo_power_users_count
+    options: {}
+  gridAttributes:
+    yPos: 0
+    xPos: 4
+    width: 4
+    height: 16
+  options: {}
+- title: "GitLab Duo agent/flow users"
+  tooltip:
+    description: Number of users who used at least one GitLab Duo agent or flow.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      showTrends: true
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: created
+        glql: |
+          display: stat
+          mode: analytics
+          query: type = AgentPlatformSession
+          metrics: usersCount
+  gridAttributes:
+    yPos: 0
+    xPos: 8
+    width: 4
+    height: 16
+  options: {}
+- title: "GitLab Duo Agent Chat sessions"
+  tooltip:
+    description: Number of chat sessions in Duo Agent Platform.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      showTrends: true
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: created
+        glql: |
+          display: stat
+          mode: analytics
+          query: type = AgentPlatformSession and flowType = "chat"
+          metrics: totalCount
+  gridAttributes:
+    yPos: 16
+    xPos: 0
+    width: 4
+    height: 16
+  options: {}
+- title: "Pipelines using GitLab Duo features"
+  visualization:
+    type: SingleStat
+    data:
+      type: ai_impact_over_time
+      query:
+        metric: duo_pipelines_rate
+    options:
+      unit: percent
+      decimalPlaces: 1
+  gridAttributes:
+    yPos: 16
+    xPos: 4
+    width: 4
+    height: 16
+  options: {}
+- title: "GitLab Duo Agent Platform flow usage"
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: created
+        glql: |
+          display: table
+          mode: analytics
+          query: type = AgentPlatformSession
+          dimensions: flowType as "Flow"
+          metrics: totalCount as "Number of sessions", durationQuantile(0.5) as "Median duration", usersCount as "Unique users", completionRate as "Completion rate"
+          sort: totalCount desc
+  gridAttributes:
+    yPos: 32
+    xPos: 0
+    width: 8
+    height: 55
+  options: {}
+- title: "Pipelines using GitLab Duo Agent Platform over time"
+  tooltip:
+    description: Tracks pipelines triggered by GitLab Duo Agent Platform compared to all pipelines.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 180 days
+    data:
+      type: glql
+      query:
+        dateField: started
+        dateRange: 180d
+        glql: |
+          display: lineChart
+          mode: analytics
+          query: type = Pipeline and status in ("success", "failed", "canceled", "skipped")
+          dimensions: started(monthly) as "Month"
+          metrics: totalCount(source="duo_workflow") as "With Agent Platform", totalCount as "All pipelines"
+          sort: started asc
+  gridAttributes:
+    yPos: 32
+    xPos: 8
+    width: 4
+    # a GLQL line chart is 400px plus its legend, which wraps to two rows in a tile this narrow
+    height: 55
+  options: {}
+- title: "Returning GitLab Duo users by feature"
+  visualization:
+    type: LineChart
+    data:
+      type: duo_feature_user_retention_over_time
+      query: {}
+    options:
+      xAxis:
+        name: Date
+        type: time
+      yAxis:
+        name: "User retention (%)"
+        type: value
+        valueUnit: PERCENT
+      includeLegendAvgMax: false
+      chartTooltip:
+        titleFormatter: DATE
+        valueUnit: PERCENT
+  gridAttributes:
+    yPos: 87
+    xPos: 0
+    width: 12
+    height: 52
+  options: {}
+- title: "GitLab Duo usage metrics for the %{namespaceName} %{namespaceType}"
+  visualization:
+    type: AiImpactTable
+    data:
+      type: value_stream
+      query:
+        filters:
+          includeMetrics:
+          - duo_used_count
+          - code_suggestions_users_count
+          - code_suggestions_acceptance_rate
+          - duo_chat_users_count
+          - duo_rca_users_count
+          - duo_review_requests_count
+          - duo_review_comment_count
+          - duo_agent_platform_flows
+          - duo_agent_platform_chats
+    options: {}
+  gridAttributes:
+    yPos: 139
+    xPos: 0
+    width: 12
+    height: 63
+  options: {}
+- title: "Development metrics for the %{namespaceName} %{namespaceType}"
+  visualization:
+    type: AiImpactTable
+    data:
+      type: value_stream
+      query:
+        filters:
+          includeMetrics:
+          - deployment_frequency
+          - merge_request_throughput
+          - median_time_to_merge
+          - contributor_count
+          - vulnerability_critical
+    options: {}
+  gridAttributes:
+    yPos: 202
+    xPos: 0
+    width: 12
+    height: 44
+  options: {}
+- title: "Pipeline metrics for the %{namespaceName} %{namespaceType}"
+  visualization:
+    type: AiImpactTable
+    data:
+      type: value_stream
+      query:
+        filters:
+          includeMetrics:
+          - pipeline_count
+          - pipeline_duration_median
+          - pipeline_success_rate
+          - pipeline_failed_rate
+          - pipeline_other_rate
+    options: {}
+  gridAttributes:
+    yPos: 246
+    xPos: 0
+    width: 12
+    height: 39
+  options: {}
+- title: "GitLab Duo usage by user"
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 30d
+        glql: |
+          display: table
+          mode: analytics
+          query: type = AiUsageEvent
+          dimensions: user
+          metrics: totalCount as "Total events"
+          # pages re-run the query with OFFSET, so ties need a stable second key
+          sort: totalCount desc, user asc
+          # one page of six rows fits the tile, so Previous and Next stay visible
+          limit: 6
+  gridAttributes:
+    yPos: 285
+    xPos: 0
+    width: 4
+    height: 52
+- title: "GitLab Duo Code Review usage by user"
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 30d
+        glql: |
+          display: table
+          mode: analytics
+          query: type = AiUsageEvent and event in ("request_review_duo_code_review_on_mr_by_author", "react_thumbs_up_on_duo_code_review_comment", "react_thumbs_down_on_duo_code_review_comment")
+          dimensions: user
+          metrics: totalCount(event="request_review_duo_code_review_on_mr_by_author") as "Requested", totalCount(event=["react_thumbs_up_on_duo_code_review_comment", "react_thumbs_down_on_duo_code_review_comment"]) as "Reactions"
+          # pages re-run the query with OFFSET, so ties need a stable second key
+          sort: Requested desc, user asc
+          # one page of six rows fits the tile, so Previous and Next stay visible
+          limit: 6
+  gridAttributes:
+    yPos: 285
+    xPos: 4
+    width: 4
+    height: 52
+- title: "GitLab Duo Root Cause Analysis usage by user"
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 30d
+        glql: |
+          display: table
+          mode: analytics
+          query: type = AiUsageEvent and event = "troubleshoot_job"
+          dimensions: user
+          metrics: totalCount as "Usage"
+          # pages re-run the query with OFFSET, so ties need a stable second key
+          sort: totalCount desc, user asc
+          # one page of six rows fits the tile, so Previous and Next stay visible
+          limit: 6
+  gridAttributes:
+    yPos: 285
+    xPos: 8
+    width: 4
+    height: 52
+- title: Flows usage by user
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: created
+        dateRange: 30d
+        glql: |
+          display: table
+          mode: analytics
+          query: type = AgentPlatformSession
+          dimensions: user, flowType as "Flow name"
+          metrics: totalCount as "Number of times triggered"
+          # pages re-run the query with OFFSET, so ties need a stable order on every dimension
+          sort: totalCount desc, user asc, flowType asc
+          # one page of six rows fits the tile, so Previous and Next stay visible
+          limit: 6
+  gridAttributes:
+    yPos: 337
+    xPos: 0
+    width: 6
+    height: 52
+  options: {}
+- title: "GitLab Duo Code Suggestions usage by user"
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 30d
+        glql: |
+          display: table
+          mode: analytics
+          query: type = CodeSuggestion
+          dimensions: user
+          metrics: shownCount as "Suggestions shown", acceptedCount as "Suggestions accepted", acceptanceRate as "Acceptance rate"
+          # pages re-run the query with OFFSET, so ties need a stable second key
+          sort: shownCount desc, user asc
+          # one page of six rows fits the tile, so Previous and Next stay visible
+          limit: 6
+  gridAttributes:
+    yPos: 337
+    xPos: 6
+    width: 6
+    height: 52
+- title: "GitLab Duo Code Suggestions acceptance by language"
+  tooltip:
+    description: Accepted GitLab Duo Code Suggestions by programming language in the last 30 days.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 30d
+        glql: |
+          display: barChart
+          mode: analytics
+          query: type = CodeSuggestion and language != ""
+          dimensions: language
+          metrics: acceptedCount as "Suggestions accepted"
+          # a bar chart draws the first row at the bottom, so ascending puts the top language on top
+          sort: acceptedCount asc, language desc
+  gridAttributes:
+    yPos: 389
+    xPos: 0
+    width: 4
+    height: 39
+  options: {}
+- title: "GitLab Duo Code Suggestions acceptance by IDE"
+  tooltip:
+    description: Accepted GitLab Duo Code Suggestions by IDE in the last 30 days, excluding suggestions with no IDE name.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      # bar charts ignore displayConfig.description
+      subtitle: Last 30 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 30d
+        glql: |
+          display: barChart
+          mode: analytics
+          query: type = CodeSuggestion and ideName != ""
+          dimensions: ideName as "IDE name"
+          metrics: acceptedCount as "Suggestions accepted"
+          # a bar chart draws the first row at the bottom, so ascending puts the top IDE on top
+          sort: acceptedCount asc, ideName desc
+  gridAttributes:
+    yPos: 389
+    xPos: 4
+    width: 4
+    height: 39
+  options: {}
+- title: "GitLab Duo Code Review requests by role"
+  tooltip:
+    description: Monthly GitLab Duo Code Review requests, split by whether the requester is the MR author.
+  visualization:
+    type: Glql
+    options:
+      showActions: false
+      subtitle: Last 180 days
+    data:
+      type: glql
+      query:
+        dateField: timestamp
+        dateRange: 180d
+        glql: |
+          display: columnChart
+          mode: analytics
+          query: type = AiUsageEvent and event in ("request_review_duo_code_review_on_mr_by_author", "request_review_duo_code_review_on_mr_by_non_author")
+          dimensions: timestamp(monthly) as "Month"
+          metrics: totalCount(event="request_review_duo_code_review_on_mr_by_author") as "Requests by authors", totalCount(event="request_review_duo_code_review_on_mr_by_non_author") as "Requests by non-authors"
+          sort: timestamp asc
+          displayConfig:
+            # unstacked, a column chart puts two metrics on two separate y-axes
+            stacked: true
+  gridAttributes:
+    yPos: 389
+    xPos: 8
+    width: 4
+    height: 39
+  options: {}
+- title: "GitLab Duo Code Review comments sentiment"
+  visualization:
+    type: AreaChart
+    data:
+      type: code_review_comments_sentiment_over_time
+      query:
+        dateRange: 180d
+    options:
+      xAxis:
+        name: Month
+        type: category
+      yAxis:
+        name: ''
+        type: value
+      chartTooltip:
+        valueUnit: PERCENT
+      includeLegendAvgMax: false
+  gridAttributes:
+    yPos: 428
+    xPos: 0
+    width: 6
+    height: 52
+  options: {}
+- title: "Code generation volume trends"
+  visualization:
+    type: AreaChart
+    data:
+      type: code_generation_volume_over_time
+      query:
+        dateRange: 180d
+    options:
+      xAxis:
+        name: Month
+        type: category
+      yAxis:
+        name: Lines of Code
+        type: value
+      includeLegendAvgMax: false
+      chartTooltip:
+        valueUnit: COUNT
+  gridAttributes:
+    yPos: 428
+    xPos: 6
+    width: 6
+    height: 52
+  options: {}

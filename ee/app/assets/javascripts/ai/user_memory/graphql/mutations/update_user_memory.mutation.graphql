@@ -1,0 +1,17 @@
+# @feature_category: duo_agent_platform
+
+mutation aiUserMemoryUpdate(
+  $namespaceId: NamespaceID
+  $organizationId: OrganizationsOrganizationID
+  $content: String
+) {
+  aiUserMemoryUpdate(
+    input: { namespaceId: $namespaceId, organizationId: $organizationId, content: $content }
+  ) {
+    userMemory {
+      content
+      updatedAt
+    }
+    errors
+  }
+}

@@ -1,0 +1,6 @@
+---
+RSpec/LocaleMocking:
+  Details: grace period
+  Exclude:
+    - 'spec/lib/gitlab/error_tracking/context_payload_generator_spec.rb'
+    - 'spec/lib/gitlab/error_tracking_spec.rb'

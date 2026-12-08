@@ -1,0 +1,11 @@
+---
+name: ai_usage_events_buffer_admission
+description: Answer 429 to usage data tracking requests that carry AI usage events
+  while an AI usage events write buffer is nearly full.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642123
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273892
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642346
+milestone: '19.7'
+group: group::optimize
+type: gitlab_com_derisk
+default_enabled: false

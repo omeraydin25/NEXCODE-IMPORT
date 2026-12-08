@@ -1,0 +1,11 @@
+---
+name: audit_event_streaming_nats_retry_failed_destinations_only
+description: Skip destinations that already accepted a NATS audit event when its batch
+  is redelivered, so only the destinations that failed receive it again.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637404
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274511
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642775
+milestone: '19.7'
+group: group::compliance
+type: gitlab_com_derisk
+default_enabled: false

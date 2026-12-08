@@ -1,0 +1,5 @@
+---
+name: organization_admin_cohorts
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278790
+milestone: '19.7'
+group: group::organizations

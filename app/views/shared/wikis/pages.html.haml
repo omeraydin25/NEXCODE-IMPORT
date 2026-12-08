@@ -1,0 +1,50 @@
+- add_to_breadcrumbs _('Wiki'), wiki_path(@wiki)
+- breadcrumb_title s_("Wiki|Pages")
+- page_title s_("Wiki|Pages"), _("Wiki")
+- add_page_specific_style 'page_bundles/wiki'
+
+- wiki_vue_pages = Feature.enabled?(:wiki_vue_pages, @wiki.container.root_ancestor)
+
+- unless wiki_vue_pages
+  - content_for :static_panel_actions do
+    - if can?(current_user, :create_wiki, @wiki.container)
+      = render Pajamas::ButtonComponent.new(href: wiki_page_path(@wiki, SecureRandom.uuid, random_title: true, view: 'create', back_url: request.fullpath), variant: :confirm, size: :small) do
+        = s_("Wiki|New page")
+
+    #js-vue-wiki-more-actions{ data: {
+      clone_ssh_url: ssh_clone_url_to_repo(@wiki),
+      clone_http_url: http_clone_url_to_repo(@wiki),
+      wiki_url: wiki_path(@wiki),
+      templates_url: wiki_page_path(@wiki, Wiki::TEMPLATES_DIR),
+    } }
+
+= render 'shared/wikis/layout' do
+  - if wiki_vue_pages
+    #js-vue-wiki-pages{ data: {
+      container_full_path: @wiki.container.full_path,
+      wiki_base_path: @wiki.wiki_base_path,
+      pages_url: wiki_path(@wiki, action: :pages),
+      new_page_url: wiki_page_path(@wiki, SecureRandom.uuid, random_title: true, view: 'create', back_url: request.fullpath),
+      templates_url: wiki_page_path(@wiki, Wiki::TEMPLATES_DIR),
+      clone_ssh_url: ssh_clone_url_to_repo(@wiki),
+      clone_http_url: http_clone_url_to_repo(@wiki),
+      sort_direction: params[:direction] == 'desc' ? 'desc' : 'asc',
+      can_create: can?(current_user, :create_wiki, @wiki.container).to_s,
+    } }
+  - else
+    .wiki-page-header
+      = render ::Layouts::PageHeadingComponent.new('') do |c|
+        - c.with_heading do
+          .gl-flex.gl-items-center.gl-gap-3
+            %h1.gl-heading-1.gl-m-0{ data: { testid: 'page-heading' } }
+              = s_("Wiki|Wiki pages")
+        - c.with_actions do
+          .dropdown.gl-inline-block.wiki-sort-dropdown
+            .btn-group{ role: 'group' }
+              = wiki_sort_controls(@wiki, params[:direction])
+
+    %ul.wiki-pages-list.content-list
+      - @wiki_entries.each do |entry|
+        = render partial: entry.to_partial_path, object: entry, locals: { context: 'pages' }
+
+    = paginate @pages_list, theme: 'gitlab'

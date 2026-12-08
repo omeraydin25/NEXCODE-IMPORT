@@ -1,0 +1,10 @@
+---
+name: ci_pipeline_report_file_types_single_query
+description: Check pipeline report types with one query
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640053
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272999
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641755
+milestone: '19.7'
+group: group::pipeline execution
+type: gitlab_com_derisk
+default_enabled: false

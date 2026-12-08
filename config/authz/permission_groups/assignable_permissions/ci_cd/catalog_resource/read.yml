@@ -1,0 +1,9 @@
+---
+name: read_catalog_resource
+description: Grants the ability to read a CI catalog resource
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_catalog_resource

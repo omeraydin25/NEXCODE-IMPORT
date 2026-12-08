@@ -1,0 +1,11 @@
+# @feature_category: value_stream_management
+query getAgentPlatformCreditsSyncedAt($groupFullPaths: [ID!], $projectFullPaths: [ID!]) {
+  organization {
+    id
+    analytics {
+      agentPlatformCreditsSyncedAt(
+        descendantsScope: { groupFullPaths: $groupFullPaths, projectFullPaths: $projectFullPaths }
+      ) @gl_introduced(version: "19.6.0")
+    }
+  }
+}

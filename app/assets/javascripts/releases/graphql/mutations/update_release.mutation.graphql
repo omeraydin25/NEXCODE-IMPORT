@@ -1,0 +1,6 @@
+# @feature_category: release_orchestration
+mutation updateRelease($input: ReleaseUpdateInput!) {
+  releaseUpdate(input: $input) {
+    errors
+  }
+}

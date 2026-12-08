@@ -1,0 +1,14 @@
+# @feature_category: subscription_management
+query getOrganizationBillingGroups($id: OrganizationsOrganizationID!) {
+  organization(id: $id) {
+    id
+    name
+    path
+    groups(topLevelOnly: true, sort: "path_asc") {
+      nodes {
+        id
+        fullPath
+      }
+    }
+  }
+}

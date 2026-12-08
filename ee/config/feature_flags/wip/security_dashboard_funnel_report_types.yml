@@ -1,0 +1,11 @@
+---
+name: security_dashboard_funnel_report_types
+description: Add Dependency Scanning and Secret Detection to the triage and remediation
+  funnel on the security dashboard
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/23692
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271525
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638070
+milestone: '19.7'
+group: group::vulnerability management
+type: wip
+default_enabled: false

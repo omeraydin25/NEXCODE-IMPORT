@@ -1,0 +1,73 @@
+# @feature_category: compliance_management
+query projectComplianceRequirementsStatuses(
+  $fullPath: ID!
+  $first: Int
+  $last: Int
+  $before: String
+  $after: String
+  $filters: ProjectRequirementComplianceStatusInput
+  $orderBy: ProjectComplianceRequirementStatusOrderBy
+) {
+  container: project(fullPath: $fullPath) {
+    id
+    complianceRequirementStatuses(
+      first: $first
+      last: $last
+      before: $before
+      after: $after
+      filters: $filters
+      orderBy: $orderBy
+    ) {
+      nodes {
+        id
+        pendingCount
+        passCount
+        failCount
+        notApplicableCount @gl_introduced(version: "19.6.0")
+        updatedAt
+        complianceFramework {
+          id
+          name
+          default
+          color
+        }
+        complianceRequirement {
+          id
+          name
+          description
+          complianceRequirementsControls {
+            nodes {
+              id
+            }
+          }
+        }
+        project {
+          id
+          name
+          webPath
+          fullPath
+          complianceControlStatus {
+            nodes {
+              id
+              status
+              complianceRequirementsControl {
+                id
+                name
+                controlType
+                externalUrl
+                pingEnabled
+                externalControlName
+              }
+            }
+          }
+        }
+      }
+      pageInfo {
+        startCursor
+        endCursor
+        hasNextPage
+        hasPreviousPage
+      }
+    }
+  }
+}

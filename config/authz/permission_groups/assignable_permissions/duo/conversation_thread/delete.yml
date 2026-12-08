@@ -1,0 +1,10 @@
+---
+name: delete_conversation_thread
+deprecated: true
+description: Grants the ability to delete AI conversation threads
+available_for:
+  - granular_access_token
+permissions:
+  - delete_duo_conversation
+boundaries:
+  - user

@@ -1,0 +1,10 @@
+---
+name: validity_checks_raw_token_api
+description: Gates the REST API that checks whether raw token values are active.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637856
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268618
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637867
+milestone: '19.7'
+group: group::secret detection
+type: beta
+default_enabled: false

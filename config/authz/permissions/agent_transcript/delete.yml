@@ -1,0 +1,4 @@
+---
+name: delete_agent_transcript
+description: Grants the ability to delete the AI agent transcripts recorded for a
+  project

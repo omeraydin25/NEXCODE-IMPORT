@@ -1,0 +1,61 @@
+.only-code-memory-job-base:
+  extends:
+    - .default-retry
+    - .ruby-cache
+    - .default-before_script
+    - .memory:rules
+  # Memory reported on the gVisor runners is noticeably higher and they don't provide
+  # /proc/self/smaps_rollup, so the results aren't comparable.
+  tags:
+    - $DEFAULT_JOB_TAG
+    - $GLCI_MEMORY_RUNNER_OPTIONAL
+  variables:
+    METRICS_FILE: "metrics.txt"
+    # Merge request pipelines run the next Ruby version, so measure on the default branch's
+    # Ruby to compare with its results.
+    RUBY_VERSION: "${RUBY_VERSION_DEFAULT}"
+  artifacts:
+    reports:
+      metrics: "${METRICS_FILE}"
+    expire_in: 62d
+
+
+# Show memory usage caused by invoking require per gem.
+# Hits the app with one request to ensure that any last minute require-s have been called.
+# The application is booted in `production` environment.
+# All tests are run without a webserver (directly using Rack::Mock by default).
+# Warns (allowed failure) if the result is more than
+# MEMORY_ON_BOOT_WARN_THRESHOLD_MB above the default branch.
+memory-on-boot:
+  description: "Measures app boot memory so growth from new gems or eager requires shows in reports"
+  extends:
+    - .only-code-memory-job-base
+    - .production
+    - .repo-from-artifacts
+    - .use-pg17
+  stage: test
+  needs:
+    - setup-test-env
+    - compile-test-assets
+    - !reference [.repo-from-artifacts, needs]
+  variables:
+    SETUP_DB: "true"
+    MEMORY_ON_BOOT_FILE_PREFIX: "tmp/memory_on_boot_"
+    TEST_COUNT: 5
+    MEMORY_ON_BOOT_WARN_THRESHOLD_MB: 35
+  script:
+    - |
+      for i in $(seq 1 $TEST_COUNT)
+      do
+        echo "Starting run $i out of $TEST_COUNT"
+        PATH_TO_HIT="/users/sign_in" CUT_OFF=0.3 bundle exec derailed exec perf:mem >> "${MEMORY_ON_BOOT_FILE_PREFIX}$i.txt"
+      done
+    - scripts/generate-memory-metrics-on-boot "${MEMORY_ON_BOOT_FILE_PREFIX}" "$TEST_COUNT" >> "${METRICS_FILE}"
+  allow_failure:
+    exit_codes: 202  # memory increase above MEMORY_ON_BOOT_WARN_THRESHOLD_MB, see scripts/generate-memory-metrics-on-boot
+  artifacts:
+    # Keep the metric and reports when the job warns, as that's when they're most useful.
+    when: always
+    paths:
+      - "${METRICS_FILE}"
+      - "${MEMORY_ON_BOOT_FILE_PREFIX}*.txt"

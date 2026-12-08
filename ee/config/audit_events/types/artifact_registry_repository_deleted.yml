@@ -1,0 +1,10 @@
+---
+name: artifact_registry_repository_deleted
+description: An Artifact Registry repository and every artifact it holds are deleted through the GitLab UI or GraphQL API
+introduced_by_issue: https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/718
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272332
+feature_category: artifact_registry
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Group, Instance]

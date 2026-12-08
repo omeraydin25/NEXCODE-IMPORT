@@ -1,0 +1,11 @@
+---
+table_name: pm_snapshot_years
+classes:
+- PackageMetadata::SnapshotYear
+feature_categories:
+- software_composition_analysis
+description: Sync progress of each yearly snapshot from the Package Metadata Database, one row per registry, data type and calendar year.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274577
+milestone: '19.7'
+gitlab_schema: gitlab_pm
+table_size: small

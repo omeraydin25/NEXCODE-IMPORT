@@ -1,0 +1,11 @@
+---
+name: graphql_reuse_presenters
+description: Reuse one GraphQL presenter per object and presenter class instead of
+  building one per resolved field
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640053
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271148
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/641304
+milestone: '19.7'
+group: group::api platform
+type: gitlab_com_derisk
+default_enabled: false

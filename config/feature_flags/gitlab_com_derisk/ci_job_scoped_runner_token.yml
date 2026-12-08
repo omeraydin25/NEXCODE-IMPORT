@@ -1,0 +1,11 @@
+---
+name: ci_job_scoped_runner_token
+description: Issues a job-scoped runner token to runners that support it when they
+  request a job
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643712
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276647
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644047
+milestone: '19.7'
+group: group::ci platform
+type: gitlab_com_derisk
+default_enabled: false

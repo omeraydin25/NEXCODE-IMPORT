@@ -1,0 +1,33 @@
+# @feature_category: knowledge_graph
+query getOrbitGroupSettings($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    name
+    fullPath
+    userPermissions {
+      startOrbitTrial
+    }
+    orbit {
+      enabled
+      enabledAt
+      access {
+        state
+        reason
+        turnOnDenialReason
+        trial {
+          expiresOn
+          credits {
+            total
+          }
+          offer {
+            durationDays
+            initialCredits
+          }
+        }
+      }
+      indexing {
+        state
+      }
+    }
+  }
+}

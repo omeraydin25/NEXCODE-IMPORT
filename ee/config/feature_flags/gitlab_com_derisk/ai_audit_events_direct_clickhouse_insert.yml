@@ -1,0 +1,10 @@
+---
+name: ai_audit_events_direct_clickhouse_insert
+description: Inserts AI audit events into ClickHouse directly instead of through the Redis write buffer
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/604202
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267228
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637883
+milestone: '19.7'
+group: group::compliance
+type: gitlab_com_derisk
+default_enabled: false

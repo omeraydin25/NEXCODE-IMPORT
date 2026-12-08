@@ -1,0 +1,3 @@
+---
+name: delete_duo_conversation
+description: Grants the ability to delete GitLab Duo conversations and their messages

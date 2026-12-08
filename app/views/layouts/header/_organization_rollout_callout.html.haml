@@ -1,0 +1,13 @@
+- return unless show_organization_rollout_callout?
+- organization = organization_rollout_callout_organization
+
+= render Users::DismissibleAlertComponent.new(title: _('Your instance is moving to an organization'),
+  variant: :info,
+  dismiss_options: { user: current_user, feature_id: Users::CalloutsHelper::ORGANIZATION_ROLLOUT_CALLOUT }) do |c|
+  - c.with_body do
+    = _('An organization provides settings that you can use to manage groups, projects, users, and organization-scoped features in one place. Set up your organization to get started.')
+  - c.with_actions do
+    = render Pajamas::ButtonComponent.new(variant: :confirm, href: general_organization_admin_settings_path(organization)) do
+      = _('Set up your organization')
+    = render Pajamas::ButtonComponent.new(variant: :link, href: help_page_path('user/organization/_index.md'), target: '_blank', button_options: { class: 'gl-ml-3' }) do
+      = _("Learn what's new")

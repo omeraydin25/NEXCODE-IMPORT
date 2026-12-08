@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AddEditScheduleForm renders form layout 1`] = `
+<gl-form-stub>
+  <gl-form-group-stub
+    invalidfeedback="Can't be empty"
+    label="Name"
+    labeldescription=""
+    labelfor="schedule-name"
+    labelsize="sm"
+    optionaltext="(optional)"
+    required=""
+    state="true"
+  >
+    <gl-form-input-stub
+      data-testid="schedule-name-field"
+      id="reference-0"
+      type="text"
+      value="Test schedule from query"
+    />
+  </gl-form-group-stub>
+  <gl-form-group-stub
+    label="Description (optional)"
+    labeldescription=""
+    labelfor="schedule-description"
+    labelsize="sm"
+    optionaltext="(optional)"
+  >
+    <gl-form-input-stub
+      id="reference-1"
+      type="text"
+      value="Description 1 lives here"
+    />
+  </gl-form-group-stub>
+  <gl-form-group-stub
+    data-testid="schedule-timezone-container"
+    description="Sets the default timezone for the schedule, for all participants"
+    invalidfeedback="Can't be empty"
+    label="Timezone"
+    labeldescription=""
+    labelfor="schedule-timezone"
+    labelsize="sm"
+    optionaltext="(optional)"
+    required=""
+    state="true"
+  >
+    <div
+      id="reference-2"
+    />
+  </gl-form-group-stub>
+</gl-form-stub>
+`;

@@ -1,0 +1,11 @@
+---
+name: group_project_transfer_worker_concurrency_limit_scope
+description: Scope the concurrency limit of Security::Policies::GroupProjectTransferWorker
+  per top-level group
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269741
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640808
+milestone: '19.6'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

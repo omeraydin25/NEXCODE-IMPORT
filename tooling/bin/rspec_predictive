@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'optparse'
+require_relative '../lib/tooling/predictive_tests/local_rspec_runner'
+
+options = { force: false, max_runtime: 300.0 }
+parser = OptionParser.new do |opts|
+  opts.banner = 'Usage: mise run rspec:predictive -- [options]'
+  opts.on('--yes', 'Skip confirmation for runs estimated over 30 seconds') { options[:force] = true }
+  opts.on('--max-rspec-runtime MINUTES', Float, 'Estimated runtime budget (default: 5 minutes)') do |minutes|
+    raise OptionParser::InvalidArgument, 'must be a positive number of minutes' unless minutes.finite? && minutes > 0
+
+    options[:max_runtime] = minutes * 60
+  end
+  opts.on('-h', '--help', 'Show this help') do
+    puts opts
+    exit
+  end
+end
+
+begin
+  parser.parse!
+  raise OptionParser::InvalidArgument, ARGV.join(' ') unless ARGV.empty?
+
+  Dir.chdir(File.expand_path('../..', __dir__)) do
+    exit(Tooling::PredictiveTests::LocalRspecRunner.new(**options).execute ? 0 : 1)
+  end
+rescue OptionParser::ParseError, RuntimeError => e
+  warn e.message
+  exit 1
+end

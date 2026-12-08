@@ -1,0 +1,10 @@
+---
+name: workday_integration
+description: Show the Workday integration settings on top-level groups
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629838
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270885
+rollout_issue_url:
+milestone: '19.7'
+group: group::optimize
+type: wip
+default_enabled: false

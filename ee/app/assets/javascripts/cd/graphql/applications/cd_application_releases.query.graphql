@@ -1,0 +1,48 @@
+# @feature_category: continuous_delivery
+
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query cdApplicationReleases(
+  $id: CdApplicationID!
+  $first: Int
+  $after: String
+  $last: Int
+  $before: String
+  $search: String
+  $statuses: [CdVersionSetStatus!]
+) {
+  organization {
+    id
+    cdApplication(id: $id) {
+      id
+      versionSets(
+        first: $first
+        after: $after
+        last: $last
+        before: $before
+        search: $search
+        statuses: $statuses
+      ) {
+        nodes {
+          id
+          name
+          createdAt
+          status
+          rollouts(first: 20) {
+            nodes {
+              id
+              iid
+              state
+            }
+          }
+          versionSetEntries(first: 1) {
+            count
+          }
+        }
+        pageInfo {
+          ...PageInfo
+        }
+      }
+    }
+  }
+}

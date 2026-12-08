@@ -1,0 +1,14 @@
+table_name: p_ci_job_interventions
+classes:
+- Ci::JobIntervention
+feature_categories:
+- continuous_integration
+description: |-
+  Stores user and system intervention on CI/CD builds: who or what canceled a build and why,
+  and who erased a build and when. Partitioned by partition_id to align with p_ci_builds.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230091
+milestone: '19.7'
+table_size: small
+gitlab_schema: gitlab_ci
+sharding_key:
+  project_id: projects

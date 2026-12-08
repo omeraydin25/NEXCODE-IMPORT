@@ -1,0 +1,10 @@
+---
+name: org_mover_maintenance_api
+description: Kill switch for the internal org_mover API that drives an organization's maintenance lifecycle. On by default, so Org Mover can move organizations without a manual step. Disable it on a cell to stop Org Mover from changing maintenance state there, including cancel and exit. Do not set it for one organization, on or off, because that turns it off for every other organization. Delete the flag to go back to the default.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/20404
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253143
+rollout_issue_url:
+milestone: '19.7'
+group: group::organizations
+type: ops
+default_enabled: true

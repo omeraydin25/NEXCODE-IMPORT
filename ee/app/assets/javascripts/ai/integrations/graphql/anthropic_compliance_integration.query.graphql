@@ -1,0 +1,11 @@
+# @feature_category: ai_governance
+query getAnthropicComplianceIntegration($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    anthropicComplianceIntegration {
+      enabled
+      disabledReason
+      lastSuccessfulSyncAt
+    }
+  }
+}

@@ -1,0 +1,9 @@
+---
+migration_job_name: EnableInheritedDuoAutoMode
+description: Moves namespace_settings and project_settings rows that only hold the old false default of duo_auto_mode_enabled to the new on-by-default instance value, keeping locks, true values, opt-outs under a true ancestor, and changes made after the upgrade
+feature_category: duo_agent_platform
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270595
+milestone: '19.7'
+queued_migration_version: 20261202003054
+gitlab_schema: gitlab_main_org
+finalized_by: # version of the migration that finalized this BBM

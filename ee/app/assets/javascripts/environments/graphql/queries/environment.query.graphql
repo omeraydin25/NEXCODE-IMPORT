@@ -1,0 +1,16 @@
+# @feature_category: continuous_delivery
+query environment($fullPath: ID!, $environmentName: String) {
+  project(fullPath: $fullPath) {
+    id
+    environment(name: $environmentName) {
+      id
+      latestOpenedMostSevereAlert {
+        id
+        title
+        severity
+        detailsUrl
+        startedAt
+      }
+    }
+  }
+}

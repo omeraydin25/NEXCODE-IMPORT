@@ -1,0 +1,9 @@
+---
+name: read_workforce_hierarchy
+description: Grants the ability to read the workforce unit hierarchy of a tenant.
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - read_workforce_hierarchy

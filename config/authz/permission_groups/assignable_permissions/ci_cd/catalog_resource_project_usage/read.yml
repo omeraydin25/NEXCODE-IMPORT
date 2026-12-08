@@ -1,0 +1,9 @@
+---
+name: read_catalog_resource_project_usage
+description: Grants the ability to read the projects that use the components of a CI catalog resource
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_project_component_usages

@@ -1,0 +1,2 @@
+---
+description: Grants the ability to <actions> protected branches. Protecting or unprotecting a branch requires the Protect Branch permission in REST, or the Create Branch Rule and Delete Branch Rule permissions in GraphQL.

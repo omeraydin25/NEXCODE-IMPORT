@@ -1,0 +1,10 @@
+- title_text = s_('Billings|Billing')
+- page_title title_text
+- breadcrumb_title title_text
+
+#js-organization-billing{ data: organization_billing_data(@organization, @plans_data) }
+
+- if show_organization_billing_sales_block?(@organization)
+  .js-organization-billing-sales-block
+    = render 'shared/billings/expert_contact_and_trusted_by'
+  = render 'shared/hand_raise_lead_modal', root_namespace: @organization.billing_namespace

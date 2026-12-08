@@ -1,0 +1,11 @@
+---
+name: duo_cli_checkout_review
+description: Advertise the checkout_code_review server capability so the Duo CLI can
+  run /review through the review tool
+feature_issue_url: https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/work_items/3749
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275979
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643552
+milestone: '19.7'
+group: group::developer clients
+type: beta
+default_enabled: false

@@ -1,0 +1,18 @@
+---
+key_path: settings.auto_duo_code_review_enabled
+description: Tracks whether automatic Duo code review is enabled at the instance level on a Self-Managed instance
+product_group: code_review
+product_categories:
+  - dap_code_review
+value_type: boolean
+status: active
+milestone: "19.0"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230998
+time_frame: none
+data_source: system
+instrumentation_class: AutoDuoCodeReviewEnabledMetric
+data_category: operational
+performance_indicator_type: []
+tiers:
+  - premium
+  - ultimate

@@ -1,0 +1,11 @@
+---
+name: read_duo_setting
+description: Grants the ability to read GitLab Duo settings, AI feature settings and namespace model selection
+available_for:
+  - granular_access_token
+permissions:
+  - read_duo_setting
+  - read_ai_feature_setting
+boundaries:
+  - instance
+  - group

@@ -1,0 +1,5 @@
+---
+name: duo_stateless_access_tokens
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277545
+milestone: '19.7'
+group: group::agent execution

@@ -1,0 +1,16 @@
+# @feature_category: continuous_integration
+query getAllPipelinesCount(
+  $fullPath: ID!
+  $source: String
+  $name: String
+  $ref: String
+  $username: String
+  $status: PipelineStatusEnum
+) {
+  project(fullPath: $fullPath) {
+    id
+    pipelines(source: $source, name: $name, ref: $ref, username: $username, status: $status) {
+      count(limit: 1000)
+    }
+  }
+}

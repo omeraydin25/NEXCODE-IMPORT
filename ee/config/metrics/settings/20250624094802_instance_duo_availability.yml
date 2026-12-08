@@ -1,0 +1,18 @@
+---
+key_path: settings.duo_availability
+description: Tracks the state of the Duo features setting on a Self-Managed instance
+product_group: entitlements
+product_categories:
+- health_and_connectivity
+value_type: string
+status: active
+milestone: "18.2"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/196194
+time_frame: none
+data_source: system
+instrumentation_class: DuoAvailabilityMetric
+data_category: optional
+performance_indicator_type: []
+tiers:
+  - premium
+  - ultimate

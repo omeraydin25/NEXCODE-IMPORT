@@ -1,0 +1,11 @@
+---
+name: board_list_count_time_limit
+description: Limits the issue board list count and total weight query to 4.5 seconds,
+  returning no count when it times out
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642954
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274776
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642957
+milestone: '19.7'
+group: group::planning views
+type: gitlab_com_derisk
+default_enabled: false

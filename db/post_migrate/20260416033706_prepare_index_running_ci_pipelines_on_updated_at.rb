@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+class PrepareIndexRunningCiPipelinesOnUpdatedAt < Gitlab::Database::Migration[2.3]
+  include Gitlab::Database::PartitioningMigrationHelpers
+
+  disable_ddl_transaction!
+  milestone '19.0'
+
+  INDEX_NAME = 'index_running_ci_pipelines_on_updated_at_and_id'
+
+  def up
+    prepare_partitioned_async_index :p_ci_pipelines, [:updated_at, :id], where: "status = 'running'", name: INDEX_NAME
+  end
+
+  def down
+    unprepare_partitioned_async_index :p_ci_pipelines, INDEX_NAME
+  end
+end

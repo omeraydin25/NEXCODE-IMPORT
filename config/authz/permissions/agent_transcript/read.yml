@@ -1,0 +1,4 @@
+---
+name: read_agent_transcript
+description: Grants the ability to read the AI agent transcripts recorded for a project's
+  commits

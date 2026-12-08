@@ -1,0 +1,11 @@
+---
+name: mcp_get_artifact_file_bounded_reads
+description: Read job artifacts in get_artifact_file with 1 MB ranges and a limit
+  of 32 range requests per call, and seek to byte_offset in stored entries
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634982
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272312
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641054
+milestone: '19.7'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

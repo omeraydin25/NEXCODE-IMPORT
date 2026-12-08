@@ -1,0 +1,11 @@
+---
+name: session_expire_modal_on_inactivity
+description: On instances without SAML configured, show the session-expiry modal when
+  a session expires from inactivity.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/607513
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276425
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643880
+milestone: '19.7'
+group: group::authentication
+type: beta
+default_enabled: false

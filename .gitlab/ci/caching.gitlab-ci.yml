@@ -1,0 +1,122 @@
+# ===== extensions ======
+.cache-pull-push-base:
+  stage: sync
+  extends:
+    - .default-retry
+    - .caching:rules:update-cache-on-code-changes
+  needs: []
+  variables:
+    GIT_STRATEGY: fetch
+  allow_failure: true
+# =================================
+# Dependencies
+# =================================
+cache:ruby-gems:
+  description: "Caches gems for Ruby jobs so each job skips a slow bundle install"
+  extends:
+    - .with-ruby-slim-image
+    - .cache-pull-push-base
+    - .ruby-cache-pull-push
+  stage: sync
+  variables:
+    BUNDLE_WITHOUT: ""
+  before_script:
+    - source scripts/utils.sh
+  script:
+    - bundle_install_script
+
+cache:ruby-gems-ubi:
+  description: "Caches gems built on the UBI image so FIPS jobs skip a slow bundle install"
+  extends:
+    - cache:ruby-gems
+    - .with-ruby-ubi-image
+    - .caching:rules:update-cache-ruby-gems-ubi
+  variables:
+    BUILD_OS: ubi
+    OS_VERSION: $UBI_VERSION
+
+cache:node-modules:
+  description: "Caches test node modules so Jest, ESLint and asset jobs skip a slow yarn install"
+  extends:
+    - .cache-pull-push-base
+    - .with-ci-node-image
+    - .yarn-cache-pull-push
+  variables:
+    GLCI_SKIP_NODE_MODULES_PATCHING: "true"
+  before_script:
+    - source scripts/utils.sh
+  script:
+    - otel_span --kind dependency_install -- yarn_install_script
+
+# separate production cache is needed for jobs that run yarn install with NODE_ENV=production
+# if cache generated with NODE_ENV=test is used, yarn install will still take substantial amount of time to run
+cache:node-modules-production:
+  description: "Caches production node modules so asset build jobs skip a slow yarn install"
+  extends: cache:node-modules
+  variables:
+    NODE_ENV: production
+
+cache:e2e-ruby-gems:
+  description: "Caches QA gems so QA lint and unit jobs skip a slow bundle install"
+  extends:
+    - .with-ruby-slim-image
+    - .cache-pull-push-base
+    - .qa-cache-pull-push
+  before_script:
+    - (command -v git &> /dev/null && git config --global http.https://gitlab.com/gitlab-org/gitlab.proactiveAuth basic) || true
+    - source scripts/utils.sh
+    - cd qa
+    # e2e tests do not have alternative Gemfile but it could be set by rails-next pipeline
+    # so it needs to be unset explicitly
+    - unset BUNDLE_GEMFILE
+  script:
+    - bundle_install_script
+
+# E2E runners have separate infra setup and different cache bucket
+cache:e2e-ruby-gems-e2e-runners:
+  description: "Caches QA gems for e2e runners so every e2e child job skips bundle install"
+  extends:
+    - cache:e2e-ruby-gems
+    - .caching:rules:e2e-gem-cache-e2e-runners
+  tags:
+    - e2e
+
+# =================================
+# Workhorse
+# =================================
+cache:workhorse-hash:
+  description: "Generates the Workhorse tree hash so test setup rebuilds binaries only when Workhorse changes"
+  extends:
+    - .cache-pull-push-base
+    - .with-alpine-image
+    - .rails:rules:setup-test-env
+  script:
+    - echo "GLCI_WORKHORSE_HASH=$(git rev-parse HEAD:workhorse)" > build.env
+    # Also keys the db:setup dump cache: it has the same rules as the db:setup jobs, and a
+    # separate job could finish after clone-gitlab-repo and delay them.
+    - db_schema_hash=$(sh scripts/db_setup_dump_hash.sh) || db_schema_hash=""
+    - echo "GLCI_DB_SCHEMA_HASH=${db_schema_hash}" >> build.env
+    - echo "Calculated workhorse and database schema checksums - $(cat build.env)"
+  artifacts:
+    reports:
+      dotenv: build.env
+
+# =================================
+# Frontend
+# =================================
+cache:assets-hash:
+  description: "Generates the assets hash that keys asset caches so stale assets never ship"
+  extends:
+    - .cache-pull-push-base
+    - .with-alpine-ruby-image
+    - .caching:rules:frontend-asset-hash
+  script:
+    - assets_hash=$(ruby scripts/lib/assets_sha.rb)
+    - echo "GLCI_GITLAB_ASSETS_HASH=${assets_hash}" > build.env
+    # Same tag as assets_image_tag in scripts/utils.sh, so jobs can name the assets image before it's built
+    - echo "GLCI_ASSETS_HASH_IMAGE_TAG=assets-hash-$(echo "${assets_hash}" | cut -c1-10)" >> build.env
+    - echo "Calculated assets checksum - $(cat build.env)"
+  artifacts:
+    reports:
+      dotenv: build.env
+  allow_failure: false

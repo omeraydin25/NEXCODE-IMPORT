@@ -1,0 +1,10 @@
+.gl-mt-8.gl-text-center
+  = render GitlabSubscriptions::ExpertContactComponent.new
+  .gl-text-lg.gl-mb-6.gl-mt-8
+    = s_("BillingPlans|Trusted by")
+  - logo_classes = 'dark:gl-invert'
+
+  - trusted_by_logos.each_slice(4) do |logos_row|
+    .gl-flex.gl-gap-x-7.gl-gap-y-5.gl-mb-6.gl-justify-center.gl-items-center.gl-flex-wrap
+      - logos_row.each do |logo|
+        = image_tag(logo[:path], alt: logo[:name], title: logo[:name], class: logo[:no_invert] ? "" : logo_classes)

@@ -1,0 +1,518 @@
+{
+  "version": 1,
+  "name": "PCI DSS v4.0.1",
+  "description": "PCI DSS v4.0.1 compliance requirements",
+  "color": "#00467F",
+  "requirements": [
+    {
+      "name": "6.2 Bespoke and custom software are developed securely.",
+      "description": "6.2.3 Review bespoke and custom software prior to release to identify and correct coding vulnerabilities. Ensure code follows secure coding guidelines and addresses emerging vulnerabilities. Implement software engineering techniques to prevent common software attacks.",
+      "controls": [
+        {
+          "name": "scanner_api_security_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_api_security_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_dast_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_dast_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_sast_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_sast_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_secret_detection_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_secret_detection_running",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "6.5.3 Changes to all system components are managed securely.",
+      "description": "6.5.3 Pre-production environments are separated from production environments and the separation is enforced with access controls.",
+      "controls": [
+        {
+          "name": "code_changes_requires_code_owners",
+          "control_type": "internal",
+          "expression": {
+            "field": "code_changes_requires_code_owners",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_request_prevent_author_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_author_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_request_prevent_committers_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_committers_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "minimum_approvals_required_2",
+          "control_type": "internal",
+          "expression": {
+            "field": "minimum_approvals_required",
+            "operator": ">=",
+            "value": 2
+          }
+        },
+        {
+          "name": "reset_approvals_on_push",
+          "control_type": "internal",
+          "expression": {
+            "field": "reset_approvals_on_push",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "6.5.4 Changes to all system components are managed securely.",
+      "description": "6.5.4 Roles and functions are separated between production and pre-production environments to provide accountability such that only reviewed and approved changes are deployed.",
+      "controls": [
+        {
+          "name": "code_changes_requires_code_owners",
+          "control_type": "internal",
+          "expression": {
+            "field": "code_changes_requires_code_owners",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_request_prevent_author_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_author_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_request_prevent_committers_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_committers_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "minimum_approvals_required_2",
+          "control_type": "internal",
+          "expression": {
+            "field": "minimum_approvals_required",
+            "operator": ">=",
+            "value": 2
+          }
+        },
+        {
+          "name": "reset_approvals_on_push",
+          "control_type": "internal",
+          "expression": {
+            "field": "reset_approvals_on_push",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "6.5.1 Changes to all system components are managed securely.",
+      "description": "6.5.1 Implement changes to system components according to established procedures including: documenting reason and description, security impact analysis, approval by authorized parties, and testing for security impacts. Separate production and pre-production environments.",
+      "controls": [
+        {
+          "name": "default_branch_protected",
+          "control_type": "internal",
+          "expression": {
+            "field": "default_branch_protected",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_request_prevent_author_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_author_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_request_prevent_committers_approval",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_request_prevent_committers_approval",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "merge_requests_approval_rules_prevent_editing",
+          "control_type": "internal",
+          "expression": {
+            "field": "merge_requests_approval_rules_prevent_editing",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "minimum_approvals_required_2",
+          "control_type": "internal",
+          "expression": {
+            "field": "minimum_approvals_required",
+            "operator": ">=",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "7.2 Access to system components and data is appropriately defined and assigned.",
+      "description": "7.2.5 All application and system accounts and related access privileges are assigned and managed as follows: Based on the least privileges necessary for the operability of the system or application; access is limited to the systems, applications, or processes that specifically require their use.",
+      "controls": [
+        {
+          "name": "cicd_job_token_scope_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "cicd_job_token_scope_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "project_user_defined_variables_restricted_to_maintainers",
+          "control_type": "internal",
+          "expression": {
+            "field": "project_user_defined_variables_restricted_to_maintainers",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "project_visibility_not_public",
+          "control_type": "internal",
+          "expression": {
+            "field": "project_visibility_not_public",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "restricted_build_access",
+          "control_type": "internal",
+          "expression": {
+            "field": "restricted_build_access",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "strict_permissions_for_repo",
+          "control_type": "internal",
+          "expression": {
+            "field": "strict_permissions_for_repo",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "7.3.1 Access to system components and data is managed via an access control system(s).",
+      "description": "7.3.1 An access control system(s) is in place that restricts access based on a user's need to know and covers all system components.",
+      "controls": [
+        {
+          "name": "cicd_job_token_scope_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "cicd_job_token_scope_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "project_user_defined_variables_restricted_to_maintainers",
+          "control_type": "internal",
+          "expression": {
+            "field": "project_user_defined_variables_restricted_to_maintainers",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "project_visibility_not_public",
+          "control_type": "internal",
+          "expression": {
+            "field": "project_visibility_not_public",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "restricted_build_access",
+          "control_type": "internal",
+          "expression": {
+            "field": "restricted_build_access",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "strict_permissions_for_repo",
+          "control_type": "internal",
+          "expression": {
+            "field": "strict_permissions_for_repo",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "7.3.2 Access to system components and data is managed via an access control system(s).",
+      "description": "7.3.2 The access control system(s) is configured to enforce permissions assigned to individuals, applications, and systems based on job classification and function.",
+      "controls": [
+        {
+          "name": "cicd_job_token_scope_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "cicd_job_token_scope_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "project_user_defined_variables_restricted_to_maintainers",
+          "control_type": "internal",
+          "expression": {
+            "field": "project_user_defined_variables_restricted_to_maintainers",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "project_visibility_not_public",
+          "control_type": "internal",
+          "expression": {
+            "field": "project_visibility_not_public",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "restricted_build_access",
+          "control_type": "internal",
+          "expression": {
+            "field": "restricted_build_access",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "strict_permissions_for_repo",
+          "control_type": "internal",
+          "expression": {
+            "field": "strict_permissions_for_repo",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "8.3 Strong authentication for users and administrators is established and managed.",
+      "description": "8.3.1 All user access to system components for users and administrators is authenticated via at least one of the following authentication factors: Something you know, such as a password or passphrase;  something you have, such as a token device or smart card;  Something you are, such as a biometric element",
+      "controls": [
+        {
+          "name": "auth_sso_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "auth_sso_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "require_mfa_at_org_level",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_mfa_at_org_level",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "require_mfa_for_contributors",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_mfa_for_contributors",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "8.4.1 Multi-factor authentication (MFA) is implemented to secure access into the CDE.",
+      "description": "8.4.1 MFA is implemented for all non-console access into the CDE for personnel with administrative access.",
+      "controls": [
+        {
+          "name": "auth_sso_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "auth_sso_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "require_mfa_at_org_level",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_mfa_at_org_level",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "require_mfa_for_contributors",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_mfa_for_contributors",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "8.4.2 Multi-factor authentication (MFA) is implemented to secure access into the CDE.",
+      "description": "8.4.2 MFA is implemented for all non-console access into the CDE.",
+      "controls": [
+        {
+          "name": "auth_sso_enabled",
+          "control_type": "internal",
+          "expression": {
+            "field": "auth_sso_enabled",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "require_mfa_at_org_level",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_mfa_at_org_level",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "require_mfa_for_contributors",
+          "control_type": "internal",
+          "expression": {
+            "field": "require_mfa_for_contributors",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "8.6 Use of application and system accounts and associated authentication factors is strictly managed.",
+      "description": "8.6.2 Passwords/passphrases for any application and system accounts that can be used for interactive login are not hard coded in scripts, configuration/property files, or bespoke and custom source code.",
+      "controls": [
+        {
+          "name": "scanner_secret_detection_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_secret_detection_running",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "11.3.1 External and internal vulnerabilities are regularly identified, prioritized, and addressed.",
+      "description": "11.3.1 Perform internal vulnerability scans using authenticated scanning methods. Address high-risk/critical vulnerabilities promptly and manage other vulnerabilities based on risk assessment. Conduct scans after significant changes to systems.",
+      "controls": [
+        {
+          "name": "scanner_container_scanning_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_container_scanning_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_dep_scanning_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_dep_scanning_running",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "11.3.2 External and internal vulnerabilities are regularly identified, prioritized, and addressed.",
+      "description": "11.3.2 Perform external vulnerability scans via qualified personnel. Address high-risk/critical vulnerabilities promptly and manage other vulnerabilities based on risk assessment. Conduct scans after significant changes to systems.",
+      "controls": [
+        {
+          "name": "scanner_dast_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_dast_running",
+            "operator": "=",
+            "value": true
+          }
+        },
+        {
+          "name": "scanner_iac_running",
+          "control_type": "internal",
+          "expression": {
+            "field": "scanner_iac_running",
+            "operator": "=",
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

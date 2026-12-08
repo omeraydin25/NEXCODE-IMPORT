@@ -1,0 +1,11 @@
+---
+name: show_missing_mr_pipeline_state
+description: Show an explanation in the MR widget instead of "Checking pipeline status." when there is no pipeline to show for the latest commit
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/598423
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263632
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645221
+milestone: '19.7'
+group: group::pipeline authoring
+type: gitlab_com_derisk
+default_enabled: false
+log_state_changes: true

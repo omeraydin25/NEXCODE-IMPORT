@@ -1,0 +1,11 @@
+---
+name: skip_resolving_for_partial_scans
+description: Stop resolving vulnerabilities that a partial scan, such as one with
+  an incomplete dependency graph, did not report
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639822
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275478
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643343
+milestone: '19.7'
+group: group::vulnerability management
+type: gitlab_com_derisk
+default_enabled: false

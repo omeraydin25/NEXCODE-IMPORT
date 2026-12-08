@@ -1,0 +1,8 @@
+---
+Style/UnlessLogicalOperators:
+  Exclude:
+    - 'app/controllers/oauth/authorizations_controller.rb'
+    - 'app/services/groups/group_links/destroy_service.rb'
+    - 'ee/app/controllers/projects/audit_events_controller.rb'
+    - 'ee/app/controllers/projects/integrations/jira/issues_controller.rb'
+    - 'ee/app/models/ee/namespace.rb'

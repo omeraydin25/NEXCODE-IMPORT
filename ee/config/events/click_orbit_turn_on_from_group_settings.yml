@@ -1,0 +1,17 @@
+---
+description: User confirms Turn on Orbit on the Orbit settings page of a group
+internal_events: true
+action: click_orbit_turn_on_from_group_settings
+identifiers:
+- user
+additional_properties:
+  label:
+    description: What the turn on does for the group, one of start_trial or turn_on
+product_group: context_systems
+product_categories:
+- knowledge_graph
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273639
+tiers:
+- premium
+- ultimate

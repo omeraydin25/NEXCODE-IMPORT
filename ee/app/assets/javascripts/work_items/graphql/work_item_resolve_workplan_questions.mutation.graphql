@@ -1,0 +1,9 @@
+# @feature_category: team_planning
+mutation workItemResolveWorkplanQuestions($input: WorkItemResolveWorkplanQuestionsInput!) {
+  workItemResolveWorkplanQuestions(input: $input) {
+    workItem {
+      id
+    }
+    errors
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: web_search_denied_domains_updated
+description: In a group, the list of domains that GitLab Duo web search does not search or read is changed
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/604066
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270974
+feature_category: duo_agent_platform
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Group]

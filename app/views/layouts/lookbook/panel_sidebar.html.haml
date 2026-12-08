@@ -1,0 +1,13 @@
+%head
+  = universal_stylesheet_link_tag "fonts"
+  - if params[:lookbook][:display][:theme] == "light"
+    = universal_stylesheet_link_tag "application"
+  - else
+    = universal_stylesheet_link_tag "application_dark"
+  = universal_stylesheet_link_tag 'tailwind'
+  = Gon::Base.render_data(nonce: content_security_policy_nonce)
+  -# Runs initPanelSidebar, see main.js
+  = webpack_bundle_tag 'main'
+
+%body.gl-p-5
+  = yield

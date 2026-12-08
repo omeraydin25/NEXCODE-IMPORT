@@ -1,0 +1,10 @@
+---
+name: work_item_board_total_weight
+description: Show the total weight of each group in work item board group headers
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645157
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278410
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645471
+milestone: '19.7'
+group: group::planning views
+type: gitlab_com_derisk
+default_enabled: false

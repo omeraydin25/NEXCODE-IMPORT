@@ -1,0 +1,11 @@
+---
+name: orbit_end_trial_when_ineligible
+description: End an Orbit trial for an enrolled group when CustomersDot reports it
+  as ineligible.
+feature_issue_url: https://gitlab.com/gitlab-org/customers-gitlab-com/-/merge_requests/18167
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273283
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643659
+milestone: '19.7'
+group: group::entitlements
+type: gitlab_com_derisk
+default_enabled: false

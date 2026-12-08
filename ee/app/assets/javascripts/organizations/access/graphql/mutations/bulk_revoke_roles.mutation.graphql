@@ -1,0 +1,7 @@
+# @feature_category: organization
+mutation organizationAccessBulkRevokeRoles($revocations: [ArtifactRegistryRoleRevocationInput!]!) {
+  artifactRegistryRoleBulkRevoke(input: { revocations: $revocations }) {
+    revokedRoleCount
+    errors
+  }
+}

@@ -1,0 +1,18 @@
+mutation projectIssueUpdateParent($input: WorkItemUpdateInput!) {
+  issuableSetAttribute: workItemUpdate(input: $input) {
+    workItem {
+      id
+      features {
+        hierarchy {
+          type
+          parent {
+            id
+            title
+            webUrl
+          }
+        }
+      }
+    }
+    errors
+  }
+}

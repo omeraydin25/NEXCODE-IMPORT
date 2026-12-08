@@ -1,0 +1,12 @@
+---
+name: duo_resolve_conflicts_on_authored_merge_requests
+description: Lets a Duo Developer merge conflict trigger push conflict resolutions to the merge requests of
+  an author who has the flag, in projects without the Software Factory. The project still opts in by adding
+  the trigger. Drafts are skipped.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/20688
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273191
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641698
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,14 @@
+fragment BaseAiCatalogItemVersion on AiCatalogItemVersion {
+  id
+  createdAt
+  updatedAt
+  humanVersionName
+  versionName
+  createdBy {
+    id
+    name
+    username
+    webPath
+    avatarUrl
+  }
+}

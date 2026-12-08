@@ -1,0 +1,7 @@
+# @feature_category: dynamic_application_security_testing
+mutation dastProfileRun($input: DastProfileRunInput!) {
+  dastProfileRun(input: $input) {
+    pipelineUrl
+    errors
+  }
+}

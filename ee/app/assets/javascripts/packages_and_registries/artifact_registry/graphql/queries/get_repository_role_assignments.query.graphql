@@ -1,0 +1,30 @@
+# @feature_category: artifact_registry
+
+query getArtifactRegistryRepositoryRoleAssignments(
+  $resourceId: String!
+  $first: Int!
+  $after: String
+) {
+  artifactRegistryRoleAssignments(resourceIds: [$resourceId], first: $first, after: $after) {
+    nodes {
+      role
+      inheritedRole @gl_introduced(version: "19.7.0")
+      assignee {
+        id
+        name
+        username
+        avatarUrl
+        webPath
+      }
+      grantedBy {
+        id
+        name
+        webPath
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

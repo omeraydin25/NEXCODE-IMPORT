@@ -1,0 +1,10 @@
+---
+name: read_terms_acceptance_from_term_agreements
+description: Read terms acceptance from term_agreements instead of users.accepted_term_id
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639226
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273470
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643180
+milestone: '19.7'
+group: group::authentication
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,9 @@
+---
+name: read_issuable_resource_link
+description: Grants the ability to read issuable resource links
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_issuable_resource_link

@@ -1,0 +1,18 @@
+- add_page_specific_style 'page_bundles/wiki'
+- @noteable_type = 'Wiki'
+- @gfm_form = true
+- @no_container = true
+
+- panel_sidebar(label: _('Wiki'), title: _('Wiki'), storage_key: 'wiki_sidebar', min_width: 256) do
+  = render 'shared/wikis/sidebar'
+- if can?(current_user, :create_wiki, @wiki)
+  - content_for :static_panel_sidebar_actions do
+    = render 'shared/wikis/sidebar_actions'
+
+- width_class = fluid_layout ? 'layout-fluid' : 'layout-limited-width'
+
+-# The wiki page's Vue app limits its own width
+.wiki-overview.js-wiki-overview{ class: (width_class if local_assigns.fetch(:limit_width, true)) }
+  -# The wiki page's Vue app insets its own content
+  .wiki-page-details{ class: [('gl-px-5' if local_assigns.fetch(:content_inset, true)), ('wiki-page-readable' if local_assigns[:readable_width])] }
+    = yield

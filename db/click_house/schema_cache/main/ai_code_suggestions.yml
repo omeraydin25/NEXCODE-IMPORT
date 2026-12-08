@@ -1,0 +1,85 @@
+---
+name: ai_code_suggestions
+engine: AggregatingMergeTree
+engine_full: AggregatingMergeTree PARTITION BY toYYYYMM(timestamp) ORDER BY (traversal_path,
+  user_id, uid, language, branch_name, ide_name, ide_vendor, ide_version, extension_name,
+  extension_version, language_server_version, model_name, model_engine) SETTINGS index_granularity
+  = 8192
+partition_key: toYYYYMM(timestamp)
+primary_key: traversal_path, user_id, uid, language, branch_name, ide_name, ide_vendor,
+  ide_version, extension_name, extension_version, language_server_version, model_name,
+  model_engine
+sorting_key: traversal_path, user_id, uid, language, branch_name, ide_name, ide_vendor,
+  ide_version, extension_name, extension_version, language_server_version, model_name,
+  model_engine
+settings:
+  index_granularity: '8192'
+columns:
+- name: uid
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: traversal_path
+  type: String
+  default_kind: DEFAULT
+  default_expression: "'0/'"
+  compression_codec: CODEC(ZSTD(3))
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: namespace_path
+  type: SimpleAggregateFunction(any, String)
+- name: user_id
+  type: UInt64
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: timestamp
+  type: DateTime64(6, 'UTC')
+  is_in_partition_key: true
+- name: shown_at
+  type: AggregateFunction(minIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: accepted_at
+  type: AggregateFunction(maxIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: rejected_at
+  type: AggregateFunction(maxIf, Nullable(DateTime64(6, 'UTC')), UInt8)
+- name: language
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: branch_name
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: ide_name
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: ide_vendor
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: ide_version
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: extension_name
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: extension_version
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: language_server_version
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: model_name
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: model_engine
+  type: String
+  is_in_sorting_key: true
+  is_in_primary_key: true
+- name: suggestion_size
+  type: SimpleAggregateFunction(max, UInt64)

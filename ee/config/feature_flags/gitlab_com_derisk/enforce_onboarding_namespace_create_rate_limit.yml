@@ -1,0 +1,10 @@
+---
+name: enforce_onboarding_namespace_create_rate_limit
+description: Rejects onboarding welcome steps over the groups_create, projects_create or trial_create rate limit instead of only logging them
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635546
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269265
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639231
+milestone: '19.7'
+group: group::acquisition
+type: gitlab_com_derisk
+default_enabled: false

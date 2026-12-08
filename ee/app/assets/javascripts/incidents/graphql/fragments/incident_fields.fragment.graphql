@@ -1,0 +1,7 @@
+fragment IncidentFields on Issue {
+  id
+  severity
+  escalationStatus
+  statusPagePublishedIncident
+  slaDueAt
+}

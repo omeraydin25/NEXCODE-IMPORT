@@ -1,0 +1,17 @@
+# @feature_category: duo_agent_platform
+#import "../fragments/dap_factory_validation_message.fragment.graphql"
+
+query validateDapFactoryConfiguration($fullPath: ID!, $content: String!) {
+  project(fullPath: $fullPath) {
+    id
+    dapFactoryConfigurationValidation(content: $content) @gl_introduced(version: "19.7.0") {
+      valid
+      errors {
+        ...DapFactoryValidationMessageFields
+      }
+      warnings {
+        ...DapFactoryValidationMessageFields
+      }
+    }
+  }
+}

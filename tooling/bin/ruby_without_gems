@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# Starts a Ruby script that needs the standard library only, for scripts that run many times in a row.
+# Without RubyGems, Ruby starts in 0.01 seconds instead of 0.05. Without RUBYOPT, Ruby does not load
+# Bundler when the caller runs through `bundle exec`, which takes 0.5 seconds or more for each start.
+unset RUBYOPT
+exec ruby --disable-gems "$@"

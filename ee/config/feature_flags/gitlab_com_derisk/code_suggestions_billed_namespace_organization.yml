@@ -1,0 +1,11 @@
+---
+name: code_suggestions_billed_namespace_organization
+description: Send the organization of the billed namespace to the AI Gateway for Code
+  Suggestions.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/643232
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275336
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/643285
+milestone: '19.7'
+group: group::dap repository flows
+type: gitlab_com_derisk
+default_enabled: false

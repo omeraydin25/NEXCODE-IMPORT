@@ -1,0 +1,94 @@
+fragment ScanProfileFields on ScanProfileType {
+  id
+  name
+  description
+  scanType
+  gitlabRecommended
+  triggers
+  projectCount
+  triggerSettings {
+    triggerType
+    configuration {
+      ... on BusinessLogicConfiguration {
+        postReviewThreads
+      }
+      ... on SastConfiguration {
+        secureAnalyzersPrefix
+        imageSuffix
+        analyzerImageTag
+        excludedAnalyzers
+        excludedPaths
+        advancedSastPartialScan
+        gitlabAdvSastIncrScan
+        runnerTags @gl_introduced(version: "19.7.0")
+      }
+      ... on DependencyScanningConfiguration {
+        secureAnalyzersPrefix
+        additionalCaCertBundle
+        secureLogLevel
+        excludedPaths
+        includeDevDependencies
+        maxDepth
+        pipDependencyPath
+        staticReachabilityEnabled
+        enableManifestFallback
+        pipcompileLockfileFileNamePattern
+        pipManifestFileNamePattern
+        enableVulnerabilityScan
+        apiTimeout
+        apiScanDownloadDelay
+        mavenDependencyPluginVersion
+        mavenArgs
+        gradleCliOpts
+        disabledResolutionJobs
+        mavenResolutionImage
+        gradleResolutionImage
+        pythonResolutionImage
+        pipIndexUrl
+        pipExtraIndexUrl
+        searchIgnoreHiddenDirs
+        analyzerImageVersion @gl_introduced(version: "19.6.0")
+        runnerTags @gl_introduced(version: "19.7.0")
+      }
+      ... on SecretDetectionConfiguration {
+        secureAnalyzersPrefix
+        imageSuffix
+        historicScan
+        logOptions
+        excludedPaths
+        rulesetGitReference
+        runnerTags @gl_introduced(version: "19.7.0")
+      }
+      ... on SastFalsePositiveConfiguration {
+        severityLevel
+        runMode
+        cweClasses
+      }
+      ... on SastVulnerabilityResolutionConfiguration {
+        severityLevel
+        runMode
+        cweClasses
+        falsePositiveConfidence
+      }
+      ... on SecretDetectionFalsePositiveConfiguration {
+        severityLevel
+        runMode
+      }
+      ... on VulnerabilityEnrichmentConfiguration {
+        severityLevel
+        runMode
+      }
+      ... on AutoRemediationConfiguration {
+        enabled
+        severityLevel
+        upgradePolicy
+        openMergeRequestsLimit
+        cooldown
+        runnerTags
+        # Passed through on save.
+        batchUpdates @gl_introduced(version: "19.7.0")
+        maxUpdatesPerBatch @gl_introduced(version: "19.7.0")
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+---
+name: audit_event_streaming_nats_auto_route
+description: Routes audit events to the NATS streaming path for top-level groups whose
+  external streaming destinations were all created on or after the batched payload
+  cutoff. Disable to send those groups back to the Sidekiq path; their destinations
+  keep the batched payload format.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/616472
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274005
+rollout_issue_url:
+milestone: '19.7'
+group: group::compliance
+type: ops
+default_enabled: false

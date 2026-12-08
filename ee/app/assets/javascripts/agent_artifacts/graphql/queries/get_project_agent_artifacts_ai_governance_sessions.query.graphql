@@ -1,0 +1,42 @@
+# @feature_category: ai_agents
+#import "../fragments/agent_artifacts_ai_governance_sessions.fragment.graphql"
+#import "ee/agent_artifacts/graphql/fragments/ai_governance_session_usage.fragment.graphql"
+
+query getProjectAgentArtifactsAiGovernanceSessions(
+  $after: String
+  $before: String
+  $first: Int
+  $last: Int
+  $flowType: String
+  $not: AiGovernanceSessionNegatedFilterInput
+  $startTimeAfter: Time
+  $startTimeBefore: Time
+  $triggeredByUserId: UserID
+  $agentClass: AiGovernanceAgentClass
+  $projectFullPath: ID!
+  $includeUsage: Boolean = false
+) {
+  project(fullPath: $projectFullPath) {
+    id
+    aiGovernanceSessions(
+      after: $after
+      before: $before
+      first: $first
+      last: $last
+      sessionStartedAfter: $startTimeAfter
+      sessionStartedBefore: $startTimeBefore
+      flowType: $flowType
+      triggeredByUserId: $triggeredByUserId
+      agentClass: $agentClass
+      not: $not
+    ) {
+      ...AgentArtifactsAiGovernanceSessions
+      nodes {
+        id
+        usage @include(if: $includeUsage) @gl_introduced(version: "19.7.0") {
+          ...AiGovernanceSessionUsageFields
+        }
+      }
+    }
+  }
+}

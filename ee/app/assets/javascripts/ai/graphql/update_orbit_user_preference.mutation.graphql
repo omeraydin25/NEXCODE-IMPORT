@@ -1,0 +1,10 @@
+# @feature_category: web_chat
+
+mutation UpdateOrbitUserPreference($input: UserPreferencesUpdateInput!) {
+  userPreferencesUpdate(input: $input) {
+    userPreferences {
+      orbitSettings
+    }
+    errors
+  }
+}

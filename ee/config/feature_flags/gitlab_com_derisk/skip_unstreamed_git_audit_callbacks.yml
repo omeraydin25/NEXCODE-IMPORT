@@ -1,0 +1,10 @@
+---
+name: skip_unstreamed_git_audit_callbacks
+description: Ask Workhorse and GitLab Shell to report a Git operation only when an
+  audit event streaming destination would receive the event.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273547
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642074
+milestone: '19.7'
+group: group::change record
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,10 @@
+---
+# Do not add files to this list. Fix the permission check instead.
+# See https://docs.gitlab.com/development/permissions/review_guidelines/#automated-checks
+
+Gitlab/Authz/RoleCheckInRule:
+  Exclude:
+    - 'app/policies/group_policy.rb'
+    - 'app/policies/namespaces/user_namespace_policy.rb'
+    - 'app/policies/project_policy.rb'
+    - 'ee/app/policies/ee/namespaces/user_namespace_policy.rb'

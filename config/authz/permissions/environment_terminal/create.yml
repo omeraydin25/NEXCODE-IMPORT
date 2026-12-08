@@ -1,0 +1,3 @@
+---
+name: create_environment_terminal
+description: Grants the ability to open a web terminal to an environment in a project

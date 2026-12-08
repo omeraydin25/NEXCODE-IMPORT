@@ -1,0 +1,17 @@
+-# This is the edit form, so it needs the permission that saving it checks.
+- return unless can?(current_user, @push_rule.persisted? ? :update_push_rule : :create_push_rule, @group)
+
+= render ::Layouts::SettingsBlockComponent.new(_("Pre-defined push rules"),
+  id: 'js-push-rules',
+  expanded: expanded_by_default?) do |c|
+  - c.with_description do
+    = s_("PushRules|Define push rules for newly created projects in this group. Group settings override instance defaults.")
+    = link_to _('Learn more.'), help_page_path('user/project/repository/push_rules.md'), target: '_blank', rel: 'noopener noreferrer'
+  - c.with_body do
+    = gitlab_ui_form_for @push_rule, url: group_push_rules_path(@group), as: :push_rule, method: :put do |f|
+      - if @push_rule.errors.any?
+        = render Pajamas::AlertComponent.new(variant: :danger, dismissible: false) do |c|
+          - c.with_body do
+            - @push_rule.errors.full_messages.each do |msg|
+              %p= msg
+      = render "shared/push_rules/form", f: f, context: @group

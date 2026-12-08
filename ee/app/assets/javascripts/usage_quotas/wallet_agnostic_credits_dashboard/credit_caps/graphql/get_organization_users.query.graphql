@@ -1,0 +1,20 @@
+# @feature_category: consumables_cost_management
+#import "~/graphql_shared/fragments/user.fragment.graphql"
+
+query getCreditCapsOrganizationUsers(
+  $organizationId: OrganizationsOrganizationID!
+  $search: String!
+  $first: Int
+) {
+  organization(id: $organizationId) {
+    id
+    organizationUsers(search: $search, first: $first) {
+      nodes {
+        id
+        user {
+          ...User
+        }
+      }
+    }
+  }
+}

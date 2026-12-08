@@ -1,0 +1,69 @@
+{
+  "Report_Entry": [
+    {
+      "Org_ID": "SUP_ORG_0001",
+      "Org_Name": "Example Corp (Alex Rivera)",
+      "Manager_ID": "100001"
+    },
+    {
+      "Org_ID": "SUP_ORG_0002",
+      "Org_Name": "Engineering (Sam Okafor)",
+      "Superior_Org_ID": "SUP_ORG_0001",
+      "Manager_ID": [
+        "100002"
+      ]
+    },
+    {
+      "Org_ID": "SUP_ORG_0003",
+      "Org_Name": "Platform",
+      "Superior_Org_ID": "SUP_ORG_0002"
+    },
+    {
+      "Org_ID": "SUP_ORG_0004",
+      "Org_Name": "Platform Runtime (Jo Tanaka)",
+      "Superior_Org_ID": "SUP_ORG_0003",
+      "Manager_ID": "100004"
+    },
+    {
+      "Org_ID": "SUP_ORG_0005",
+      "Org_Name": "Platform Data (Ivo Petrov, Nia Brooks)",
+      "Superior_Org_ID": "SUP_ORG_0003",
+      "Manager_ID": [
+        "100012",
+        "100009"
+      ]
+    },
+    {
+      "Org_ID": "SUP_ORG_0006",
+      "Org_Name": "Product (Mia Chen)",
+      "Superior_Org_ID": "SUP_ORG_0001",
+      "Manager_ID": "100013"
+    },
+    {
+      "Org_ID": "SUP_ORG_0007",
+      "Org_Name": "Product Design (Eli Ward, Ana Costa)",
+      "Superior_Org_ID": "SUP_ORG_0006",
+      "Manager_ID": [
+        "100016",
+        "100015"
+      ]
+    },
+    {
+      "Org_ID": "SUP_ORG_0008",
+      "Org_Name": "Sales (Omar Haddad)",
+      "Superior_Org_ID": "SUP_ORG_0001",
+      "Manager_ID": "100018"
+    },
+    {
+      "Org_ID": "SUP_ORG_0009",
+      "Org_Name": "Sales EMEA",
+      "Superior_Org_ID": "SUP_ORG_0008"
+    },
+    {
+      "Org_ID": "SUP_ORG_0010",
+      "Org_Name": "Legacy Operations (Inactive)",
+      "Superior_Org_ID": "SUP_ORG_0001",
+      "Manager_ID": "100022"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# @feature_category: consumables_cost_management
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getUserOverrides(
+  $namespacePath: ID
+  $organizationId: OrganizationsOrganizationID
+  $first: Int
+  $after: String
+  $last: Int
+  $before: String
+) {
+  subscriptionUsage(namespacePath: $namespacePath, organizationId: $organizationId) {
+    budgetCaps {
+      userOverrides(first: $first, after: $after, last: $last, before: $before) {
+        nodes {
+          cap
+          capEnabled
+          dailyCap @gl_introduced(version: "19.7.0")
+          dailyCapEnabled @gl_introduced(version: "19.7.0")
+          user {
+            id
+            name
+            username
+            avatarUrl
+            webPath
+          }
+        }
+        pageInfo {
+          ...PageInfo
+        }
+      }
+    }
+  }
+}

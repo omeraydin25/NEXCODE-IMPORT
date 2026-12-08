@@ -1,0 +1,13 @@
+---
+# A row never outlives its event: the events foreign key cascades its deletion,
+# so no retention job is needed even though the table has created_at. The
+# workflow, project and namespace foreign keys can remove a row earlier. The
+# window matches the one declared for events.
+exclude:
+  reason: transient_data
+retention_window: 1096
+enforcement_strategy: none
+enforcing: false
+pause_mechanism:
+  type: none
+work_item: https://gitlab.com/gitlab-org/gitlab/-/work_items/638184

@@ -1,0 +1,8 @@
+# @feature_category: web_chat
+query getFirstChatThread {
+  duoWorkflowWorkflows(type: "foundational_chat_agents", first: 1, environment: WEB) {
+    nodes {
+      id
+    }
+  }
+}

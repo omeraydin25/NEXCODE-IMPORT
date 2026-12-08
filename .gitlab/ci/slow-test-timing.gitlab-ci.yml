@@ -1,0 +1,116 @@
+# Timing and profiling jobs for the slow test file fixer flow in
+# gitlab-org/quality/test-failure-issues. They run only on merge requests
+# from slow-test-fix/* branches.
+#
+# The merge request description names the spec to time on a line of its
+# own, for example:
+#
+#   Slow spec: spec/mailers/notify_spec.rb
+#
+# The value is read when the pipeline is created, so a description edit
+# takes effect at the next push.
+.slow-test-fix-base:
+  extends:
+    - .rspec-base-pg17
+    - .slow-test-fix:rules:timing
+  # The timing runs of a slow spec can pass the job timeout, and retrying a
+  # timed-out job would only time out again.
+  retry:
+    max: 2
+    when:
+      - api_failure
+      - data_integrity_failure
+      - runner_system_failure
+      - runner_external_dependency_failure
+      - runner_interrupted
+      - scheduler_failure
+      - unknown_failure
+
+.slow-test-fix-target:
+  script:
+    - |
+      TARGET_SPEC="$(printf '%s\n' "${CI_MERGE_REQUEST_DESCRIPTION}" | tr -d '\r`' | sed -n 's/^Slow spec:[[:space:]]*//p' | sed 's/[[:space:]]*$//' | head -n 1)"
+      if [[ ! "${TARGET_SPEC}" =~ ^((ee|jh)/)?spec/[A-Za-z0-9_./-]+_spec\.rb$ || "${TARGET_SPEC}" == *..* ]]; then
+        echo "The merge request description needs a line like 'Slow spec: spec/models/user_spec.rb', got '${TARGET_SPEC}'"
+        exit 1
+      fi
+      if [[ ! -f "${TARGET_SPEC}" ]]; then
+        echo "${TARGET_SPEC} does not exist on this branch"
+        exit 1
+      fi
+      export TARGET_SPEC
+      echo "Slow spec: ${TARGET_SPEC}"
+    # Merged results pipelines test against the target branch tip, not the
+    # merge base, so a master edit to the spec would read as a change.
+    - BASE_SHA="$(fetch_merge_request_diff_base)"
+    - git show "${BASE_SHA}:${TARGET_SPEC}" > "${TARGET_SPEC}.orig"
+    - cp "${TARGET_SPEC}" "${TARGET_SPEC}.fixed"
+
+slow-test-timing:
+  extends: .slow-test-fix-base
+  variables:
+    RUNS: "3"
+  script:
+    - !reference [.slow-test-fix-target, script]
+    # Timing a file against itself tells us nothing. The flow's first
+    # commit adds only a blank line to the spec, so that the MR gets a
+    # pipeline that profiles the unchanged spec.
+    - |
+      if diff -q -w -B "${TARGET_SPEC}.orig" "${TARGET_SPEC}" > /dev/null; then
+        echo "TIMING skipped: ${TARGET_SPEC} differs from the MR base only in whitespace"
+        exit 0
+      fi
+    - !reference [.base-script, script]
+    # .rspec-base turns on EventProf, which would add its overhead to
+    # every timed run.
+    - unset EVENT_PROF
+    # Alternate original and fixed runs so runner drift hits both equally.
+    - |
+      mkdir -p tmp/slow-test-timing
+      for i in $(seq 1 "$RUNS"); do
+        for variant in orig fixed; do
+          cp "${TARGET_SPEC}.${variant}" "${TARGET_SPEC}"
+          bundle exec rspec ${RSPEC_TAGS} "${TARGET_SPEC}" --format json \
+            --out "tmp/slow-test-timing/${variant}-${i}.json" --format progress || true
+        done
+      done
+      cp "${TARGET_SPEC}.fixed" "${TARGET_SPEC}"
+    - |
+      ruby -rjson -e '
+        runs = Dir["tmp/slow-test-timing/*.json"].sort.map do |f|
+          variant = File.basename(f).split("-").first
+          d = JSON.parse(File.read(f))
+          [variant, d["summary"]["duration"], d["examples"].to_h { |e| [e["full_description"], e["run_time"]] }, d["summary"]]
+        end
+        %w[orig fixed].each do |v|
+          rs = runs.select { |r| r[0] == v }
+          puts "TIMING #{v} file_seconds=#{rs.map { |r| r[1].round(1) }.inspect}"
+          # A spec that fails to load still writes a fast, empty run, so a
+          # broken fix only shows up in these counts.
+          counts = %w[example_count failure_count errors_outside_of_examples_count].map do |k|
+            "#{k}=#{rs.map { |r| r[3][k] }.inspect}"
+          end
+          puts "TIMING #{v} #{counts.join(" ")}"
+          tests = rs.flat_map { |r| r[2].to_a }.group_by(&:first)
+          tests.map { |name, a| [name, a.map(&:last).sum / a.size] }
+               .sort_by { |_, t| -t }.first(15)
+               .each { |name, t| puts "TIMING #{v} test=#{t.round(2)}s #{name}" }
+        end
+      '
+
+# Profilers slow a run down, so profiling runs in its own job and never
+# touches the timings above.
+slow-test-profile:
+  extends: .slow-test-fix-base
+  script:
+    - !reference [.slow-test-fix-target, script]
+    - !reference [.base-script, script]
+    - |
+      for variant in orig fixed; do
+        cp "${TARGET_SPEC}.${variant}" "${TARGET_SPEC}"
+        echo "PROFILE ${variant} FPROF=1 RD_PROF=1"
+        FPROF=1 RD_PROF=1 bundle exec rspec ${RSPEC_TAGS} "${TARGET_SPEC}" --format progress || true
+      done
+      cp "${TARGET_SPEC}.fixed" "${TARGET_SPEC}"
+      echo "PROFILE fixed FDOC=1"
+      FDOC=1 bundle exec rspec ${RSPEC_TAGS} "${TARGET_SPEC}" --format progress || true

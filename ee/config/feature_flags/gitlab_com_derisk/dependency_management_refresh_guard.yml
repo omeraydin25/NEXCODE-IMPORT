@@ -1,0 +1,11 @@
+---
+name: dependency_management_refresh_guard
+description: Hold an auto-remediation refresh while the branch of an open merge request
+  has a change the service account did not write
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633724
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272818
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642092
+milestone: '19.7'
+group: group::code security
+type: gitlab_com_derisk
+default_enabled: false

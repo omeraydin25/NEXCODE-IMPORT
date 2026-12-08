@@ -1,0 +1,18 @@
+---
+data_category: optional
+key_path: usage_activity_by_stage_monthly.create.merge_requests_with_overridden_project_rules
+description: Number of merge requests which have overridden rules created at the project
+  level
+product_group: repository_services
+product_categories:
+- repository_services
+value_type: number
+status: active
+time_frame: 28d
+data_source: database
+tiers:
+- premium
+- ultimate
+performance_indicator_type: []
+milestone: "<13.9"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/54332

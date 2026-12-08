@@ -1,0 +1,63 @@
+# @feature_category: dependency_firewall
+#import "ee/security_orchestration/graphql/fragments/scan_policy_source.fragment.graphql"
+
+query getProjectDependencyFirewallRuleActivity(
+  $fullPath: ID!
+  $from: Date
+  $includePackageRules: Boolean = false
+) {
+  dependencyFirewall: project(fullPath: $fullPath) {
+    id
+    dependencyFirewallActivitySummary(from: $from) {
+      blocked
+      warned
+      totalTriggers
+      vulnerabilitiesPrevented @gl_introduced(version: "19.5.0")
+      vulnerabilitiesPreventedBySeverity @gl_introduced(version: "19.5.0") {
+        severity
+        count
+      }
+      maliciousPackagesPrevented @gl_introduced(version: "19.5.0")
+      maliciousPackagesWarnedOnly @gl_introduced(version: "19.5.0")
+      licenseRisksPrevented @gl_introduced(version: "19.5.0")
+      licenseRisksWarnedOnly @gl_introduced(version: "19.5.0")
+    }
+    dependencyFirewallRuleActivity(from: $from) {
+      id
+      policyName
+      mode
+      enabled
+      lastModified {
+        at
+      }
+      source {
+        ...SecurityPolicySource
+        ... on GroupSecurityPolicySource {
+          namespace {
+            id
+            securityPolicyProject {
+              id
+              fullPath
+            }
+          }
+        }
+        ... on ProjectSecurityPolicySource {
+          project {
+            id
+            securityPolicyProject {
+              id
+              fullPath
+            }
+          }
+        }
+      }
+      sourceRelationship @include(if: $includePackageRules)
+      packageVersionEntries @include(if: $includePackageRules) @gl_introduced(version: "19.6.0") {
+        name
+        version
+        reason
+        referenceLink
+      }
+    }
+  }
+}

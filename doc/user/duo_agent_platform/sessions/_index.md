@@ -1,0 +1,272 @@
+---
+stage: Agent Foundations
+group: Agent Execution
+info: To determine the technical writer assigned to the Stage/Group associated with this page, see <https://handbook.gitlab.com/handbook/marketing/product-and-technical-marketing/technical-writing/#assignments>
+description: View and manage the status and execution data for agents and flows you have run.
+title: Sessions
+---
+
+{{< details >}}
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+{{< /details >}}
+
+Sessions show the status and execution data for the agents and flows you've run.
+
+GitLab creates a session each time GitLab Duo Agentic Chat, a flow, or an external agent runs.
+Examples include:
+
+- Flows that run on a runner or that an automation starts, like the
+  [Fix CI/CD Pipeline Flow](../../../ci/pipelines/fix_pipeline.md).
+  These sessions are visible in the UI under {{< ui text="DuoAgentsPlatform|AI" >}} > {{< ui text="DuoAgentsPlatform|Sessions" >}}.
+- Flows that run in the IDE, like the [Software Development Flow](../../../editor_extensions/software_development.md).
+  These sessions are visible in the IDE, on the **Flows** tab, under **Sessions**.
+  In VS Code and JetBrains IDEs, the **Flows** tab is available only in the
+  [classic layout](../../gitlab_duo_chat/agentic_chat.md#change-the-layout-in-your-ide).
+- Sessions created by GitLab Duo Chat. These sessions are visible on the right sidebar
+  by selecting **GitLab Duo Chat history**.
+
+## View sessions for your project
+
+Prerequisites:
+
+- The Developer, Maintainer, or Owner role for the project.
+
+To view sessions for your project:
+
+1. In the top bar, select {{< ui text="Search or go to" >}} and find your project.
+1. In the left sidebar, select {{< ui text="DuoAgentsPlatform|AI" >}} > {{< ui text="DuoAgentsPlatform|Sessions" >}}.
+1. Select any session to view more details.
+
+## View sessions you've triggered
+
+To view sessions you've triggered:
+
+1. In the right sidebar, select **GitLab Duo sessions**.
+1. Select any session to view more details.
+1. Optional. Filter the details to show all logs or a concise subset only.
+
+### Triage sessions in the session inbox
+
+{{< history >}}
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/616493) in GitLab 19.4 as an
+  [experiment](../../../policy/development_stages_support.md#experiment)
+  [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `duo_panel_session_inbox`. Disabled by default.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/issues/621748) in GitLab 19.5 to also
+  require the GitLab Duo experiment and beta features setting.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/634559) in GitLab 19.6.
+  Feature flag `duo_panel_session_inbox` removed. The GitLab Duo experiment and beta features
+  setting is no longer required.
+
+{{< /history >}}
+
+The session list in the right sidebar has two tabs: **Needs a decision** and **All**.
+**Needs a decision** shows sessions that wait for you to approve or respond to an agent action.
+**All** shows every session you've triggered.
+
+## GitLab Duo Agentic Chat sessions
+
+Because chats are interactive, they require a clearer separation in the UI.
+You can think of the Chat history as a filtered view of sessions that exists
+exclusively for Chats.
+
+To browse and switch Chat sessions in the GitLab Duo CLI, see [switch sessions](../../gitlab_duo_cli/use.md#switch-sessions).
+
+## Cancel a running session
+
+You can cancel a session that is running or waiting for input. To cancel a session:
+
+1. In the top bar, select **Search or go to** and find your project.
+1. In the left sidebar, select **AI** > **Sessions**.
+1. Select the session.
+1. In the upper-right corner, select {{< ui text="DuoAgentsPlatform|Cancel session" >}}.
+1. In the confirmation dialog, select {{< ui text="DuoAgentsPlatform|Cancel session" >}} to confirm.
+
+After cancellation:
+
+- The session status changes to **Canceled**.
+- The session cannot be resumed. To run it again, retry the session.
+
+## Retry a failed or canceled session
+
+{{< details >}}
+
+- Status: Beta
+
+{{< /details >}}
+
+{{< history >}}
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22549) in GitLab 19.6
+  [with a feature flag](../../../administration/feature_flags/_index.md) named `dap_session_restarts`.
+  Disabled by default.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275587)
+  in GitLab 19.7 as a [beta](../../../policy/development_stages_support.md#beta) feature.
+
+{{< /history >}}
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Retry a failed or canceled session to run the flow again with the same prompt.
+
+Prerequisites:
+
+- You must have the Developer, Maintainer, or Owner role for the project.
+- You must be the user who started the session.
+- The session must belong to a project.
+
+To retry a session:
+
+1. In the top bar, select **Search or go to** and find your project.
+1. In the left sidebar, select **AI** > **Sessions**.
+1. Select a session with the **Failed** or **Canceled** status.
+1. In the upper-right corner, select {{< ui text="DuoAgentPlatform|Retry session" >}}.
+
+You can also retry a session from the {{< ui text="DuoAgentPlatform|Sessions" >}} list
+on a work item, merge request, or pipeline.
+
+After you retry a session:
+
+- A new session starts with the same flow and prompt.
+- If you retried from the session page, the new session opens.
+- The original session keeps its status.
+- In the {{< ui text="DuoAgentPlatform|Sessions" >}} list on a work item, merge request, or pipeline,
+  the original session shows {{< ui text="DuoAgentPlatform|View retry" >}}, which links to the new session.
+
+## Agent attribution on comments and work items
+
+{{< details >}}
+
+- Offering: GitLab.com, GitLab Self-Managed
+- Status: Beta
+
+{{< /details >}}
+
+{{< history >}}
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22957) in GitLab 19.7 as a
+  [beta](../../../policy/development_stages_support.md#beta) feature
+  [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `agent_presence_consolidation`. Disabled by default.
+
+{{< /history >}}
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+When a session creates a work item or posts a comment, GitLab shows which agent ran the session
+and who it ran for.
+
+- On a work item, a line next to the creation details names the agent and the user.
+  For example, `Session by <agent_name> on behalf of @<username>`.
+- On a comment, the agent is the comment author.
+  The comment header shows `Session on behalf of @<username>`.
+  Comment headers show this text on issues, epics, other work items, and merge requests.
+
+When a schedule, another session, a verification check, or GitLab triggered the session,
+the text names the trigger instead of a user.
+For example, `Session by <agent_name> triggered by a schedule`.
+
+Anyone who can view the work item or comment can see this text.
+
+When the feature flag is on, a work item that a session creates on behalf of a user
+lists that user as its author.
+When the flag is off, work items that a session creates through the REST API list the agent's
+service account as the author.
+Turning off the flag doesn't change the author of existing work items.
+
+## Review and control agent actions
+
+{{< details >}}
+
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+{{< /details >}}
+
+Prerequisites:
+
+- Your custom flow must include a [`HumanInputComponent`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/blob/main/docs/flow_registry/v1.md#humaninputcomponent) in its flow definition YAML.
+
+When a flow reaches a human interaction checkpoint, execution pauses and the session waits for your input.
+
+### Approval notifications
+
+When a flow pauses at a checkpoint, GitLab notifies you in two ways:
+
+- **To-Do item**: A to-do item labeled **Duo Workflow approval required** is added to
+  **Your work** > **To-Do List**. The item links directly to the session where you can take action.
+  GitLab marks the to-do item as done automatically when you approve, reject, or modify the
+  request, or when the workflow is canceled or stopped.
+- **Email**: An email notification is sent with the workflow name, the project it belongs to,
+  a summary of completed actions and the pending request, and a direct link to the approval UI.
+
+### Respond to an agent checkpoint
+
+To review and respond to an agent checkpoint:
+
+1. On the GitLab Duo sidebar, select **Sessions**.
+1. Select the session that is waiting for your review.
+1. Review the agent's completed actions and its proposed next steps.
+1. Select one of the following:
+   - **Approve**: Allow the agent to continue with its planned actions.
+   - **Reject**: Stop the flow execution immediately.
+   - **Modify**: Send feedback or a suggestion to the agent. The agent returns to the checkpoint for another review.
+
+## Session capsules
+
+{{< history >}}
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268367) in GitLab 19.7 as an
+  [experiment](../../../policy/development_stages_support.md#experiment)
+  [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `duo_workflow_session_capsules`. Disabled by default.
+  - [Introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v10.5.0) in GitLab Duo CLI 10.5.0.
+
+{{< /history >}}
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+When you resume a session that runs on a runner, the flow continues in a new pipeline.
+That pipeline starts from a fresh clone of the repository, so any work the previous job
+did not push is lost.
+
+To keep that work, the job saves it as a session capsule when it ends.
+When the session resumes, the new job restores the latest capsule and continues from there.
+
+Session capsules:
+
+- Can be up to 100 MB.
+- Are deleted 30 days after they are created, regardless of session activity.
+- Are not saved for sessions that are finished, failed, or stopped, because those sessions
+  cannot be resumed.
+- Are not saved by flows that keep only session metadata.
+- Are not saved by flows that set
+  [`coding_environment`](../flows/custom_flows_schema.md#coding_environment) to `none`,
+  because those flows do not clone the repository.
+
+Session capsules require GitLab Duo CLI 10.5.0 or later.
+If you use a [custom image](../flows/execution/images.md#use-a-custom-image) that includes the GitLab Duo CLI,
+make sure it includes version 10.5.0 or later.
+
+On GitLab Self-Managed, session capsules are stored on disk unless you configure object storage
+for them.
+If your instance uses the
+[consolidated form](../../../administration/object_storage.md#configure-a-single-storage-connection-for-all-object-types-consolidated-form)
+of object storage, session capsules are stored there and require a bucket for the `duo_session_capsules` object type.
+
+## Session retention
+
+Sessions are automatically deleted 30 days after the last activity.
+The retention period resets each time you interact with the session.
+For example, if you interact with a session every 20 days, it will never be automatically deleted.
+
+In the IDE, you can also manually delete sessions before the 30-day retention period expires.

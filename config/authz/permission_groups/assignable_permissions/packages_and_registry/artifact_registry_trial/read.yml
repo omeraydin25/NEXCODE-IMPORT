@@ -1,0 +1,9 @@
+---
+name: read_artifact_registry_trial
+description: Grants the ability to read the Artifact Registry trial of an organization, including its credit balance
+boundaries:
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_artifact_registry_trial

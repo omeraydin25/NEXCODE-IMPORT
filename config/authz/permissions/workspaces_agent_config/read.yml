@@ -1,0 +1,3 @@
+---
+name: read_workspaces_agent_config
+description: Grants the ability to read the workspaces configuration of a cluster agent.

@@ -1,0 +1,10 @@
+---
+name: group_saml_group_sync_workers_load_balancing
+description: Switches data consistency on sidekiq workers from always to sticky for Group SAML Group Sync Workers
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640870
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272030
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640877
+milestone: '19.7'
+group: group::seat management
+type: worker
+default_enabled: false

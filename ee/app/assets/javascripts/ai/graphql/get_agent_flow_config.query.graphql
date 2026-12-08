@@ -1,0 +1,4 @@
+# @feature_category: web_chat
+query getAgentFlowConfig($agentVersionId: AiCatalogItemVersionID!) {
+  aiCatalogAgentFlowConfig(agentVersionId: $agentVersionId, flowConfigType: CHAT)
+}

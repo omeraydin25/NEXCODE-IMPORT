@@ -1,0 +1,10 @@
+# @feature_category: pipeline_composition
+mutation CreateCommit($input: CommitCreateInput!) {
+  commitCreate(input: $input) {
+    commit {
+      id
+    }
+    content
+    errors
+  }
+}

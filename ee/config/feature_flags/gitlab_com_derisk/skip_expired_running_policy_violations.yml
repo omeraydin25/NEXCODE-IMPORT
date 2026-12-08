@@ -1,0 +1,12 @@
+---
+name: skip_expired_running_policy_violations
+description: Mark approval policy violations that stay running for 7 days on an open
+  merge request as skipped, so the merge request requires approval instead of staying
+  blocked
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638649
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277924
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644917
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

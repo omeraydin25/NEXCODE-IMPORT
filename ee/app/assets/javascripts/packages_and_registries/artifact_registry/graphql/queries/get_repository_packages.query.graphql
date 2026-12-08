@@ -1,0 +1,51 @@
+# @feature_category: artifact_registry
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getArtifactRegistryRepositoryPackages(
+  $organizationId: OrganizationsOrganizationID!
+  $name: String!
+  $first: Int
+  $last: Int
+  $before: String
+  $after: String
+) {
+  organization(id: $organizationId) {
+    id
+    artifactRegistryRepository(name: $name) {
+      id @gl_introduced(version: "19.5.0")
+      name
+      format
+      packages(first: $first, last: $last, before: $before, after: $after) {
+        nodes {
+          ... on ArtifactRegistryMavenPackage {
+            id
+            groupId
+            artifactId
+            lastDownloadedAt
+          }
+          ... on ArtifactRegistryNpmPackage {
+            id
+            name
+            scope
+            versionsCount
+            lastDownloadedAt
+          }
+          ... on ArtifactRegistryGoPackage @gl_introduced(version: "19.7.0") {
+            id
+            path
+            lastDownloadedAt
+          }
+          ... on ArtifactRegistryRpmPackage @gl_introduced(version: "19.7.0") {
+            id
+            name
+            versionsCount
+            lastDownloadedAt
+          }
+        }
+        pageInfo {
+          ...PageInfo
+        }
+      }
+    }
+  }
+}

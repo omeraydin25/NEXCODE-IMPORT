@@ -1,0 +1,122 @@
+---
+stage: GitLab Dedicated
+group: Import
+info: To determine the technical writer assigned to the Stage/Group associated with this page, see <https://handbook.gitlab.com/handbook/marketing/product-and-technical-marketing/technical-writing/#assignments>
+title: Keep a GitHub project updated in GitLab
+description: "Keep a project imported from GitHub in sync with its GitHub repository until you switch to GitLab."
+---
+
+{{< details >}}
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+- Status: Experiment
+
+{{< /details >}}
+
+{{< history >}}
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23553) as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4 [with a feature flag](../../../administration/feature_flags/_index.md) named `github_continuous_import`. Disabled by default.
+
+{{< /history >}}
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+> This feature is available for testing, but not ready for production use.
+
+When you import a GitHub project, you can choose to keep it updated.
+GitLab then copies later changes to the project in GitHub into the project in GitLab.
+Use this option to help move to GitLab in stages.
+You can import the project and check the migrated data in GitLab.
+GitHub remains the source of truth until you're ready to switch.
+
+While updates are on, the project is read-only in GitLab, including uploads and merge request approvals.
+GitLab copies changes from GitHub when GitHub sends an event, such as a push, an issue comment, or a pull request review.
+GitLab creates the webhook for you when updates are set up, so you don't need to create one in GitHub.
+GitLab also checks GitHub every 30 minutes for missed changes.
+
+## Keep a project updated
+
+To keep an imported project updated, select the option when you import the project:
+
+1. Connect with GitHub, as described in [Migrate from GitHub](github.md#use-github-oauth).
+   Personal access tokens don't support this option in the UI.
+   To use a personal access token, use the [import API](../../../api/import.md#continuous-sync-with-a-personal-access-token).
+1. Expand {{< ui text="ImportProjects|Import settings" >}}.
+1. Select {{< ui text="ImportProjects|Sync the repositories you import" >}}.
+1. Import the project into a group on the Premium or Ultimate tier.
+
+GitLab keeps the following updated from GitHub, and you can't modify them directly in GitLab:
+
+- Code, including branches, tags, and Large File Storage (LFS) files
+- Issues
+- Pull requests, as merge requests
+- Comments
+- Reviews
+- Reviewers requested on pull requests
+- Releases
+- Labels and milestones added after the import
+
+Wikis are imported once and are not kept updated.
+New reviews are copied during the next update.
+GitLab replaces the assignees of issues and merge requests with the GitHub assignees.
+An assignee removed on GitHub is removed in GitLab.
+Issues and merge requests keep one assignee unless your license allows several.
+
+## Reconnect GitHub
+
+If GitHub rejects the token five times in a row, GitLab disconnects the project from GitHub.
+For example, GitHub rejects a token that was revoked.
+The {{< ui text="GithubUpdatesSettings|GitHub updates" >}} section then shows
+{{< ui text="GithubUpdatesSettings|GitHub connection lost" >}}.
+The project stays read-only until you reconnect.
+
+Prerequisites:
+
+- You must have at least the Maintainer role for the project.
+
+To reconnect a project imported with GitHub OAuth:
+
+1. In the top bar, select {{< ui text="Search or go to" >}} and find your project.
+1. In the left sidebar, select {{< ui text="Settings" >}} > {{< ui text="Repository" >}}.
+1. Expand the {{< ui text="GithubUpdatesSettings|GitHub updates" >}} section.
+1. Select {{< ui text="GithubUpdatesSettings|Reconnect GitHub" >}}.
+1. On GitHub, authorize GitLab with the GitHub account that connected the project.
+
+After you reconnect, GitLab copies the changes made on GitHub while the project was disconnected.
+
+To reconnect a project imported with a personal access token, use the
+[restore endpoint](../../../api/import.md#restore-github-updates-with-a-new-personal-access-token).
+
+## Stop updates
+
+When you're ready to use the GitLab project for development instead of GitHub, stop updates.
+
+> [!warning]
+> Stopping updates is final. You can't turn updates back on for the project.
+
+Prerequisites:
+
+- You must have at least the Maintainer role for the project.
+
+To stop updates:
+
+1. In the top bar, select {{< ui text="Search or go to" >}} and find your project.
+1. In the left sidebar, select {{< ui text="Settings" >}} > {{< ui text="Repository" >}}.
+1. Expand the {{< ui text="GithubUpdatesSettings|GitHub updates" >}} section.
+1. In the {{< ui text="GithubUpdatesSettings|GitHub updates" >}} section, select {{< ui text="GithubUpdatesSettings|Stop GitHub updates" >}}.
+1. In the {{< ui text="GithubUpdatesSettings|Stop updates from GitHub?" >}} dialog, enter the project path.
+1. Select {{< ui text="GithubUpdatesSettings|Stop updates" >}}.
+
+After you choose to stop updates, GitLab runs one final update that copies any remaining changes.
+If that final update fails, the project stays read-only, and GitLab tries again after about six hours.
+When updates are stopped, you can make changes in GitLab.
+
+## Known issues
+
+- Changes to existing milestones on GitHub are not copied.
+- Review requests for teams on GitHub are not copied to merge requests.
+  Only requests for individual users are copied.
+- A reviewer who already reviewed keeps their review state if GitHub requests their review again.
+- If GitLab rejects a GitHub object, the sync pass stops.

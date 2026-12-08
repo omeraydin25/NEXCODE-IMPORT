@@ -1,0 +1,30 @@
+# @feature_category: duo_agent_platform
+#import "../fragments/dap_factory_validation_message.fragment.graphql"
+
+query getDapFactoryConfiguration($fullPath: ID!) {
+  project(fullPath: $fullPath) {
+    id
+    userPermissions {
+      adminProject
+    }
+    dapFactoryConfiguration @gl_introduced(version: "19.7.0") {
+      path
+      defaultBranch
+      lastCommitId
+      exists
+      content
+      errors {
+        ...DapFactoryValidationMessageFields
+      }
+      warnings {
+        ...DapFactoryValidationMessageFields
+      }
+      autoReview {
+        available
+        enabled
+        decisionsEnabled
+        locked
+      }
+    }
+  }
+}

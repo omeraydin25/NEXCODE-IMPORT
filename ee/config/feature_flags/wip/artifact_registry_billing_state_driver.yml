@@ -1,0 +1,10 @@
+---
+name: artifact_registry_billing_state_driver
+description: Suspend an Artifact Registry namespace after its plan lapses, and lift the suspension on renewal
+feature_issue_url: https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/2019
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274642
+rollout_issue_url:
+milestone: '19.7'
+group: group::container registry
+type: wip
+default_enabled: false

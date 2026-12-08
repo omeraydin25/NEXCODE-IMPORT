@@ -1,0 +1,34 @@
+fragment ArtifactRegistryListedManifest on ArtifactRegistryManifest {
+  id
+  digest
+  mediaType
+  artifactType
+  subjectDigest
+  size
+  createdAt
+  architecture
+  os
+  osVariant
+  childrenCount
+  referrersCount
+  tagsPreview
+  tagsCount
+  parentsPreview
+  createdBy @gl_introduced(version: "19.7.0") {
+    id
+    name
+  }
+  project @gl_introduced(version: "19.7.0") {
+    id
+    name
+    fullPath
+    webPath
+  }
+  gitCommitSha: commitSha @gl_introduced(version: "19.7.0")
+  job @gl_introduced(version: "19.7.0") {
+    id
+    webPath
+    refName
+    refPath
+  }
+}

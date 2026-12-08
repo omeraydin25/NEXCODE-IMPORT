@@ -1,0 +1,6 @@
+# @feature_category: deployment_management
+mutation deleteClusterAgent($input: ClusterAgentDeleteInput!) {
+  clusterAgentDelete(input: $input) {
+    errors
+  }
+}

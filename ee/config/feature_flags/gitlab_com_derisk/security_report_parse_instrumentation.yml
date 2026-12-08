@@ -1,0 +1,10 @@
+---
+name: security_report_parse_instrumentation
+description: Log and measure the size, parse time and memory of security report artifacts, and count reports above a candidate byte limit without rejecting them
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/632269
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271346
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/642301
+milestone: '19.7'
+group: group::security foundations
+type: gitlab_com_derisk
+default_enabled: false

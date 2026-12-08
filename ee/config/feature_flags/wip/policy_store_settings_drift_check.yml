@@ -1,0 +1,10 @@
+---
+name: policy_store_settings_drift_check
+description: Run the scheduled settings drift check of Policy Store policies, daily and right after a policy changes
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/630154
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269550
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643112
+milestone: '19.7'
+group: group::policy engine
+type: wip
+default_enabled: false

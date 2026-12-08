@@ -1,0 +1,10 @@
+---
+name: artifact_registry_instance_terms_block
+description: Set and lift the Artifact Registry overage-terms block on a connected instance off GitLab.com
+feature_issue_url: https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/2383
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278314
+rollout_issue_url:
+milestone: '19.7'
+group: group::container registry
+type: ops
+default_enabled: true

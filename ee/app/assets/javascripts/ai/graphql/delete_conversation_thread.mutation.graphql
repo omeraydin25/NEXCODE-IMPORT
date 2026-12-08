@@ -1,0 +1,7 @@
+# @feature_category: web_chat
+mutation deleteConversationThread($input: DeleteConversationThreadInput!) {
+  deleteConversationThread(input: $input) {
+    success
+    errors
+  }
+}

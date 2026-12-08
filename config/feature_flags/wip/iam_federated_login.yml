@@ -1,0 +1,10 @@
+---
+name: iam_federated_login
+description: Sign in through the iam_ OmniAuth providers, which the IAM Auth Service serves. Normalizes an iam_ provider name to the canonical one on the OmniAuth callback, refuses iam_ sign-in while off, and serves the federated sign-in page at /-/federated/sign_in.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/601078
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269239
+rollout_issue_url:
+milestone: '19.7'
+group: group::authentication
+type: wip
+default_enabled: false

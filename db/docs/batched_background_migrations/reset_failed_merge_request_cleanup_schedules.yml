@@ -1,0 +1,11 @@
+---
+migration_job_name: ResetFailedMergeRequestCleanupSchedules
+description: |
+  Resets merge_request_cleanup_schedules rows in failed status back to unstarted, with
+  scheduled_at set to now and failed_count set to 0, so MergeRequestCleanupRefsWorker retries them.
+feature_category: code_review_workflow
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273152
+milestone: '19.7'
+queued_migration_version: 20261120153000
+finalized_by: ''
+gitlab_schema: gitlab_main_org

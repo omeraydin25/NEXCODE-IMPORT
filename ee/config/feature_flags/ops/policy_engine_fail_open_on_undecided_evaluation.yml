@@ -1,0 +1,11 @@
+---
+name: policy_engine_fail_open_on_undecided_evaluation
+description: Lets a change through when the policy engine cannot evaluate it, instead
+  of blocking it
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642010
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275403
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643318
+milestone: '19.7'
+group: group::policy engine
+type: ops
+default_enabled: false

@@ -1,0 +1,11 @@
+---
+name: resolve_note_resolves_thread
+description: Resolve or reopen the whole thread when a single note is resolved or
+  reopened
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639787
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271652
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641137
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

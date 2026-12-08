@@ -1,0 +1,16 @@
+# @feature_category: knowledge_graph
+query getOrbitAdminInstanceAccess {
+  orbit {
+    access {
+      state
+      reason
+      trial {
+        expiresOn
+        offer {
+          durationDays
+          initialCredits
+        }
+      }
+    }
+  }
+}

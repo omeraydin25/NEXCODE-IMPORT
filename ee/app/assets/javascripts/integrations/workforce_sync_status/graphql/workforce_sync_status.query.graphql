@@ -1,0 +1,13 @@
+# @feature_category: value_stream_management
+
+query getWorkforceSyncStatus($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    workforceSyncStatus @gl_introduced(version: "19.7.0") {
+      status
+      lastSuccessfulSyncAt
+      matchedCount
+      unmatchedCount
+    }
+  }
+}

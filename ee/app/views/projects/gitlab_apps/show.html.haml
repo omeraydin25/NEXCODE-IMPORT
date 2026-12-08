@@ -1,0 +1,20 @@
+- @no_container = true
+- @force_show_panel_header = true
+- @content_wrapper_class = 'gitlab-app-panel'
+- @content_class = 'gitlab-app-panel-body'
+- add_page_specific_style 'page_bundles/gitlab_apps'
+- page_title @gitlab_app.title
+- if @pipeline
+  - add_to_breadcrumbs _('Pipelines'), project_pipelines_path(@project)
+  - add_to_breadcrumbs "##{@pipeline.id}", project_pipeline_path(@project, @pipeline)
+- breadcrumb_title @gitlab_app.title
+
+- content_for :static_panel_actions do
+  = render Pajamas::BadgeComponent.new(s_('GitLabApps|Not built by GitLab'), variant: :warning, icon: 'warning')
+  = render Pajamas::ButtonComponent.new(href: @app_src, target: '_blank', icon: 'external-link', size: :small, button_options: { rel: 'noopener noreferrer' }) do
+    = s_('GitLabApps|Open in new tab')
+
+%iframe.gitlab-app-iframe.gl-w-full.gl-border-0{ src: @app_src,
+  title: @gitlab_app.title,
+  sandbox: 'allow-same-origin allow-scripts allow-forms allow-downloads allow-popups',
+  data: { testid: 'gitlab-app-iframe' } }

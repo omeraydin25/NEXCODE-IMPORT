@@ -1,0 +1,11 @@
+---
+name: authorized_keys_eager_load_user
+description: Eager load the user when looking up an SSH key in /internal/authorized_keys
+  to save one query per request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644367
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276094
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643590
+milestone: '19.7'
+group: group::repository services
+type: gitlab_com_derisk
+default_enabled: false

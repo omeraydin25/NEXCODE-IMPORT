@@ -1,0 +1,14 @@
+---
+table_name: dependency_firewall_enforcement_periods
+classes:
+- Security::DependencyFirewallEnforcementPeriod
+feature_categories:
+- dependency_firewall
+description: Periods during which a top-level group's dependency firewall enforces
+  or monitors.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275319
+milestone: '19.7'
+gitlab_schema: gitlab_sec
+sharding_key:
+  namespace_id: namespaces
+table_size: small

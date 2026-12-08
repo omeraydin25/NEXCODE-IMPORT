@@ -1,0 +1,7 @@
+---
+# Cop supports --autocorrect.
+Layout/SpaceAroundOperators:
+  Exclude:
+    - 'ee/app/graphql/mutations/security/scan_profiles/attach.rb'
+    - 'qa/qa/tools/ci/code_paths_mapping.rb'
+    - 'spec/lib/gitlab/ci/trace/backoff_spec.rb'

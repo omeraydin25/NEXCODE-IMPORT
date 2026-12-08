@@ -1,0 +1,6 @@
+inherit_from:
+  - ../config/rubocop.yml
+
+# Vendored from https://gitlab.com/gitlab-org/ruby/gems/gitlab-cd-driver-orchestration, which supports Ruby 3.2.
+AllCops:
+  TargetRubyVersion: 3.2

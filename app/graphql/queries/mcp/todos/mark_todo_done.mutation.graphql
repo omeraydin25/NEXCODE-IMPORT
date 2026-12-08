@@ -1,0 +1,12 @@
+# @feature_category: mcp_server
+mutation markTodoDone($input: TodoMarkDoneInput!) {
+  todoMarkDone(input: $input) {
+    todo {
+      id
+      action
+      state
+      targetUrl
+    }
+    errors
+  }
+}

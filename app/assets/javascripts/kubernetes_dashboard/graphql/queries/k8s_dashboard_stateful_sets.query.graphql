@@ -1,0 +1,8 @@
+# @feature_category: deployment_management
+#import "./workload_item.fragment.graphql"
+
+query getK8sDashboardStatefulSets($configuration: K8sDashboardConfig) {
+  k8sStatefulSets(configuration: $configuration) @client {
+    ...WorkloadItem
+  }
+}

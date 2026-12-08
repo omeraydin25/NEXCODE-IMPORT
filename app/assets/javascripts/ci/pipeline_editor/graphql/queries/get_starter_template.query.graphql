@@ -1,0 +1,9 @@
+# @feature_category: pipeline_composition
+query getTemplate($projectPath: ID!, $templateName: String!) {
+  project(fullPath: $projectPath) {
+    id
+    ciTemplate(name: $templateName) {
+      content
+    }
+  }
+}

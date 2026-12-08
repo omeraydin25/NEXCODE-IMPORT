@@ -1,0 +1,24 @@
+- title: "GraphQL `widgets` field on `WorkItem`"
+  removal_milestone: "20.0"
+  announcement_milestone: "19.7"
+  breaking_change: true
+  window:
+  reporter: kushalpandya
+  stage: plan
+  issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/20609
+  check_impact: https://docs.gitlab.com/api/graphql/#verify-against-the-future-breaking-change-schema
+  impact: medium
+  impact_offering: GitLab.com, Dedicated, self-managed
+  scope: group, project
+  resolution_role: Developer
+  manual_task: true
+  body: |  # (required) Don't change this line.
+    The `widgets` field on the GraphQL `WorkItem` type is deprecated in GitLab 19.7 and will be removed in GitLab 20.0.
+    Its `onlyTypes` and `exceptTypes` arguments are removed with it.
+
+    Use the `features` field instead. It returns the same widget types, with one field for each type, such as
+    `features { assignees { assignees { nodes { username } } } }`. A widget the work item type does not support
+    returns `null`, instead of being left out of the `widgets` list.
+
+    To prepare for the removal, replace inline fragments on `widgets`, like `... on WorkItemWidgetAssignees`,
+    with the matching field on `features`.

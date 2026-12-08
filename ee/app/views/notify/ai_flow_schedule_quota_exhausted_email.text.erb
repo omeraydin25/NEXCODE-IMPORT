@@ -1,0 +1,11 @@
+<%= s_('AiFlowSchedules|GitLab is skipping scheduled runs in project %{project} because no GitLab Credits remain for this billing period.') % { project: "#{@project.full_name} (#{project_url(@project)})" } %>
+
+<% if ::Gitlab::Saas.feature_available?(:gitlab_com_subscriptions) %>
+<%= s_('AiFlowSchedules|Credits are shared across %{namespace}, so other projects in it might be affected too.') % { namespace: "#{@project.root_ancestor.full_name} (#{group_url(@project.root_ancestor)})" } %>
+<% else %>
+<%= s_('AiFlowSchedules|Credits are shared across this GitLab instance, so other projects might be affected too.') %>
+<% end %>
+
+<%= s_('AiFlowSchedules|Scheduled runs start again when credits are available. GitLab doesn\'t email you for each skipped run.') %>
+
+<%= s_('AiFlowSchedules|Review the affected automations in %{menu_path}: %{url}') % { menu_path: @triggers_menu_path, url: project_automate_flow_triggers_url(@project) } %>

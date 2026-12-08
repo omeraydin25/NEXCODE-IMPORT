@@ -1,0 +1,52 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Reports the median memory used by dependencies on boot from `derailed exec perf:mem` runs as
+# an OpenMetrics gauge, and warns if it's more than MEMORY_ON_BOOT_WARN_THRESHOLD_MB higher
+# than on the default branch.
+
+require_relative 'lib/memory_metric_mr_note'
+require_relative 'lib/memory_metric_report'
+require_relative 'lib/memory_metrics_baseline'
+
+METRIC_NAME = 'total_memory_used_by_dependencies_on_boot_prod_env_mb'
+TOTAL_REGEX = /TOP: (?<total_mibs>.*) MiB/
+
+abort "usage: #{__FILE__} <memory_bundle_mem_file_name_prefix> <test_count>" unless ARGV.length == 2
+memory_bundle_mem_file_name_prefix = ARGV.first
+test_count = ARGV.last.to_i
+
+runs = (1..test_count).map do |i|
+  report_filename = "#{memory_bundle_mem_file_name_prefix}#{i}.txt"
+  stats = File.foreach(report_filename).lazy.filter_map { |line| TOTAL_REGEX.match(line) }.first
+  abort 'failed to process the benchmark output' unless stats
+
+  stats[:total_mibs].to_f
+end
+
+report = MemoryMetricReport.new(
+  metric_name: METRIC_NAME,
+  title: 'Memory used by dependencies on boot',
+  runs: runs,
+  warn_threshold_mb: Float(ENV.fetch('MEMORY_ON_BOOT_WARN_THRESHOLD_MB', 35)),
+  increase_message: <<~MESSAGE,
+    This is %<change>s MiB more than on %<default_branch>s, which suggests the application uses
+    about %<change>s MiB more memory on boot. Every Puma worker and Sidekiq process starts from this,
+    so it adds up across processes. Check the reports in this job's artifacts for the
+    dependencies using the most memory.
+  MESSAGE
+  decrease_message: <<~MESSAGE
+    This is %<change>s MiB less than on %<default_branch>s, which suggests the application uses
+    about %<change>s MiB less memory on boot.
+  MESSAGE
+)
+
+# Publish the metric before looking up the baseline, so it's reported even if that fails.
+puts report.metrics
+$stdout.flush
+
+report.baseline = MemoryMetricsBaseline.fetch&.fetch(METRIC_NAME, nil)
+warn "\n#{report.summary}"
+MemoryMetricMrNote.new(report).post
+
+exit report.exit_code

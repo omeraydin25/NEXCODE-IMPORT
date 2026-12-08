@@ -1,0 +1,8 @@
+---
+migration_job_name: BackfillMissingEpicStatusRows
+description: Create a work_item_current_statuses row for every epic in a namespace with a custom lifecycle that has none, pointing at the epic lifecycle default, or the Issue lifecycle default when epics have no lifecycle of their own, or else the namespace's first linked lifecycle
+feature_category: team_planning
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261505
+milestone: '19.7'
+queued_migration_version: 20261125061000
+gitlab_schema: gitlab_main_org

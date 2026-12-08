@@ -1,0 +1,10 @@
+---
+name: auto_model_routing_enabled_updated
+description: In a group, the Auto model routing setting for GitLab Duo Developer is changed
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/641323
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272874
+feature_category: model_selection
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Group]

@@ -1,0 +1,10 @@
+---
+name: job_artifact_deleted
+description: A user deletes a job artifact through the UI or API
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/517561
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274471
+feature_category: job_artifacts
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Project]

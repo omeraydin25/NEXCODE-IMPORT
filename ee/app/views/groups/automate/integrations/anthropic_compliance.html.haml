@@ -1,0 +1,8 @@
+- integrations_text = s_('AiGovernance|Integrations')
+- integrations_path = group_automate_integrations_path(@group)
+- page_text = s_('AiGovernance|Compliance API')
+- add_to_breadcrumbs integrations_text, integrations_path
+- breadcrumb_title page_text
+- page_title page_text, integrations_text
+
+#js-anthropic-compliance-key{ data: { group_full_path: @group.full_path, integrations_path: integrations_path } }

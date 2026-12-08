@@ -1,0 +1,4 @@
+- return unless show_workforce_sync_status?(integration, group)
+
+%section#sync-status.gl-mt-7
+  #js-workforce-sync-status{ data: workforce_sync_status_data(group) }

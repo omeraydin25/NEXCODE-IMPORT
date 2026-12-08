@@ -1,0 +1,79 @@
+{
+  "description": "trial_user params of POST leads/gitlab_com/ultimates. Mirrors CustomersDot: permitted keys from app/controllers/concerns/trial_user_params.rb and app/controllers/leads/gitlab_com/ultimates_controller.rb; required keys from app/models/trial_user.rb and app/models/concerns/customer_contact_validations.rb. Also allows gitlab_com_trial, which GitLab sends and CustomersDot does not permit on this endpoint.",
+  "type": "object",
+  "required": [
+    "first_name",
+    "last_name",
+    "work_email",
+    "company_name",
+    "country"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "first_name": {
+      "$ref": "#/$defs/present_string"
+    },
+    "last_name": {
+      "$ref": "#/$defs/present_string"
+    },
+    "work_email": {
+      "$ref": "#/$defs/present_string"
+    },
+    "company_name": {
+      "$ref": "#/$defs/present_string"
+    },
+    "country": {
+      "$ref": "#/$defs/present_string"
+    },
+    "state": true,
+    "access_token": true,
+    "comment": true,
+    "company_size": true,
+    "existing_plan": true,
+    "gitlab_com_trial": true,
+    "glm_content": true,
+    "glm_source": true,
+    "jtbd": true,
+    "namespace_id": true,
+    "opt_in": true,
+    "phone_number": true,
+    "preferred_language": true,
+    "product_interaction": true,
+    "provider": true,
+    "role": true,
+    "setup_for_company": true,
+    "skip_email_confirmation": true,
+    "trial_type": true,
+    "uid": true,
+    "website_url": true
+  },
+  "if": {
+    "required": [
+      "country"
+    ],
+    "properties": {
+      "country": {
+        "enum": [
+          "US",
+          "CA"
+        ]
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "state"
+    ],
+    "properties": {
+      "state": {
+        "$ref": "#/$defs/present_string"
+      }
+    }
+  },
+  "$defs": {
+    "present_string": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

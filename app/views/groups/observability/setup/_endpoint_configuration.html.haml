@@ -1,0 +1,31 @@
+-# Group-level endpoint configuration -- delegates to the shared partial
+-# with group-specific paths.
+- setting = local_assigns.fetch(:configuration_settings)
+- has_pipelines = local_assigns.fetch(:has_pipelines_since_setup, false)
+- export_variable = local_assigns.fetch(:export_variable, nil)
+- covering_group = local_assigns.fetch(:covering_group, nil)
+- setup_details_visible = local_assigns.fetch(:setup_details_visible, true)
+- group = local_assigns.fetch(:group)
+- group_owner_label = s_("Observability|group's")
+- header_title = s_('Observability|Application monitoring, built into GitLab')
+- header_description = s_("Observability|GitLab Observability is an application monitoring backend included with your project. It's an alternative to Datadog, New Relic, and Dynatrace. Instrument your application with OpenTelemetry to send traces, metrics, and logs, then explore them alongside your commits, pipelines, and issues.")
+
+- if covering_group && !setup_details_visible
+  = render Pajamas::AlertComponent.new(variant: :info, dismissible: false, alert_options: { class: 'gl-mt-5' }) do |c|
+    - c.with_body do
+      = safe_format(s_('Observability|Observability is enabled for this group through %{group_name}. To view its data and setup details, you must have at least the Developer role for %{group_name}.'), group_name: covering_group.full_name)
+- else
+  - if covering_group
+    = render Pajamas::AlertComponent.new(variant: :info, dismissible: false, alert_options: { class: 'gl-mt-5' }) do |c|
+      - c.with_body do
+        = safe_format(s_('Observability|Observability is enabled for this group through %{group_name}. The setup details on this page come from %{group_name}.'), group_name: covering_group.full_name)
+
+  = render 'shared/observability/setup/endpoint_configuration',
+    configuration_settings: setting,
+    has_pipelines_since_setup: has_pipelines,
+    explore_data_path: group_observability_path(group, 'dashboard'),
+    ci_cd_settings_path: group_settings_ci_cd_path(group),
+    export_variable: export_variable&.variable,
+    export_variable_inherited: export_variable&.inherited,
+    ci_cd_owner_label: group_owner_label,
+    header_text: { title: header_title, description: header_description }

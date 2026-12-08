@@ -1,0 +1,11 @@
+---
+name: participants_parse_only_notes_with_user_references
+description: Skip reference parsing for notes whose rendered HTML has no user reference
+  when collecting participants
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634351
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274815
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634764
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

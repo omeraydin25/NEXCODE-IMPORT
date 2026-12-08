@@ -1,0 +1,10 @@
+---
+name: artifact_registry_linked_group
+description: Resolve Artifact Registry access and billing for a linked group through the linking Organization
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642084
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273966
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642356
+milestone: '19.7'
+group: group::container registry
+type: beta
+default_enabled: false

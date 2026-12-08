@@ -1,0 +1,10 @@
+---
+name: approval_policy_sync_skip_unchanged_writes
+description: Skip zeroing approval policy rules that already require no approvals
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637924
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272991
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642935
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

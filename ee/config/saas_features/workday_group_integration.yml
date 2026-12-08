@@ -1,0 +1,5 @@
+---
+name: workday_group_integration
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270885
+milestone: '19.7'
+group: group::optimize

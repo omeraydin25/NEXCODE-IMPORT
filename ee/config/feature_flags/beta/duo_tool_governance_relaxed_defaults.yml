@@ -1,0 +1,10 @@
+---
+name: duo_tool_governance_relaxed_defaults
+description: Defaults common GitLab write tools (create/update issues, epics, work items, MRs, notes, branches) to allow instead of ask in tool governance
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/21676
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273263
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641758
+milestone: '19.7'
+group: group::ai control plane
+type: beta
+default_enabled: false

@@ -1,0 +1,29 @@
+.mise-cache:
+  cache:
+    key: mise
+    paths:
+      - .mise-data/
+
+.tflint-cache:
+  cache:
+    key: tflint
+    paths:
+      - .tflint-data/
+
+cache-reference:
+  script: echo "This job uses a referenced cache."
+  cache: !reference [.mise-cache, cache]
+
+cache-reference-list:
+  script: echo "This job uses referenced caches."
+  cache:
+    - !reference [.mise-cache, cache]
+    - !reference [.tflint-cache, cache]
+
+cache-reference-mixed-list:
+  script: echo "This job uses a referenced cache and an inline cache."
+  cache:
+    - !reference [.mise-cache, cache]
+    - key: binaries-cache
+      paths:
+        - binaries/

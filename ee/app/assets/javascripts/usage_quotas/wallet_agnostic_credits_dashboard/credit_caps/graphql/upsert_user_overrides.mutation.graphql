@@ -1,0 +1,21 @@
+# @feature_category: consumables_cost_management
+mutation upsertUserBudgetCapOverrides(
+  $overrides: [BudgetCapUserOverrideInput!]!
+  $namespacePath: String
+  $organizationId: OrganizationsOrganizationID
+) {
+  upsertUserBudgetCapOverrides(
+    input: { overrides: $overrides, namespacePath: $namespacePath, organizationId: $organizationId }
+  ) {
+    userOverrides {
+      cap
+      capEnabled
+      dailyCap @gl_introduced(version: "19.7.0")
+      dailyCapEnabled @gl_introduced(version: "19.7.0")
+      user {
+        id
+      }
+    }
+    errors
+  }
+}

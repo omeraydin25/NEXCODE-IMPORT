@@ -1,0 +1,95 @@
+# frozen_string_literal: true
+
+# The database stores locked paths as following:
+# 'app/models/user.rb' or 'app/models'
+# To determine that 'app/models/user.rb' is locked we need to generate
+# tokens for every requested paths and check every token whether it exist in path locks table or not.
+# So for 'app/models/user.rb' path we would need to search next paths:
+# 'app', 'app/models' and 'app/models/user.rb'
+#
+# We also need to find downstream locks. As an example for "app" path we would need to
+# return "app/models/user.rb" lock.
+
+class Gitlab::PathLocksFinder
+  include ActiveRecord::Sanitization::ClassMethods
+
+  def initialize(project)
+    @project = project
+    @non_locked_paths = []
+  end
+
+  def find(path, exact_match: false, downstream: false)
+    return unless @project.feature_available?(:file_locks)
+
+    if exact_match
+      find_by_token(path)
+    else
+      # Search upstream locks
+      tokenize(path).each do |token|
+        if lock = find_by_token(token)
+          return lock
+        end
+      end
+
+      find_downstream(path) if downstream
+    end
+  end
+
+  def preload_for_paths(paths)
+    paths.each do |path|
+      tokenize(path).each do |token|
+        lazy_find_by_token(token)
+      end
+    end
+  end
+
+  def find_by_path(path)
+    tokenize(path).find do |token|
+      if lock = lazy_find_by_token(token)&.itself
+        break lock
+      end
+    end
+  end
+
+  private
+
+  # This returns hierarchy tokens for path
+  # app/models/project.rb => ['app', 'app/models', 'app/models/project.rb']
+  def tokenize(path)
+    segments = path.split("/")
+
+    tokens = []
+    begin
+      tokens << segments.join("/")
+      segments.pop
+    end until segments.empty?
+
+    tokens
+  end
+
+  # rubocop: disable CodeReuse/ActiveRecord
+  def find_by_token(token)
+    return false if @non_locked_paths.include?(token)
+
+    lock = @project.path_locks.find_by(path: token)
+
+    @non_locked_paths << token unless lock
+
+    lock
+  end
+  # rubocop: enable CodeReuse/ActiveRecord
+
+  def lazy_find_by_token(token)
+    BatchLoader.for(token).batch do |tokens, loader|
+      @project.path_locks.for_paths(tokens).each do |path_lock|
+        loader.call(path_lock.path, path_lock)
+      end
+    end
+  end
+
+  # rubocop: disable CodeReuse/ActiveRecord
+  def find_downstream(path)
+    @project.path_locks.find_by("path LIKE ?", "#{sanitize_sql_like(path.delete_suffix('/'))}/%")
+  end
+  # rubocop: enable CodeReuse/ActiveRecord
+end

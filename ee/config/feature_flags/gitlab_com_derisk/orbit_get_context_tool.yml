@@ -1,0 +1,10 @@
+---
+name: orbit_get_context_tool
+description: Offer the get_orbit_context tool in the Orbit MCP toolset.
+feature_issue_url: https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1531
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272178
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642917
+milestone: '19.7'
+group: group::context-systems
+type: gitlab_com_derisk
+default_enabled: false

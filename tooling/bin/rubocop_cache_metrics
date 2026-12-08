@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/tooling/rubocop_cache_metrics'
+
+Tooling::RubocopCacheMetrics.new.execute

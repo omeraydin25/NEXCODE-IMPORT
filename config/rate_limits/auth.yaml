@@ -1,0 +1,146 @@
+# Rate limit contract for the authentication limiters.
+# Loaded at boot by Gitlab::RateLimit::RuleDocument and checked in CI by
+# `bundle exec rake gitlab:rate_limits:validate`.
+# Schema: gitlab.ratelimit.config.v1 AvailableLimiters, from gitlab-org/protos.
+#
+# A limiter is declared with its description in exactly one file. A later file
+# may list it again with available_properties only.
+available_limiters:
+  git_basic_auth:
+    description: >-
+      Bans an IP after repeated git and container registry authentication failures
+      (Gitlab::Auth::GitBasicAuthBan).
+    available_properties:
+      - ip
+  applimiter_email_verification:
+    description: Gitlab::ApplicationRateLimiter key email_verification. The rule is in default_rules below.
+    available_properties:
+      - subject
+    default_rules:
+      - name: limit_email_verifies_by_subject
+        action: ACTION_LIMIT
+        characteristics:
+          - subject
+        limit: 10
+        period_s: 600
+  applimiter_email_verification_code_send:
+    description: Gitlab::ApplicationRateLimiter key email_verification_code_send. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_email_verification_sends_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 3600
+  applimiter_iam_silent_login_reject:
+    description: Gitlab::ApplicationRateLimiter key iam_silent_login_reject. The rule is in default_rules below.
+    available_properties:
+      - ip
+    default_rules:
+      - name: limit_iam_silent_login_rejects_by_ip
+        action: ACTION_LIMIT
+        characteristics:
+          - ip
+        limit: 60
+        period_s: 60
+  applimiter_oauth_dynamic_registration:
+    description: Gitlab::ApplicationRateLimiter key oauth_dynamic_registration. The rule is in default_rules below.
+    available_properties:
+      - ip
+    default_rules:
+      - name: limit_oauth_registrations_by_ip
+        action: ACTION_LIMIT
+        characteristics:
+          - ip
+        limit: 10
+        period_s: 3600
+  applimiter_profile_add_new_email:
+    description: Gitlab::ApplicationRateLimiter key profile_add_new_email. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_profile_email_adds_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 5
+        period_s: 60
+  applimiter_profile_resend_email_confirmation:
+    description: Gitlab::ApplicationRateLimiter key profile_resend_email_confirmation. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_profile_email_confirm_resends_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 5
+        period_s: 60
+  applimiter_profile_update_username:
+    description: Gitlab::ApplicationRateLimiter key profile_update_username. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_profile_username_updates_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_service_account_creation:
+    description: Gitlab::ApplicationRateLimiter key service_account_creation. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_service_account_creates_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 10
+        period_s: 60
+  applimiter_ssh_certificate_authentication:
+    description: Gitlab::ApplicationRateLimiter key ssh_certificate_authentication. The rule is in default_rules below.
+    available_properties:
+      - ip
+    default_rules:
+      - name: limit_ssh_certificate_authentication_by_ip
+        action: ACTION_LIMIT
+        characteristics:
+          - ip
+        limit: 300
+        period_s: 60
+  applimiter_token_exchange:
+    description: Gitlab::ApplicationRateLimiter key token_exchange. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_token_exchanges_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 60
+        period_s: 60
+  applimiter_user_sign_in:
+    description: Gitlab::ApplicationRateLimiter key user_sign_in. The rule is in default_rules below.
+    available_properties:
+      - user
+    default_rules:
+      - name: limit_signins_by_user
+        action: ACTION_LIMIT
+        characteristics:
+          - user
+        limit: 5
+        period_s: 600
+  applimiter_user_sign_up:
+    description: Gitlab::ApplicationRateLimiter key user_sign_up. The rule is in default_rules below.
+    available_properties:
+      - ip
+    default_rules:
+      - name: limit_signups_by_ip
+        action: ACTION_LIMIT
+        characteristics:
+          - ip
+        limit: 20
+        period_s: 60

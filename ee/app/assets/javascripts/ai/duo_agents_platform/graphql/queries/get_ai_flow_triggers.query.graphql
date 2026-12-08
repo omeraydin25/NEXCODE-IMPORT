@@ -1,0 +1,21 @@
+# @feature_category: dap_triggers
+#import "../fragments/flow_trigger.fragment.graphql"
+#import "../fragments/last_run.fragment.graphql"
+
+query getAiFlowTriggers(
+  $projectPath: ID!
+  $ids: [AiFlowTriggerID!] = null
+  $withLastRun: Boolean = false
+) {
+  project(fullPath: $projectPath) {
+    id
+    aiFlowTriggers(ids: $ids) {
+      nodes {
+        ...FlowTriggerFragment
+        lastRun @include(if: $withLastRun) @gl_introduced(version: "19.6.0") {
+          ...LastRunFragment
+        }
+      }
+    }
+  }
+}

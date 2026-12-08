@@ -1,0 +1,9 @@
+---
+name: read_sentry_issue
+description: Grants the ability to read errors from Sentry or GitLab integrated error tracking, including error details and stack traces
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_sentry_issue

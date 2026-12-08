@@ -1,0 +1,13 @@
+# @feature_category: web_chat
+
+mutation updateDuoDefaultNamespace($input: UserPreferencesUpdateInput!) {
+  userPreferencesUpdate(input: $input) {
+    userPreferences {
+      duoDefaultNamespace {
+        id
+        name
+      }
+    }
+    errors
+  }
+}

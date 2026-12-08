@@ -1,0 +1,10 @@
+---
+name: agent_presence_note_author
+description: Store the user who started an agent session as the author of comments the session posts and of its started, completed, failed and stopped system notes, instead of the service account.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629110
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268908
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640553
+milestone: '19.7'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

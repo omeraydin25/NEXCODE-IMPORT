@@ -1,0 +1,10 @@
+---
+name: code_suggestions_credits_require_duo_agent_platform
+description: Credit-funded Code Suggestions requires GitLab Duo Agent Platform to be enabled, like the other credit-funded features
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638481
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269990
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639583
+milestone: '19.7'
+group: group::dap repository flows
+type: gitlab_com_derisk
+default_enabled: false

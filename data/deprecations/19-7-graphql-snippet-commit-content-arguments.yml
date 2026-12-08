@@ -1,0 +1,34 @@
+- title: "GraphQL `content` arguments for snippets and commits"
+  removal_milestone: "Pending"
+  announcement_milestone: "19.7"
+  breaking_change: false
+  reporter: freinink
+  stage: create
+  issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642946
+  impact: low
+  impact_offering: GitLab.com, Dedicated, self-managed
+  scope: project
+  resolution_role: Developer
+  manual_task: true
+  body: |  # (required) Don't change this line.
+    In GitLab 19.7, the following GraphQL items are deprecated:
+
+    - The `content` argument of `SnippetBlobActionInputType`, used by the `createSnippet` and `updateSnippet` mutations.
+    - The `content` and `encoding` arguments of `CommitAction`, used by the `commitCreate` mutation.
+    - The `content` field in the `commitCreate` mutation response.
+
+    Instead of the deprecated arguments, use the `contentFile` argument.
+    `contentFile` accepts the file content as a file upload in a multipart request:
+
+    - For `commitCreate`, upload text or binary files as they are.
+      Do not use `encoding` with `contentFile`.
+    - For `createSnippet` and `updateSnippet`, the uploaded file must be UTF-8 encoded text,
+      which is the same content the `content` argument accepts.
+
+    The `content` response field has no replacement.
+    The field is `null` when any action uses `contentFile`.
+
+    The deprecated items remain available, and their removal is not scheduled.
+
+    To use `contentFile`, send the request as `multipart/form-data`.
+    For more information and examples, see [GraphQL file uploads](https://docs.gitlab.com/api/graphql/getting_started/#file-uploads).

@@ -1,0 +1,27 @@
+---
+table: milestones
+database: main
+ignored_columns:
+  - title_html
+  - description_html
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_milestones
+    consistency_checks:
+      - identifier: milestones
+        columns:
+          - group_id
+          - id
+          - iid
+          - project_id
+          - title
+    dedup_by:
+      - id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - group_id
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id

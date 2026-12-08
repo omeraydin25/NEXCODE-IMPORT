@@ -1,0 +1,10 @@
+---
+name: return_bad_request_for_ip_spoofing
+description: Return 400 instead of 500 when Client-IP and X-Forwarded-For conflict
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640994
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272776
+rollout_issue_url:
+milestone: '19.7'
+group: group::authentication
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,9 @@
+name: ai_governance_dashboard_ga_layout
+description: Show the GA layout of the AI Governance dashboard (summary tiles, sections and Observation/Operation views)
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640762
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274320
+rollout_issue_url:
+milestone: '19.7'
+group: group::ai governance
+type: wip
+default_enabled: false

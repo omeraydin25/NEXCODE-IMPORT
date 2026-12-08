@@ -1,0 +1,12 @@
+# @feature_category: custom_dashboards_foundation
+
+query getDefaultProjects($fullPaths: [String!]) {
+  projects(fullPaths: $fullPaths) {
+    nodes {
+      id
+      name
+      avatarUrl
+      fullPath
+    }
+  }
+}

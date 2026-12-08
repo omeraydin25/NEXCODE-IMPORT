@@ -1,0 +1,6 @@
+- add_to_breadcrumbs s_("SecurityOrchestration|Policies"), group_security_policies_path(@group)
+- breadcrumb_title breadcrumb_by_type(@policy_type)
+- page_title s_("SecurityOrchestration|Policy editor")
+- data = orchestration_policy_data(@group, cancel_path: @cancel_path)
+
+#js-group-policy-builder-app{ data: data }

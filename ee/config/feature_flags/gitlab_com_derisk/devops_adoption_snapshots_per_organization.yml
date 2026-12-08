@@ -1,0 +1,10 @@
+---
+name: devops_adoption_snapshots_per_organization
+description: Runs the nightly DevOps Adoption snapshot scheduling as one job per organization
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636942
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268210
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640006
+milestone: '19.7'
+group: group::optimize
+type: gitlab_com_derisk
+default_enabled: false

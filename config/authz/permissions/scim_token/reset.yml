@@ -1,0 +1,3 @@
+---
+name: reset_scim_token
+description: Grants the ability to generate or reset the SCIM token of a group. Resetting revokes the current token.

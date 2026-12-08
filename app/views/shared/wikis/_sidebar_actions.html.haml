@@ -1,0 +1,8 @@
+- edit_sidebar_url = @sidebar_page ? wiki_page_path(@wiki, Wiki::SIDEBAR, edit: true) : wiki_page_path(@wiki, Wiki::SIDEBAR, view: 'create', back_url: request.fullpath)
+- edit_sidebar_label = @sidebar_page ? s_('Wiki|Edit custom sidebar') : s_('Wiki|Add custom sidebar')
+
+= render Pajamas::ButtonComponent.new(href: edit_sidebar_url,
+  category: :tertiary,
+  size: :small,
+  icon: 'settings',
+  button_options: { class: 'has-tooltip', title: edit_sidebar_label, 'aria-label': edit_sidebar_label, data: { placement: 'bottom', testid: 'edit-wiki-sidebar-button' } })

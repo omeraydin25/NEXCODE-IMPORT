@@ -1,0 +1,9 @@
+fragment WorkItemStatusFragment on WorkItemStatus {
+  id
+  category
+  color
+  description
+  iconName
+  name
+  position
+}

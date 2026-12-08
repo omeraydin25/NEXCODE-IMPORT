@@ -1,0 +1,11 @@
+---
+name: ai_flow_trigger_webhook_events
+description: Allow flow triggers to use the merge request, issue, note and wiki page
+  webhook events
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642267
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274364
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642623
+milestone: '19.7'
+group: group::dap events
+type: wip
+default_enabled: false

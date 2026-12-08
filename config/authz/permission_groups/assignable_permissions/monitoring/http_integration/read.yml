@@ -1,0 +1,9 @@
+---
+name: read_http_integration
+description: Grants the ability to read HTTP integrations, including their endpoint URL and authorization token
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_http_integration

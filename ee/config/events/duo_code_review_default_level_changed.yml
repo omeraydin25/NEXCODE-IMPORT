@@ -1,0 +1,22 @@
+---
+description: Tracks when a project, group or the instance changes the default level of Duo Code Review Flow reviews
+internal_events: true
+action: duo_code_review_default_level_changed
+classification: duo
+identifiers:
+  - project
+  - namespace
+  - user
+additional_properties:
+  label:
+    description: The new default level
+  property:
+    description: Where the setting changed, either project, group or instance
+product_group: code_review
+product_categories:
+  - code_review_workflow
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270770
+tiers:
+  - premium
+  - ultimate

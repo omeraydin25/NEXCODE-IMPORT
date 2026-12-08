@@ -1,0 +1,8 @@
+#js-wiki-sidebar{
+  data: {
+    has_custom_sidebar: @sidebar_page ? 'true' : 'false',
+    can_create: can?(current_user, :create_wiki, @wiki).to_s,
+    view_all_pages_path: wiki_path(@wiki, action: :pages),
+    custom_sidebar_content: @sidebar_page ? render_wiki_content(@sidebar_page) : nil
+  }
+}

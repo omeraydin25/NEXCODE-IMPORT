@@ -1,0 +1,13 @@
+---
+Gitlab/PackageMetadataDataStore:
+  Exclude:
+    - 'ee/app/services/package_metadata/ingestion/advisory/advisory_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/ingestion/advisory/affected_package_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/ingestion/advisory/ingestion_service.rb'
+    - 'ee/app/services/package_metadata/ingestion/compressed_package/ingestion_service.rb'
+    - 'ee/app/services/package_metadata/ingestion/compressed_package/license_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/ingestion/compressed_package/package_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/ingestion/cve_enrichment/cve_enrichment_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/ingestion/malware_advisory/malware_advisory_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/ingestion/malware_advisory/malware_affected_package_ingestion_task.rb'
+    - 'ee/app/services/package_metadata/malware_advisory_ingestion_service.rb'

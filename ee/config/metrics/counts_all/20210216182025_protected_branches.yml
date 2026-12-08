@@ -1,0 +1,18 @@
+---
+data_category: optional
+key_path: usage_activity_by_stage.create.protected_branches
+description: Count of users creating projects with repositories making use of at least
+  one protected branch.
+product_group: repository_services
+product_categories:
+- repository_services
+value_type: number
+status: active
+time_frame: all
+data_source: database
+tiers:
+- premium
+- ultimate
+performance_indicator_type: []
+milestone: "<13.9"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/54332

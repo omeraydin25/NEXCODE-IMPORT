@@ -1,0 +1,12 @@
+# @feature_category: release_orchestration
+query catalogReleases($fullPath: ID!) {
+  ciCatalogResource(fullPath: $fullPath) {
+    id
+    versions {
+      nodes {
+        id
+        path
+      }
+    }
+  }
+}

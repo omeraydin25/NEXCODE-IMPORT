@@ -1,0 +1,116 @@
+{
+  "description": "Params of POST leads/gitlab_com/iterables. Mirrors CustomersDot: read keys from app/services/leads/gitlab_com/create_iterable_service.rb; numeric namespace_id from app/controllers/leads/gitlab_com/iterables_controller.rb; with create_account, the keys app/models/customer.rb requires to create a Customer. CustomersDot reads provider, uid and skip_email_confirmation only with create_account.",
+  "type": "object",
+  "required": [
+    "work_email"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "work_email": {
+      "$ref": "#/$defs/present_string"
+    },
+    "namespace_id": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ],
+      "minimum": 0,
+      "pattern": "^\\d+$"
+    },
+    "comment": true,
+    "company_name": true,
+    "company_size": true,
+    "country": true,
+    "create_account": true,
+    "existing_plan": true,
+    "first_name": true,
+    "glm_content": true,
+    "glm_source": true,
+    "jtbd": true,
+    "last_name": true,
+    "opt_in": true,
+    "phone_number": true,
+    "plan_id": true,
+    "preferred_language": true,
+    "product_interaction": true,
+    "provider": true,
+    "role": true,
+    "setup_for_company": true,
+    "skip_email_confirmation": true,
+    "state": true,
+    "uid": true,
+    "website_url": true
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "create_account"
+        ],
+        "properties": {
+          "create_account": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "first_name",
+          "last_name",
+          "company_name",
+          "country"
+        ],
+        "properties": {
+          "first_name": {
+            "$ref": "#/$defs/present_string"
+          },
+          "last_name": {
+            "$ref": "#/$defs/present_string"
+          },
+          "company_name": {
+            "$ref": "#/$defs/present_string"
+          },
+          "country": {
+            "$ref": "#/$defs/present_string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "create_account",
+          "country"
+        ],
+        "properties": {
+          "create_account": {
+            "const": true
+          },
+          "country": {
+            "enum": [
+              "US",
+              "CA"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/present_string"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "present_string": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

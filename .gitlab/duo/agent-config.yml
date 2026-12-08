@@ -1,0 +1,304 @@
+# Duo Agent Platform configuration for gitlab-org/gitlab.
+# Docs: https://docs.gitlab.com/user/duo_agent_platform/flows/execution/
+# Tracking issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/593976
+
+# DEFAULT_CI_IMAGE plus a bare copy of master at /opt/duo/ref.git, rebuilt
+# weekly by build-duo-session-image (.gitlab/ci/duo-session-image.gitlab-ci.yml).
+image: "registry.gitlab.com/gitlab-org/gitlab/duo-session:latest"
+
+git_strategy:
+  reference_repository_path: /opt/duo/ref.git
+
+setup_script:
+  # UTF-8 locale — the image defaults to POSIX, and pre-push hooks crash on
+  # UTF-8 content without it ("invalid byte sequence in US-ASCII").
+  - export LANG=C.UTF-8
+  - export LC_ALL=C.UTF-8
+
+  # SRT sandbox — fail closed, no || true.
+  - apt-get update -qq && apt-get install -y -qq bubblewrap socat ripgrep jq
+  - npm install -g @anthropic-ai/sandbox-runtime@0.0.77 --ignore-scripts
+  # Verify sandbox dependencies and fail closed.
+  - srt ls
+
+  # gVisor runner fleet: TEMPORARY, copied from
+  # https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8374
+  # (the apt port of default-docker-image's fix). Remove the next two steps
+  # once the gVisor runners carry the upstream fix (gVisor release-20261109.0
+  # or later). Removal tracked in
+  # https://gitlab.com/gitlab-org/ai-powered/agent-foundations/agent-execution/runner-execution/runner-execution/-/work_items/5
+  #
+  # Replace bwrap with a patched build, only where the image's bwrap fails
+  # the way it does on gVisor.
+  #
+  # SRT runs bwrap with --unshare-net whenever a network policy is set. bwrap
+  # then adds 127.0.0.1/8 to `lo` and exits if that fails. In a gVisor network
+  # namespace the address is already present, so stock bwrap dies with
+  # "loopback: Failed RTM_NEWADDR" and SRT fails open. With the patch, bwrap
+  # continues after a failed RTM_NEWADDR only when `lo` already has 127.0.0.1/8,
+  # and after a failed RTM_NEWLINK only when `lo` is already up (GKE gVisor
+  # rejects both calls). Any other failure is still fatal.
+  #
+  # Where bwrap already works (normal runners, a fixed gVisor, a resumed
+  # session that was patched before) this step does nothing. Otherwise it
+  # builds bubblewrap 0.8.0 from the checksum-pinned source with the patch
+  # below and installs it over the bwrap on PATH, which is the one SRT uses.
+  # The build tools stay installed for the rest of the session.
+  # Everything runs in a subshell so nothing leaks into the rest of the job.
+  - |
+    (
+      fail() { echo "ERROR (bwrap gVisor patch): $*" >&2; exit 1; }
+      # Probe with the same unshare prefix as the sandbox check and GitLab's
+      # pre-check. Where root cannot create namespaces, bare bwrap fails before
+      # it reaches the loopback setup, which would hide the gVisor failure.
+      if unshare -m true 2>/dev/null; then u="unshare -m"; elif unshare -rm true 2>/dev/null; then u="unshare -rm"; else u=""; fi
+      err="$($u bwrap --unshare-net --ro-bind / / true 2>&1)" &&
+        { echo "bwrap gVisor patch: not needed, $(bwrap --version) starts with --unshare-net"; exit 0; }
+      echo "$err" | grep -q 'Failed RTM_NEWADDR' ||
+        { echo "bwrap gVisor patch: not applied, bwrap fails for a different reason: $err"; exit 0; }
+      echo "bwrap gVisor patch: $(bwrap --version) fails with '$err', building a patched bwrap"
+      started="$(date +%s)"
+      dest="$(command -v bwrap)"
+      work="$(mktemp -d)" || fail "cannot create a work directory"
+
+      # The patch from https://gitlab.com/gitlab-org/gitlab/-/work_items/597038#note_4265612065,
+      # with the timestamps dropped from its header, extended so a failed RTM_NEWLINK
+      # is tolerated when lo is already up (GKE gVisor rejects both calls).
+      # The result is verified below.
+      cat > "$work/loopback.patch" <<'BWRAP_PATCH'
+    --- network.c.original
+    +++ network.c
+    @@ -20,6 +20,7 @@
+     #include "config.h"
+
+     #include <arpa/inet.h>
+    +#include <ifaddrs.h>
+     #include <net/if.h>
+     #include <netinet/in.h>
+     #include <linux/loop.h>
+    @@ -179,8 +180,30 @@
+       assert (header->nlmsg_len < sizeof (buffer));
+
+       if (rtnl_do_request (rtnl_fd, header) != 0)
+    -    die_with_error ("loopback: Failed RTM_NEWADDR");
+    +    {
+    +      struct ifaddrs *addresses = NULL, *entry;
+    +      int found = 0;
+
+    +      if (getifaddrs (&addresses) == 0)
+    +        {
+    +          for (entry = addresses; entry != NULL; entry = entry->ifa_next)
+    +            {
+    +              if (entry->ifa_addr != NULL && entry->ifa_netmask != NULL &&
+    +                  entry->ifa_addr->sa_family == AF_INET &&
+    +                  entry->ifa_netmask->sa_family == AF_INET &&
+    +                  strcmp (entry->ifa_name, "lo") == 0 &&
+    +                  (entry->ifa_flags & IFF_LOOPBACK) != 0 &&
+    +                  ((struct sockaddr_in *) entry->ifa_addr)->sin_addr.s_addr == htonl (INADDR_LOOPBACK) &&
+    +                  ((struct sockaddr_in *) entry->ifa_netmask)->sin_addr.s_addr == htonl (0xff000000))
+    +                found = 1;
+    +            }
+    +          freeifaddrs (addresses);
+    +        }
+    +
+    +      if (!found)
+    +        die_with_error ("loopback: Failed RTM_NEWADDR and expected address is absent");
+    +    }
+    +
+       header = rtnl_setup_request (buffer, RTM_NEWLINK,
+                                    NLM_F_ACK,
+                                    sizeof (struct ifinfomsg));
+    @@ -195,5 +218,23 @@
+       assert (header->nlmsg_len < sizeof (buffer));
+
+       if (rtnl_do_request (rtnl_fd, header) != 0)
+    -    die_with_error ("loopback: Failed RTM_NEWLINK");
+    +    {
+    +      struct ifaddrs *addresses = NULL, *entry;
+    +      int up = 0;
+    +
+    +      if (getifaddrs (&addresses) == 0)
+    +        {
+    +          for (entry = addresses; entry != NULL; entry = entry->ifa_next)
+    +            {
+    +              if (strcmp (entry->ifa_name, "lo") == 0 &&
+    +                  (entry->ifa_flags & IFF_LOOPBACK) != 0 &&
+    +                  (entry->ifa_flags & IFF_UP) != 0)
+    +                up = 1;
+    +            }
+    +          freeifaddrs (addresses);
+    +        }
+    +
+    +      if (!up)
+    +        die_with_error ("loopback: Failed RTM_NEWLINK and lo is not up");
+    +    }
+     }
+    BWRAP_PATCH
+
+      { apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+          gcc make autoconf automake libtool pkg-config libcap-dev patch; } > "$work/tools.log" 2>&1 ||
+        { tail -n 20 "$work/tools.log"; fail "cannot install the build tools"; }
+      curl -fsSL --retry 3 "https://codeload.github.com/containers/bubblewrap/tar.gz/refs/tags/v0.8.0" \
+        -o "$work/bubblewrap.tar.gz" || fail "cannot download the bubblewrap source"
+      echo "8ede2b605d5aaf68aaa6ef1a5264ba7a31108c98417a8f88d289d0b5fa820c1b  $work/bubblewrap.tar.gz" |
+        sha256sum -c - > /dev/null || fail "bubblewrap source checksum mismatch"
+      mkdir "$work/src" && tar -xzf "$work/bubblewrap.tar.gz" -C "$work/src" --strip-components=1 ||
+        fail "cannot unpack the bubblewrap source"
+      cd "$work/src" || fail "cannot enter the source directory"
+      patch -p0 < "$work/loopback.patch" > /dev/null || fail "the patch does not apply"
+      # The patched file must be exactly the reviewed one, however this YAML was edited.
+      echo "42aeee0b895babb4a4b831f38d399a0275e5085243347180265d063d4f29a0e4  network.c" |
+        sha256sum -c - > /dev/null || fail "patched network.c differs from the reviewed result"
+      # Hardening flags as in the distro package, which a bare make would drop.
+      { CFLAGS="-O2 -fPIE -fstack-protector-strong -D_FORTIFY_SOURCE=2" LDFLAGS="-pie -Wl,-z,relro,-z,now" \
+          ./autogen.sh --disable-man --disable-selinux --disable-bash-completion &&
+          make -j"$(nproc)"; } > "$work/build.log" 2>&1 ||
+        { tail -n 20 "$work/build.log"; fail "the bubblewrap build failed"; }
+      install -m 0755 bwrap "$dest" || fail "cannot install the patched bwrap to $dest"
+      cd / && rm -rf "$work"
+      $u bwrap --unshare-net --ro-bind / / true || fail "the patched bwrap still does not start with --unshare-net"
+      echo "bwrap gVisor patch: installed $(bwrap --version) with the loopback patch at $dest in $(( $(date +%s) - started ))s"
+    ) || exit 1
+
+  # Fail closed. GitLab's own sandbox pre-check hides stderr and, unless the
+  # top-level group requires the sandbox, falls back to running the flow
+  # unsandboxed. This check uses the same SRT settings shape and the same
+  # unshare probe, shows the error, and stops the session unless the sandbox
+  # both starts and enforces its network and filesystem policy.
+  - |
+    (
+      fail() { echo "ERROR (sandbox check): $*" >&2; exit 1; }
+      cfg=/tmp/duo-sandbox-check.json
+      printf '%s' '{"network":{"allowedDomains":["gitlab.com","*.gitlab.com"],"deniedDomains":[],"allowAllUnixSockets":false},"filesystem":{"denyRead":["~/.ssh"],"allowWrite":["./","/tmp"],"denyWrite":["/var/tmp/.gitlab-sandbox"],"allowGitConfig":true}}' > "$cfg"
+      if unshare -m true 2>/dev/null; then u="unshare -m"; elif unshare -rm true 2>/dev/null; then u="unshare -rm"; else u=""; fi
+      if grep -q 'Failed RTM_NEWADDR and expected address is absent' "$(command -v bwrap)"; then patched=yes; else patched=no; fi
+      srt_version="$(node -p "require('$(npm root -g)/@anthropic-ai/sandbox-runtime/package.json').version" 2>/dev/null || echo unknown)"
+      echo "sandbox check: kernel=$(uname -r) bwrap=$(command -v bwrap) ($(bwrap --version), patched=${patched}) srt=${srt_version} unshare='${u}'"
+
+      # The sandbox starts. This is the call that fails on gVisor without the patch.
+      $u srt --settings "$cfg" true || fail "sandbox does not start"
+
+      # Network policy: an allowed domain works, a prohibited one is refused by
+      # the sandbox proxy (HTTP 403), and bypassing the proxy does not work.
+      $u srt --settings "$cfg" -c 'curl -sS --max-time 30 -o /dev/null https://gitlab.com/robots.txt' ||
+        fail "allowed domain gitlab.com is not reachable from the sandbox"
+      out="$($u srt --settings "$cfg" -c 'curl -sS --max-time 30 -o /dev/null https://example.com' 2>&1)" &&
+        fail "prohibited domain example.com is reachable from the sandbox"
+      echo "$out" | grep -q 403 || fail "example.com failed, but not with a 403 from the sandbox proxy: $out"
+      $u srt --settings "$cfg" -c 'curl -sS --noproxy "*" --max-time 8 -o /dev/null http://1.1.1.1' 2>/dev/null &&
+        fail "the sandbox proxy can be bypassed"
+
+      # Filesystem policy: /tmp is writable, /etc is not.
+      $u srt --settings "$cfg" -c 'echo x > /tmp/duo-sandbox-check' || fail "cannot write to /tmp in the sandbox"
+      $u srt --settings "$cfg" -c 'echo x > /etc/duo-sandbox-check' 2>/dev/null &&
+        fail "can write to /etc in the sandbox"
+
+      rm -f "$cfg" /tmp/duo-sandbox-check
+      echo "sandbox check: sandbox starts and enforces network and filesystem policy"
+    ) || exit 1
+
+  # Ruby gems — install to vendor/bundle so the path is covered by the
+  # existing /vendor/bundle/* entry in .gitignore, preventing gem stubs
+  # from being staged by git add -A.
+  - bundle config set --local path vendor/bundle
+  - bundle config set --local frozen true
+  # Override BUNDLE_WITHOUT from .gitlab-ci.yml (which excludes the
+  # :development group). lefthook lives in :development and is required
+  # for the pre-push hooks installed below, so we must include it.
+  - bundle config unset --local without
+  - bundle install --jobs 4 --retry 3
+
+  # Node deps — --mode=skip-build avoids arbitrary postinstall network calls.
+  # Branches from before the Yarn 4 migration still have a Yarn 1 lockfile, which
+  # the image's Yarn 4 can't install or run scripts in. Make Yarn 1 the global
+  # yarn there, so lefthook hooks and the agent's yarn commands use it too.
+  - |
+    if grep -q '^# yarn lockfile v1' yarn.lock; then
+      npm install -g --force yarn@1.22.22
+      yarn install --frozen-lockfile --ignore-scripts
+    else
+      yarn install --immutable --mode=skip-build
+    fi
+
+  # Lint tooling for lefthook hooks (markdownlint, vale, lychee, gitleaks, rumdl).
+  # These are managed by .tool-versions, not bundle/yarn, so install them via
+  # mise. setup_script runs outside the SRT sandbox, so these downloads are
+  # not subject to network_policy.
+  - export MISE_DATA_DIR="$CI_PROJECT_DIR/.cache/mise/data"
+  - export MISE_CACHE_DIR="$CI_PROJECT_DIR/.cache/mise/cache"
+  # Ignore the repo's mise.toml (its ruby plugin is unneeded — the image
+  # already ships Ruby — and it requires interactive trust). Tool versions
+  # still come from .tool-versions, which we trust non-interactively.
+  - export MISE_IGNORED_CONFIG_PATHS="$CI_PROJECT_DIR/mise.toml"
+  - export MISE_TRUSTED_CONFIG_PATHS="$CI_PROJECT_DIR"
+  # Pin the mise version (the install script still auto-detects arch and
+  # checksum-verifies the downloaded binary).
+  - curl -sSL https://mise.run | MISE_VERSION=v2026.6.1 sh
+  - export PATH="$HOME/.local/bin:$MISE_DATA_DIR/shims:$PATH"
+  # Versions are pinned in .tool-versions.
+  - mise install markdownlint-cli2 vale lychee gitleaks rumdl
+  - eval "$(mise env)"
+
+  # yamllint (pre-push hook) is a pip package; ~/.local/bin is on PATH above.
+  - pip install --user --quiet yamllint==1.37.1
+
+  # The gitleaks hook compares config/gitleaks-local.toml against
+  # config/gitleaks.toml; regenerate it to keep them in sync.
+  - scripts/generate-gitleaks-local-config.sh
+
+  # Gitignored Rails configs — a fresh checkout lacks them, so rspec and
+  # Rails-booting lefthook hooks (e.g. openapi_docs) fail.
+  #
+  # decomposed-sec is the template CI uses for normal rspec jobs (DECOMPOSED_DB
+  # and SEC_DECOMPOSED_DB both default to "true"), so specs behave here the way
+  # they do in CI: separate main, ci and sec databases. The rest of
+  # setup_database_yml is intentionally not mirrored — geo/embedding stay so
+  # rspec-ee works, and the host/username rewrites exist only for CI's docker
+  # service and permission testing, while PostgreSQL here is local as postgres.
+  - cp config/database.yml.decomposed-sec-postgresql config/database.yml
+  # As in scripts/prepare_build.sh: the image ships git under /usr/local/bin.
+  - cp config/gitlab.yml.example config/gitlab.yml
+  - "sed -i 's|bin_path: /usr/bin/git|bin_path: /usr/local/bin/git|' config/gitlab.yml"
+  # The cells-routes and js-routes hooks boot Rails with GITLAB_CONFIG=config/gitlab.yml.example,
+  # which keeps bin_path: /usr/bin/git, and Gitlab.revision runs it during boot.
+  - "[ -e /usr/bin/git ] || ln -s /usr/local/bin/git /usr/bin/git"
+
+  # PostgreSQL and Redis for backend specs — the image ships only the PG
+  # client and the sandbox proxy blocks apt mid-session. Soft-fail so non-DB
+  # sessions stay unaffected; PG trust auth mirrors CI (POSTGRES_HOST_AUTH_METHOD: trust).
+  - |
+    apt-get install -y -qq postgresql-17 redis-server &&
+      sed -i -E 's/^(host[[:space:]]+all[[:space:]]+all[[:space:]]+(127\.0\.0\.1\/32|::1\/128)[[:space:]]+)[^[:space:]]+$/\1trust/' /etc/postgresql/17/main/pg_hba.conf &&
+      # The package postinst may already have started the cluster, in which
+      # case start exits non-zero; restart also picks up the edited pg_hba.conf.
+      { pg_ctlcluster 17 main start || pg_ctlcluster 17 main restart; } &&
+      psql -h localhost -U postgres -d postgres -c 'SELECT 1' &&
+      redis-server --daemonize yes &&
+      # daemonize() forks before the listener is bound, so wait for readiness
+      # instead of racing the first ping.
+      { for _ in 1 2 3 4 5; do redis-cli ping >/dev/null 2>&1 && break; sleep 1; done; redis-cli ping; } ||
+      echo "WARNING: PostgreSQL/Redis setup failed; backend specs cannot run in this session"
+
+  - bundle exec lefthook install
+
+cache:
+  key:
+    files:
+      - Gemfile.lock
+      - yarn.lock
+      - .tool-versions
+  paths:
+    - vendor/bundle
+    - node_modules
+    - .cache/mise
+
+network_policy:
+  # Deny-by-default. The recommended allowlist exposes ~100+ domains —
+  # too broad for a repo with full source access. See !233094 note 3285344526.
+  include_recommended_allowed: false
+  allow_all_unix_sockets: false
+  allowed_domains:
+    - rubygems.org
+    - registry.npmjs.org
+    - registry.yarnpkg.com
+  denied_domains: []

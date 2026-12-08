@@ -1,0 +1,10 @@
+---
+name: partition_manager_sync_partitions_pm
+description: Sync and drop dynamic postgres partitions on the pm database
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639685
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273660
+rollout_issue_url:
+milestone: '19.7'
+group: group::security foundations
+type: ops
+default_enabled: true

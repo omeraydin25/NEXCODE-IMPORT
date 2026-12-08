@@ -1,0 +1,10 @@
+---
+migration_job_name: DeleteOrphanedPrivateSavedViews
+description: Deletes private saved views whose author was deleted, either reassigned
+  to a ghost user or with no author, and their subscriptions.
+feature_category: planning_views
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277673
+milestone: '19.7'
+queued_migration_version: 20261203230934
+finalized_by: # version of the migration that finalized this BBM
+gitlab_schema: gitlab_main_org

@@ -1,0 +1,47 @@
+# @feature_category: compliance_management
+#import "ee/agent_artifacts/graphql/fragments/ai_governance_session_usage.fragment.graphql"
+query getAiGovernanceSessions(
+  $groupFullPath: ID!
+  $first: Int
+  $agentClass: AiGovernanceAgentClass
+  $sessionStartedAfter: Time
+  $withDetails: Boolean = false
+  $includeUsage: Boolean = false
+) {
+  group(fullPath: $groupFullPath) {
+    id
+    aiGovernanceSessions(
+      first: $first
+      agentClass: $agentClass
+      sessionStartedAfter: $sessionStartedAfter
+    ) {
+      nodes {
+        id
+        sessionId
+        flowType
+        source
+        agentType
+        sessionStartedAt
+        auditEventsCount
+        usage @include(if: $includeUsage) @gl_introduced(version: "19.7.0") {
+          ...AiGovernanceSessionUsageFields
+        }
+        webPath @include(if: $withDetails)
+        downloadPath @include(if: $withDetails)
+        project @include(if: $withDetails) {
+          id
+          name
+          webPath
+          fullPath
+        }
+        triggeredBy @include(if: $withDetails) {
+          id
+          name
+          username
+          avatarUrl
+          webPath
+        }
+      }
+    }
+  }
+}

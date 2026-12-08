@@ -1,0 +1,8 @@
+<%= _('Hi %{username}!') % { username: sanitize_name(@user.name) } %>
+
+<% days = (@deletion_due_in_days / 1.day).to_i %>
+<%= n_('Your project %{project_name} has been marked for deletion and will be removed in %{count} day.', 'Your project %{project_name} has been marked for deletion and will be removed in %{count} days.', days) % { project_name: @project.full_name, count: days } %>
+
+<%= _('View your project: %{project_url}') % { project_url: project_url(@project) } %>
+
+<%= _('If this was a mistake, you can retain the project before %{deletion_date}: %{retention_url}') % { retention_url: inactive_dashboard_projects_url, deletion_date: @deletion_date } %>

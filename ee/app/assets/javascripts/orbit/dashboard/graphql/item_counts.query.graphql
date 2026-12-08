@@ -1,0 +1,21 @@
+# @feature_category: knowledge_graph
+query getOrbitItemCounts($first: Int = 50) {
+  orbit {
+    memberGroups(enabled: true, first: $first) {
+      nodes {
+        id
+        orbit {
+          itemCounts {
+            domains {
+              name
+              entities {
+                name
+                count
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

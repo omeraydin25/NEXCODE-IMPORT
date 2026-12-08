@@ -1,0 +1,9 @@
+# @feature_category: pipeline_composition
+query getRunnerTags {
+  runners {
+    nodes {
+      id
+      tagList
+    }
+  }
+}

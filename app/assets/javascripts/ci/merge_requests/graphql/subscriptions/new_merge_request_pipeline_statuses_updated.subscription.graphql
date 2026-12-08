@@ -1,0 +1,8 @@
+# @feature_category: continuous_integration
+#import "~/ci/common/graphql/fragments/pipeline_list_item_base.fragment.graphql"
+
+subscription newMergeRequestPipelineStatusesUpdated($projectFullPath: ID!, $sha: String!) {
+  ciPipelineStatusesUpdated(projectFullPath: $projectFullPath, sha: $sha) {
+    ...PipelineListItemBase
+  }
+}

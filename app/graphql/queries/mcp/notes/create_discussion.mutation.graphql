@@ -1,0 +1,23 @@
+# @feature_category: mcp_server
+mutation createDiscussion($input: CreateDiscussionInput!) {
+  createDiscussion(input: $input) {
+    note {
+      id
+      body
+      internal
+      resolvable
+      createdAt
+      updatedAt
+      url
+      author {
+        id
+        name
+        username
+      }
+      discussion {
+        id
+      }
+    }
+    errors
+  }
+}

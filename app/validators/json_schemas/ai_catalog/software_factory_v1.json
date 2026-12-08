@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Software Factory schema 2 configuration",
+  "description": "A schema 2 .gitlab-dap-factory.yml as Gitlab::Ai::DapFactory::ProjectConfiguration::V2::Serializer.dump stores it, with the file as published in yaml_definition. The rules across fields are checked by the parser.",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "stages",
+    "system",
+    "yaml_definition"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 2
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "visibility": {
+      "type": "string"
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triage": {
+          "$ref": "#/definitions/status"
+        },
+        "plan": {
+          "$ref": "#/definitions/status"
+        },
+        "build": {
+          "$ref": "#/definitions/status"
+        },
+        "verify": {
+          "$ref": "#/definitions/status"
+        },
+        "review": {
+          "$ref": "#/definitions/status"
+        },
+        "ship": {
+          "$ref": "#/definitions/status"
+        },
+        "plan_approved": {
+          "$ref": "#/definitions/status"
+        }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triage": {
+          "$ref": "#/definitions/stage"
+        },
+        "plan": {
+          "$ref": "#/definitions/stage"
+        },
+        "build": {
+          "$ref": "#/definitions/stage"
+        },
+        "verify": {
+          "$ref": "#/definitions/stage"
+        },
+        "review": {
+          "$ref": "#/definitions/review_stage"
+        },
+        "ship": {
+          "$ref": "#/definitions/stage"
+        }
+      }
+    },
+    "system": {
+      "description": "Values the system adds at Publish, not written in the file.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definition_version"
+      ],
+      "properties": {
+        "definition_version": {
+          "description": "The version of the Software Factory definition the file was checked against.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "yaml_definition": {
+      "type": "string",
+      "description": "The configuration file as published."
+    }
+  },
+  "definitions": {
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "flow": {
+      "description": "The ID of a flow in the AI Catalog, or the reference of a foundational flow.",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "string",
+          "pattern": "\\A[a-z0-9_]+/(v[0-9]+|experimental)\\z"
+        }
+      ]
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "manual",
+        "checkpoint",
+        "mark_merge_requests_ready"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "manual": {
+          "type": "boolean"
+        },
+        "checkpoint": {
+          "type": "boolean"
+        },
+        "mark_merge_requests_ready": {
+          "type": "boolean"
+        },
+        "flow": {
+          "$ref": "#/definitions/flow"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "review_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "manual",
+        "checkpoint",
+        "mark_merge_requests_ready"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "manual": {
+          "type": "boolean"
+        },
+        "checkpoint": {
+          "type": "boolean"
+        },
+        "mark_merge_requests_ready": {
+          "type": "boolean"
+        },
+        "flow": {
+          "$ref": "#/definitions/flow"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_fix_runs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    }
+  }
+}

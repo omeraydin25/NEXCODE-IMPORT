@@ -1,0 +1,106 @@
+#import "../fragments/branch_rules.fragment.graphql"
+
+query getBranchRulesDetailsEE($projectPath: ID!, $buildMissing: Boolean = false) {
+  project(fullPath: $projectPath) {
+    id
+    group {
+      id
+    }
+    branchRules(buildMissing: $buildMissing) {
+      nodes {
+        name
+        id
+        isGroupLevel
+        branchProtection {
+          isGroupLevel
+          allowForcePush
+          codeOwnerApprovalRequired
+          mergeAccessLevels {
+            edges {
+              node {
+                accessLevel
+                accessLevelDescription
+                memberRole {
+                  id
+                  name
+                }
+                group {
+                  id
+                  name
+                  avatarUrl
+                  webPath @gl_introduced(version: "19.7.0")
+                }
+                user {
+                  id
+                  name
+                  username
+                  avatarUrl
+                  webPath
+                }
+              }
+            }
+          }
+          modificationBlockedByPolicy
+          protectedFromPushBySecurityPolicy
+          warnModificationBlockedByPolicy
+          warnProtectedFromPushBySecurityPolicy
+          pushAccessLevels {
+            edges {
+              node {
+                accessLevel
+                accessLevelDescription
+                memberRole {
+                  id
+                  name
+                }
+                group {
+                  id
+                  name
+                  avatarUrl
+                  webPath @gl_introduced(version: "19.7.0")
+                }
+                user {
+                  id
+                  name
+                  avatarUrl
+                  webPath
+                  username
+                }
+                deployKey {
+                  id
+                  title
+                  user {
+                    name
+                  }
+                }
+              }
+            }
+          }
+        }
+        approvalRules {
+          nodes {
+            id
+            name
+            type
+            approvalsRequired
+            eligibleApprovers {
+              nodes {
+                id
+                name
+                username
+                webUrl
+                avatarUrl
+              }
+            }
+          }
+        }
+        externalStatusChecks {
+          nodes {
+            ...ExternalStatusCheckFragment
+          }
+        }
+        matchingBranchesCount
+      }
+    }
+  }
+}

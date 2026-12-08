@@ -1,0 +1,4 @@
+# @feature_category: pipeline_composition
+mutation updateAppStatus($appStatus: String) {
+  updateAppStatus(appStatus: $appStatus) @client
+}

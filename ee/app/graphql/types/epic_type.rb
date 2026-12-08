@@ -1,0 +1,304 @@
+# frozen_string_literal: true
+
+module Types
+  class EpicType < BaseObject
+    graphql_name 'Epic'
+    description 'Represents an epic'
+
+    connection_type_class Types::CountableConnectionType
+
+    include ::Gitlab::Graphql::Aggregations::Epics::Constants
+
+    accepts ::Epic
+    authorize :read_epic
+
+    authorize_granular_token permissions: :read_epic, boundary: :group, boundary_type: :group
+
+    expose_permissions Types::PermissionTypes::Epic
+
+    present_using EpicPresenter
+
+    implements Types::Notes::NoteableInterface
+    implements Types::CurrentUserTodos
+    implements Types::EventableType
+    implements Types::TodoableInterface
+
+    field :confidential, GraphQL::Types::Boolean,
+      null: true, description: 'Indicates if the epic is confidential.'
+
+    field :description, GraphQL::Types::String,
+      null: true, description: 'Description of the epic.'
+
+    field :id, GraphQL::Types::ID, null: false, description: 'ID of the epic.'
+
+    field :work_item_id, ::Types::GlobalIDType[::WorkItem], null: false, description: 'ID of the corresponding work item for a legacy epic.'
+
+    field :iid, GraphQL::Types::String, null: false, description: 'Internal ID of the epic.'
+
+    field :state, EpicStateEnum, null: false, description: 'State of the epic.'
+
+    field :title, GraphQL::Types::String, null: true, description: 'Title of the epic.'
+
+    field :author, Types::UserType, null: false, description: 'Author of the epic.'
+
+    field :group, 'Types::GroupType', null: false, description: 'Group to which the epic belongs.'
+
+    field :parent, Types::EpicType, null: true, description: 'Parent epic of the epic.'
+
+    field :start_date, Types::TimeType, null: true, description: 'Start date of the epic.'
+
+    field :start_date_fixed, Types::TimeType,
+      null: true, description: 'Fixed start date of the epic.'
+
+    field :start_date_from_inherited_source, Types::TimeType,
+      null: true, description: 'Inherited start date of the epic from child epics or milestones.'
+
+    field :start_date_from_milestones, Types::TimeType,
+      null: true, description: 'Inherited start date of the epic from milestones.'
+
+    field :start_date_is_fixed, GraphQL::Types::Boolean,
+      null: true, method: :start_date_is_fixed?, description: 'Indicates if the start date has been manually set.'
+
+    field :due_date, Types::TimeType, null: true, description: 'Due date of the epic.'
+
+    field :due_date_fixed, Types::TimeType,
+      null: true, description: 'Fixed due date of the epic.'
+
+    field :due_date_from_inherited_source, Types::TimeType,
+      null: true, description: 'Inherited due date of the epic from child epics or milestones.'
+
+    field :due_date_from_milestones, Types::TimeType,
+      null: true, description: 'Inherited due date of the epic from milestones.'
+
+    field :due_date_is_fixed, GraphQL::Types::Boolean,
+      null: true, method: :due_date_is_fixed?, description: 'Indicates if the due date has been manually set.'
+
+    field :downvotes, GraphQL::Types::Int,
+      null: false, description: 'Number of downvotes the epic has received.'
+
+    field :upvotes, GraphQL::Types::Int,
+      null: false, description: 'Number of upvotes the epic has received.'
+
+    field :user_discussions_count, GraphQL::Types::Int,
+      null: false, resolver: Resolvers::UserDiscussionsCountResolver,
+      description: 'Number of user discussions in the epic.'
+
+    field :user_notes_count, GraphQL::Types::Int,
+      null: false, resolver: Resolvers::UserNotesCountResolver,
+      description: 'Number of user notes of the epic.'
+
+    field :closed_at, Types::TimeType,
+      null: true, description: 'Timestamp of when the epic was closed.'
+
+    field :created_at, Types::TimeType,
+      null: true, description: 'Timestamp of when the epic was created.'
+
+    field :updated_at, Types::TimeType,
+      null: true, description: 'Timestamp of when the epic was updated.'
+
+    field :children, ::Types::EpicType.connection_type,
+      null: true,
+      resolver: ::Resolvers::Epics::ChildrenResolver,
+      description: 'Children (sub-epics) of the epic.'
+
+    field :labels, Types::LabelType.connection_type,
+      null: true, description: 'Labels assigned to the epic.',
+      resolver: Resolvers::BulkLabelsResolver
+
+    field :has_children, GraphQL::Types::Boolean,
+      null: false, description: 'Indicates if the epic has children.'
+
+    field :has_children_within_timeframe, GraphQL::Types::Boolean,
+      null: false, description: 'Indicates if the epic has children in the specified timeframe.'
+
+    field :has_issues, GraphQL::Types::Boolean,
+      null: false, description: 'Indicates if the epic has direct issues.'
+
+    field :has_parent, GraphQL::Types::Boolean,
+      null: false, method: :has_parent?, description: 'Indicates if the epic has a parent epic.'
+
+    field :web_path, GraphQL::Types::String,
+      null: false, method: :group_epic_path, description: 'Web path of the epic.'
+
+    field :web_url, GraphQL::Types::String,
+      null: false, method: :group_epic_url, description: 'Web URL of the epic.'
+
+    field :relation_path, GraphQL::Types::String,
+      null: true,
+      description: 'URI path of the epic-issue relationship.'
+
+    field :relative_position, GraphQL::Types::Int,
+      null: true, description: 'Relative position of the epic in the epic tree.'
+
+    field :reference, GraphQL::Types::String,
+      null: false, method: :epic_reference,
+      description: 'Internal reference of the epic. Returned in shortened format by default.' do
+        argument :full, GraphQL::Types::Boolean,
+          required: false, default_value: false,
+          description: 'Indicates if the reference should be returned in full.'
+      end
+
+    field :participants, Types::UserType.connection_type,
+      null: true, complexity: 5, resolver: Resolvers::Users::ParticipantsResolver,
+      description: "List of participants for the epic. #{::Gitlab::Graphql::Limit::ParticipantFieldsRateLimit::DESCRIPTION}",
+      extensions: [::Gitlab::Graphql::Limit::ParticipantFieldsRateLimit]
+
+    field :subscribed, GraphQL::Types::Boolean,
+      method: :subscribed?, null: false, complexity: 5,
+      description: "Indicates the currently logged in user is subscribed to the epic. #{::Gitlab::Graphql::Limit::ParticipantFieldsRateLimit::DESCRIPTION}",
+      extensions: [::Gitlab::Graphql::Limit::ParticipantFieldsRateLimit]
+
+    field :issues, Types::EpicIssueType.connection_type,
+      null: true, complexity: 5, resolver: Resolvers::EpicIssuesResolver,
+      description: 'A list of issues associated with the epic.'
+
+    field :descendant_counts, Types::EpicDescendantCountType,
+      null: true, description: 'Number of open and closed descendant epics and issues.'
+
+    field :descendant_weight_sum, Types::EpicDescendantWeightSumType,
+      null: true,
+      description: 'Total weight of open and closed issues in the epic and its descendants.'
+
+    field :health_status, Types::EpicHealthStatusType,
+      null: true, complexity: 10, description: 'Current health status of the epic.'
+
+    field :award_emoji, Types::AwardEmojis::AwardEmojiType.connection_type,
+      null: true,
+      description: 'List of emoji reactions associated with the epic.'
+
+    field :ancestors, Types::EpicType.connection_type,
+      null: true, complexity: 5, resolver: ::Resolvers::EpicAncestorsResolver,
+      description: 'Ancestors (parents) of the epic.'
+
+    field :color, GraphQL::Types::String,
+      null: true,
+      description: 'Color of the epic.'
+
+    field :text_color, GraphQL::Types::String,
+      null: true,
+      description: 'Text color generated for the epic.'
+
+    field :blocked, GraphQL::Types::Boolean,
+      null: true, description: 'Indicates the epic is blocked.'
+
+    field :blocking_count, GraphQL::Types::Int,
+      null: true, complexity: 5,
+      description: 'Count of epics that the epic is blocking.'
+
+    field :blocked_by_count, GraphQL::Types::Int,
+      null: true, description: 'Count of epics blocking the epic.'
+
+    field :blocked_by_epics, ::Types::EpicType.connection_type,
+      null: true, complexity: 5, description: 'Epics blocking the epic.'
+
+    field :linked_work_items, ::Types::WorkItems::LinkedItemType.connection_type,
+      null: true, complexity: 5, resolver: Resolvers::WorkItems::LinkedItemsResolver,
+      description: 'Work items linked to the epic.', extras: [:lookahead]
+
+    field :default_project_for_issue_creation, Types::ProjectType,
+      null: true, resolver: ::Resolvers::Epics::DefaultProjectForIssueCreationResolver,
+      description: 'Default Project for issue creation. Based on the project the user created the last issue in.'
+
+    markdown_field :title_html, null: true, description: "HTML rendering of `title`"
+    markdown_field :description_html, null: true
+
+    def has_children?
+      Gitlab::Graphql::Aggregations::Epics::LazyEpicAggregate.new(context, object.id, COUNT) do |node, _aggregate_object|
+        node.children.any?
+      end
+    end
+
+    def has_issues?
+      Gitlab::Graphql::Aggregations::Epics::LazyEpicAggregate.new(context, object.id, COUNT) do |node, _aggregate_object|
+        node.has_issues?
+      end
+    end
+
+    def has_children_within_timeframe?
+      Gitlab::Graphql::Aggregations::Epics::LazyEpicAggregate.new(context, object.id, COUNT) do |node, _aggregate_object|
+        node.has_children_within_timeframe?
+      end
+    end
+
+    alias_method :has_children, :has_children?
+    alias_method :has_issues, :has_issues?
+    alias_method :has_children_within_timeframe, :has_children_within_timeframe?
+
+    def author
+      Gitlab::Graphql::Loaders::BatchModelLoader.new(User, object.author_id).find
+    end
+
+    def descendant_counts
+      Gitlab::Graphql::Aggregations::Epics::LazyEpicAggregate.new(context, object.id, COUNT, epic: object)
+    end
+
+    def descendant_weight_sum
+      Gitlab::Graphql::Aggregations::Epics::LazyEpicAggregate.new(context, object.id, WEIGHT_SUM, epic: object)
+    end
+
+    def health_status
+      ::Gitlab::Graphql::Aggregations::Epics::LazyEpicAggregate.new(context, object.id, HEALTH_STATUS_SUM)
+    end
+
+    def blocked
+      ::Gitlab::Graphql::Aggregations::Epics::LazyLinksAggregate.new(context, object.id) do |count|
+        (count || 0) > 0
+      end
+    end
+
+    def blocked_by_count
+      ::Gitlab::Graphql::Aggregations::Epics::LazyLinksAggregate.new(context, object.id) do |count|
+        count || 0
+      end
+    end
+
+    def blocking_count
+      ::Gitlab::Graphql::Aggregations::Epics::LazyLinksAggregate.new(context, object.id, link_type: :blocking) do |count|
+        count || 0
+      end
+    end
+
+    def blocked_by_epics
+      object.blocked_by_epics_for(current_user)
+    end
+
+    # preloading target for events
+    def events
+      object.events.with_target
+    end
+
+    def relation_path
+      return unless object.parent
+
+      # The URL pointed to an internal controller endpoint.
+      # We no longer have the EpicLinksController or routes, so we need to build the URL statically
+      # to not break the REST API.
+      "#{::Gitlab::Routing.url_helpers.group_epic_path(object.parent.group, object.parent.iid)}/links/#{object.id}"
+    end
+
+    def work_item_id
+      object.work_item.to_gid
+    end
+
+    def award_emoji
+      BatchLoaders::AwardEmojiVotesBatchLoader.load_award_emoji(object.work_item, awardable_class: 'Issue')
+    end
+
+    def downvotes
+      return 0 unless object.work_item
+
+      BatchLoaders::AwardEmojiVotesBatchLoader
+        .load_downvotes(object.work_item, awardable_class: 'Issue')
+    end
+
+    def upvotes
+      return 0 unless object.work_item
+
+      BatchLoaders::AwardEmojiVotesBatchLoader
+        .load_upvotes(object.work_item, awardable_class: 'Issue')
+    end
+  end
+end
+
+# JH required
+::Types::EpicType.prepend_mod

@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "The areas the risk_assessment flow assesses: the areas from the criteria files that the merge request changes.",
+  "type": "object",
+  "properties": {
+    "areas": {
+      "type": "array",
+      "description": "Area definitions in the format of the criteria file. The agent gives one risk level for each area, in the same order.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the area"
+          },
+          "fileFilters": {
+            "type": "array",
+            "description": "Glob patterns of the files in the area. A pattern that starts with ! excludes files.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "minimumLevel": {
+            "type": "string",
+            "description": "Lowest risk level the area can have",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "criteria": {
+            "type": "string",
+            "description": "How to assess changes in the area"
+          }
+        },
+        "required": [
+          "name",
+          "fileFilters",
+          "criteria"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "areas"
+  ],
+  "additionalProperties": false
+}

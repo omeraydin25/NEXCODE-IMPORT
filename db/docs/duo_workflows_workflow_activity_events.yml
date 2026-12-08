@@ -1,0 +1,14 @@
+---
+table_name: duo_workflows_workflow_activity_events
+classes:
+- Ai::DuoWorkflows::WorkflowActivityEvent
+feature_categories:
+- duo_agent_platform
+description: Join table linking Duo Workflow runs to the activity events (Event) they caused.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277588
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  project_id: projects
+  namespace_id: namespaces
+table_size: small

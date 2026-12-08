@@ -1,0 +1,37 @@
+# @feature_category: duo_agent_platform
+query getDapFactoryStatuses($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    name
+    fullPath
+    userPermissions {
+      adminWorkItemLifecycle
+    }
+    lifecycles {
+      nodes {
+        id
+        name
+        defaultOpenStatus {
+          id
+        }
+        defaultClosedStatus {
+          id
+        }
+        defaultDuplicateStatus {
+          id
+        }
+        workItemTypes {
+          id
+          name
+        }
+        statuses {
+          id
+          name
+          color
+          description
+          category
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# @feature_category: duo_agent_platform
+
+query sessionsDrawerAttentionCount(
+  $first: Int
+  $excludeSourceTypes: [DuoWorkflowSourceType!]
+  $updatedAfter: ISO8601DateTime
+) {
+  duoWorkflowWorkflows(
+    first: $first
+    statusGroup: AWAITING_INPUT
+    type: "non_foundational_chat_agents"
+    sort: UPDATED_DESC
+    excludeSourceTypes: $excludeSourceTypes
+    updatedAfter: $updatedAfter
+  ) {
+    nodes {
+      id
+    }
+    pageInfo {
+      hasNextPage
+    }
+  }
+}

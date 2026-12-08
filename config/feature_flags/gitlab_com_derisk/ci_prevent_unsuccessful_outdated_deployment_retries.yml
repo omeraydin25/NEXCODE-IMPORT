@@ -1,0 +1,10 @@
+---
+name: ci_prevent_unsuccessful_outdated_deployment_retries
+description: Prevent retrying unsuccessful outdated deployment jobs
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641358
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273140
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641752
+milestone: '19.7'
+group: group::environments
+type: gitlab_com_derisk
+default_enabled: false

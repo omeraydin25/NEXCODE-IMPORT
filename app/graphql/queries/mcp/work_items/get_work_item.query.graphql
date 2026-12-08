@@ -1,0 +1,176 @@
+# @feature_category: mcp_server
+#import "./work_item_edition_features.fragment.graphql"
+
+query getWorkItem(
+  $id: WorkItemID!
+  $includeNotes: Boolean = false
+  $includeDiscussions: Boolean = false
+  $includeRelatedMergeRequests: Boolean = false
+  $relatedMergeRequestsFirst: Int
+  $relatedMergeRequestsAfter: String
+  $notesFirst: Int
+  $notesAfter: String
+  $notesLast: Int
+  $notesBefore: String
+  $discussionsFirst: Int
+  $discussionsAfter: String
+  $discussionsFilter: NotesFilterType
+) {
+  workItem(id: $id) {
+    id
+    iid
+    title
+    description
+    state
+    confidential
+    createdAt
+    updatedAt
+    closedAt
+    webUrl
+    reference(full: true)
+    author {
+      id
+      name
+      username
+      webUrl
+    }
+    namespace {
+      id
+      fullPath
+    }
+    workItemType {
+      id
+      name
+    }
+    features {
+      # Keep `notes` first: note redaction calls Gitaly lazily, and the CallsGitaly check
+      # blames whichever field resolves next.
+      notes {
+        notes(first: $notesFirst, after: $notesAfter, last: $notesLast, before: $notesBefore)
+          @include(if: $includeNotes) {
+          pageInfo {
+            hasNextPage
+            hasPreviousPage
+            startCursor
+            endCursor
+          }
+          count
+          nodes {
+            id
+            body
+            internal
+            system
+            systemNoteIconName
+            createdAt
+            updatedAt
+            author {
+              id
+              name
+              username
+              webUrl
+            }
+            discussion {
+              id
+            }
+          }
+        }
+        discussions(first: $discussionsFirst, after: $discussionsAfter, filter: $discussionsFilter)
+          @include(if: $includeDiscussions) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+          nodes {
+            id
+            resolvable
+            resolved
+            notes {
+              nodes {
+                id
+                body
+                internal
+                system
+                systemNoteIconName
+                createdAt
+                updatedAt
+                author {
+                  id
+                  name
+                  username
+                  webUrl
+                }
+              }
+            }
+          }
+        }
+      }
+      ...WorkItemEditionFeatures
+      assignees {
+        assignees {
+          nodes {
+            id
+            name
+            username
+            webUrl
+          }
+        }
+      }
+      labels {
+        labels {
+          nodes {
+            id
+            title
+            color
+            description
+          }
+        }
+      }
+      milestone {
+        milestone {
+          id
+          title
+          dueDate
+          startDate
+        }
+      }
+      startAndDueDate {
+        dueDate
+        startDate
+      }
+      hierarchy {
+        hasChildren
+        hasParent
+        parent {
+          id
+          iid
+          title
+          webUrl
+        }
+      }
+      development {
+        relatedMergeRequests(first: $relatedMergeRequestsFirst, after: $relatedMergeRequestsAfter)
+          @include(if: $includeRelatedMergeRequests) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+          nodes {
+            id
+            iid
+            title
+            state
+            draft
+            webUrl
+            createdAt
+            mergedAt
+            author {
+              id
+              name
+              username
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+---
+key_path: settings.duo_core_features_enabled
+description: Tracks whether Duo Core (formerly Duo Nano) is enabled on a Self-Managed instance
+product_group: entitlements
+product_categories:
+- health_and_connectivity
+value_type: boolean
+status: active
+milestone: "18.0"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/188926
+time_frame: none
+data_source: system
+instrumentation_class: DuoCoreFeaturesEnabledMetric
+data_category: operational
+performance_indicator_type: []
+tiers:
+  - premium
+  - ultimate

@@ -1,0 +1,7 @@
+# @feature_category: design_management
+query activeDesignDiscussion {
+  activeDesignDiscussion @client {
+    id
+    source
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: gitway_repository_uuid_rate_limit
+description: Enforce the per-storage rate limit on PUT /internal/gitway/uuid_backfill instead of only logging it
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639933
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271981
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640849
+milestone: '19.6'
+group: group::gitaly
+type: gitlab_com_derisk
+default_enabled: false

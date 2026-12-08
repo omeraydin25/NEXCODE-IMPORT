@@ -1,0 +1,74 @@
+# @feature_category: duo_agent_platform
+#import "../fragments/flow.fragment.graphql"
+#import "../fragments/duo_message.fragment.graphql"
+
+query getAgentFlow(
+  $workflowId: AiDuoWorkflowsWorkflowID!
+  $messagesPageSize: Int!
+  $kinds: [DuoMessageKind!]
+  $search: String
+) {
+  duoWorkflowWorkflows(workflowId: $workflowId) {
+    edges {
+      node {
+        ...FlowFragment
+        triggerSource @gl_introduced(version: "19.6.0")
+        flowTrigger @gl_introduced(version: "19.6.0") {
+          id
+          description
+          project {
+            id
+            fullPath
+          }
+          group {
+            id
+            fullPath
+          }
+        }
+        agentName
+        userPermissions {
+          sendDuoWorkflowMessage @gl_introduced(version: "19.7.0")
+        }
+        restartedAs {
+          id
+          webPath
+        }
+        latestCheckpoint {
+          messages(
+            last: $messagesPageSize
+            kinds: $kinds
+            search: $search
+            includePendingRequests: true
+          ) @gl_introduced(version: "19.7.0") {
+            edges {
+              cursor
+              node {
+                ...AgentFlowDuoMessage
+              }
+            }
+            pageInfo {
+              hasPreviousPage
+            }
+          }
+          latestTodoDuoMessage @gl_introduced(version: "19.6.0") {
+            ...AgentFlowDuoMessage
+          }
+        }
+        summary
+        lastExecutorLogsUrl
+        allExecutorLogsUrls
+        createdAt
+        aiCatalogItem {
+          id
+          name
+          webPath
+        }
+        namespace @gl_introduced(version: "19.6.0") {
+          id
+          name
+          webPath
+        }
+      }
+    }
+  }
+}

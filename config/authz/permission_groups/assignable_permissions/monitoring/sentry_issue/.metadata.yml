@@ -1,0 +1,3 @@
+---
+name: Sentry Issue
+description: Grants the ability to <actions> errors from Sentry or GitLab integrated error tracking.

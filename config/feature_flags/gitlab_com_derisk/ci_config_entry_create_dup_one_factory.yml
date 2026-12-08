@@ -1,0 +1,11 @@
+---
+name: ci_config_entry_create_dup_one_factory
+description: Dup only the factory that Configurable#entry_create! uses, not every
+  factory of the entry class
+feature_issue_url:
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275960
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643554
+milestone: '19.7'
+group: group::pipeline authoring
+type: gitlab_com_derisk
+default_enabled: false

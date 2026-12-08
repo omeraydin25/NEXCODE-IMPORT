@@ -1,0 +1,43 @@
+query getAiNamespaceFeatureSettings($groupId: GroupID!) {
+  aiModelSelectionNamespaceSettings(groupId: $groupId) {
+    nodes {
+      feature
+      title
+      mainFeature
+      selectedModel {
+        ref
+        name
+        modelProvider
+      }
+      defaultModel {
+        ref
+        name
+        modelProvider
+        modelDescription
+        costIndicator
+        requiresPaidCredits @gl_introduced(version: "19.6.0")
+      }
+      selectableModels {
+        ref
+        name
+        modelProvider
+        modelDescription
+        costIndicator
+        requiresPaidCredits @gl_introduced(version: "19.6.0")
+      }
+      allowList {
+        enabled
+        models {
+          nodes {
+            ref
+            name
+            modelDescription
+            costIndicator
+            requiresPaidCredits @gl_introduced(version: "19.6.0")
+            allowed
+          }
+        }
+      }
+    }
+  }
+}

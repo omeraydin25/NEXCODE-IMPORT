@@ -1,0 +1,9 @@
+---
+name: read_observability
+description: Grants the ability to read the logs, metrics, and traces linked to issues
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_observability

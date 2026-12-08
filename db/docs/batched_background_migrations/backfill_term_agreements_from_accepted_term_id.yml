@@ -1,0 +1,9 @@
+---
+migration_job_name: BackfillTermAgreementsFromAcceptedTermId
+description: Creates an accepted term_agreements row for each user whose users.accepted_term_id is set but who has not accepted that term in term_agreements
+feature_category: system_access
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273466
+milestone: '19.7'
+queued_migration_version: 20261123065527
+finalized_by: # version of the migration that finalized this BBM
+gitlab_schema: gitlab_main_user

@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+module Types
+  # rubocop: disable Graphql/AuthorizeTypes
+  # This is a subclass of `IssueType` which has authorization
+  class EpicIssueType < IssueType
+    graphql_name 'EpicIssue'
+    description 'Relationship between an epic and an issue'
+
+    present_using EpicIssuePresenter
+
+    field :epic_issue_id, GraphQL::Types::ID,
+      null: false, description: 'ID of the epic-issue relation.'
+
+    field :relation_path, GraphQL::Types::String,
+      null: true, description: 'URI path of the epic-issue relation.'
+
+    field :id, GraphQL::Types::ID,
+      null: true, description: 'Global ID of the epic-issue relation.'
+
+    field :relative_position, GraphQL::Types::Int,
+      null: true, description: 'Relative position of the issue (used for positioning in epic tree and issue boards).'
+
+    def id
+      ::Gitlab::GlobalId.build(object, model_name: 'Issue', id: object.id)
+    end
+
+    def epic_issue_id
+      "gid://gitlab/EpicIssue/#{object.epic_issue_id}"
+    end
+
+    def relation_path
+      object.group_epic_issue_path(context[:current_user])
+    end
+
+    def relative_position
+      object.parent_link.relative_position
+    end
+  end
+  # rubocop: enable Graphql/AuthorizeTypes
+end

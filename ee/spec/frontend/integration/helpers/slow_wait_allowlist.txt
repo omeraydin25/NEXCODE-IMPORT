@@ -1,0 +1,5 @@
+# Specs whose slow waits only warn in jest-integration; a slow wait in any other changed spec fails the job.
+# Remove a spec in the MR that fixes it, and do not add new ones: https://gitlab.com/gitlab-org/gitlab/-/work_items/638186
+ee/spec/frontend/integration/work_items/details/children_spec.js
+ee/spec/frontend/integration/work_items/details/time_tracking_spec.js
+ee/spec/frontend/integration/work_items/list/pagination_spec.js

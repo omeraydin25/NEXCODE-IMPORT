@@ -1,0 +1,9 @@
+---
+name: delete_devops_adoption
+description: Grants the ability to disable DevOps adoption for a namespace.
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - delete_devops_adoption

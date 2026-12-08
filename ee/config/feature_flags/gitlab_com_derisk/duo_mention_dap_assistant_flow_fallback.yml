@@ -1,0 +1,11 @@
+---
+name: duo_mention_dap_assistant_flow_fallback
+description: Route GitLab Duo MR mentions without an assistant_flow or code review
+  intent to the assistant flow in Duo Agent Platform mode, instead of legacy Duo Chat
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639435
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270955
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640368
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

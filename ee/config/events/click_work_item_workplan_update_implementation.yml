@@ -1,0 +1,24 @@
+---
+description: >-
+  Click Update implementation in the implementation actions menu of a workplan,
+  including attempts where the flow request fails.
+internal_events: true
+status: active
+action: click_work_item_workplan_update_implementation
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  property:
+    description: 'Surface where Update implementation was clicked: inline_row.'
+  value:
+    description: Work item readiness score at the time of the click, from 0 to 100, when available.
+product_group: work_items
+product_categories:
+- team_planning
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277086
+tiers:
+- premium
+- ultimate

@@ -1,0 +1,17 @@
+---
+description: Tracks failures when revoking a Duo Workflow token
+internal_events: true
+action: failed_workflow_token_revocation
+classification: duo
+identifiers:
+- user
+product_group: agent_execution
+product_categories:
+- duo_agent_platform
+additional_properties:
+  reason:
+    description: The reason why the token revocation failed (e.g. invalid_token_ownership, insufficient_token_scope, failed_to_revoke)
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263985
+tiers:
+- ultimate

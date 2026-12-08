@@ -1,0 +1,6 @@
+fragment ImportNamespaceContinuousSync on Namespace {
+  id
+  licensedFeatureAvailability(feature: GITHUB_CONTINUOUS_SYNC) {
+    available
+  }
+}

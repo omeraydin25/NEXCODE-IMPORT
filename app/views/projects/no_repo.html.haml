@@ -1,0 +1,37 @@
+- page_title _('No repository')
+- @skip_current_level_breadcrumb = true
+- @force_show_panel_header = true
+- can_create_repository = can?(current_user, :create_repository, @project)
+- can_import_repository = can?(current_user, :admin_project, @project) # rubocop:disable Gitlab/Authz/PermissionCheck -- Mirrors authorize_admin_project! in Projects::ImportsController
+
+= render ::Layouts::DetailLayout.new do |c|
+  - c.with_heading_wrapper do
+    = render 'home_panel'
+
+  .gl-pt-5
+    .gl-border-t.gl-border-t-default
+      = render Pajamas::EmptyStateComponent.new(svg_path: 'illustrations/empty-state/empty-commit-md.svg',
+        title: _('No repository'),
+        header_level: 2,
+        primary_button_text: (_('Create empty repository') if can_create_repository),
+        primary_button_link: project_repository_path(@project),
+        primary_button_options: { data: { method: :post } },
+        secondary_button_text: (_('Import repository') if can_import_repository),
+        secondary_button_link: new_project_import_path(@project)) do |e|
+        - e.with_description do
+          = _('The repository for this project does not exist.')
+          %br
+          - if can_create_repository || can_import_repository
+            = _('This means you cannot push code until you create an empty repository or import an existing one.')
+          - else
+            = _('You do not have permission to create or import a repository.')
+
+  - if can?(current_user, :remove_project, @project)
+    - if @project.self_deletion_scheduled?
+      - delete_button_data = project_delete_immediately_button_data(@project)
+    - elsif !@project.scheduled_for_deletion_in_hierarchy_chain?
+      - delete_button_data = project_delete_delayed_button_data(@project).merge(button_text: _('Delete project'))
+
+    - if delete_button_data
+      .gl-mt-6.gl-flex.gl-justify-center
+        #js-project-delete-button{ data: delete_button_data.merge(trigger_delete_location: 'no_repository', button_category: 'tertiary') }

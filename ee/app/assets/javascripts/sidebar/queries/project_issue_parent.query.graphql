@@ -1,0 +1,15 @@
+query getParent($id: WorkItemID!) {
+  workItem(id: $id) {
+    id
+    features {
+      hierarchy {
+        type
+        parent {
+          id
+          title
+          webUrl
+        }
+      }
+    }
+  }
+}

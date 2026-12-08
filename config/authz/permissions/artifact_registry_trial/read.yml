@@ -1,0 +1,3 @@
+---
+name: read_artifact_registry_trial
+description: Grants the ability to read the Artifact Registry trial of an organization, including its credit balance

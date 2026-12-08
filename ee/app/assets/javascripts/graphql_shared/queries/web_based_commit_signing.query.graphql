@@ -1,0 +1,15 @@
+# @feature_category: repository_services
+query getWebBasedCommitSigning($fullPath: ID!, $isGroupLevel: Boolean = false) {
+  group(fullPath: $fullPath) @include(if: $isGroupLevel) {
+    id
+    webBasedCommitSigningEnabled
+  }
+  project(fullPath: $fullPath) @skip(if: $isGroupLevel) {
+    id
+    webBasedCommitSigningEnabled
+    group {
+      id
+      webBasedCommitSigningEnabled
+    }
+  }
+}

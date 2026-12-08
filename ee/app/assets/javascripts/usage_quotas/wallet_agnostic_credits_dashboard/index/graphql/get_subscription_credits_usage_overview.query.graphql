@@ -1,0 +1,77 @@
+# @feature_category: consumables_cost_management
+
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getSubscriptionCreditsUsageOverview(
+  $namespacePath: ID
+  $organizationId: OrganizationsOrganizationID
+  $startDate: ISO8601Date
+  $endDate: ISO8601Date
+  $usersListFirst: Int
+  $usersListLast: Int
+  $usersListAfter: String
+  $usersListBefore: String
+  $usersListSort: GitlabSubscriptionUsageUserSort
+  $flowTypes: [String!]
+) {
+  subscriptionUsage(
+    namespacePath: $namespacePath # SaaS subscription root group
+    organizationId: $organizationId
+    startDate: $startDate
+    endDate: $endDate
+    flowTypes: $flowTypes
+  ) {
+    enabled
+    isOutdatedClient
+
+    startDate
+    endDate
+
+    creditsUsed
+
+    dailyUsage {
+      creditsUsed
+      date
+    }
+
+    usersUsage {
+      totalActiveUsers
+
+      users(
+        first: $usersListFirst
+        last: $usersListLast
+        after: $usersListAfter
+        before: $usersListBefore
+        sort: $usersListSort
+      ) {
+        nodes {
+          id
+          name
+          username
+          avatarUrl
+          entityType
+          usage {
+            totalCreditsUsed
+            nonBillableCreditsUsed @gl_introduced(version: "19.6.0")
+          }
+          blockedStatus {
+            blocked
+          }
+        }
+        pageInfo {
+          ...PageInfo
+        }
+      }
+    }
+
+    products {
+      id
+      title
+      creditsUsed
+      flowTypes {
+        id
+        title
+      }
+    }
+  }
+}

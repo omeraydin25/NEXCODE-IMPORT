@@ -1,0 +1,15 @@
+---
+table_name: ai_catalog_item_consumer_variables
+classes:
+- Ai::Catalog::ItemConsumerVariable
+feature_categories:
+- runner_execution
+description: Environment variables a Maintainer sets on an AI catalog flow enabled
+  in a project or group, passed to that flow's CI workload
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277417
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  group_id: namespaces
+  project_id: projects
+table_size: small

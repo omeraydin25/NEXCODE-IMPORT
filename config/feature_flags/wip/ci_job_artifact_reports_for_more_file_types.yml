@@ -1,0 +1,10 @@
+---
+name: ci_job_artifact_reports_for_more_file_types
+description: Store a Ci::JobArtifactReport for the report file types in Ci::JobArtifact::ARTIFACT_REPORT_FILE_TYPES
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644464
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278768
+rollout_issue_url:
+milestone: '19.7'
+group: group::pipeline execution
+type: wip
+default_enabled: false

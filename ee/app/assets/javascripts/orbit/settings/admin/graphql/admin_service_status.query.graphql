@@ -1,0 +1,13 @@
+# @feature_category: knowledge_graph
+query getOrbitAdminServiceStatus {
+  orbit {
+    serviceStatus {
+      state
+      version
+      components {
+        name
+        state
+      }
+    }
+  }
+}

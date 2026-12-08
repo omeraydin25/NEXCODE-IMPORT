@@ -1,0 +1,4 @@
+export default {
+  SET_ACTIVE_TAB: 'SET_ACTIVE_TAB',
+  SET_MR_METADATA: 'SET_MR_METADATA',
+};

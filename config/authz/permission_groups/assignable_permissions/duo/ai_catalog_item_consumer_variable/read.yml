@@ -1,0 +1,10 @@
+---
+name: read_ai_catalog_item_consumer_variable
+description: Grants the ability to read AI catalog flow variables and the values of unmasked ones
+available_for:
+  - granular_access_token
+permissions:
+  - read_ai_catalog_item_consumer_variable
+boundaries:
+  - project
+  - group

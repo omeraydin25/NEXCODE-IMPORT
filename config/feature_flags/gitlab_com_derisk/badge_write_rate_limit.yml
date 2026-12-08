@@ -1,0 +1,9 @@
+---
+name: badge_write_rate_limit
+description: Enforce a per-user rate limit on creating, updating and deleting badges. While disabled, changes over the limit are only logged.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264652
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635780
+milestone: '19.7'
+type: gitlab_com_derisk
+group: group::organizations
+default_enabled: false

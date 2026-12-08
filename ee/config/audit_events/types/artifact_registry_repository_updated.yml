@@ -1,0 +1,10 @@
+---
+name: artifact_registry_repository_updated
+description: An Artifact Registry repository's visibility, description, settings, or upstream list is updated through the GitLab UI or GraphQL API
+introduced_by_issue: https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/718
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272332
+feature_category: artifact_registry
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Group, Instance]

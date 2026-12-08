@@ -1,0 +1,10 @@
+---
+name: repositories_token_exchange
+description: Let POST /token_exchange mint gitlab-repositories tokens for a user, alongside the project-actor repositories_token_exchange_project
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635932
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264836
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636230
+milestone: '19.7'
+group: group::gitaly
+type: gitlab_com_derisk
+default_enabled: false

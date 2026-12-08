@@ -1,0 +1,57 @@
+# @feature_category: consumables_cost_management
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getUserSubscriptionUsageEvents(
+  $namespacePath: ID
+  $username: String
+  $flowTypes: [String]
+  $first: Int
+  $last: Int
+  $after: String
+  $before: String
+  $startDate: ISO8601Date
+  $endDate: ISO8601Date
+) {
+  subscriptionUsage(namespacePath: $namespacePath, startDate: $startDate, endDate: $endDate) {
+    usersUsage {
+      users(username: $username) {
+        nodes {
+          id
+          events(
+            flowTypes: $flowTypes
+            first: $first
+            last: $last
+            after: $after
+            before: $before
+            includeNonBillable: true
+          ) @gl_introduced(version: "19.6.0") {
+            nodes {
+              timestamp
+              flowType
+              location {
+                __typename
+                ... on Project {
+                  id
+                  name
+                  webPath
+                }
+                ... on Group {
+                  id
+                  name
+                  webPath
+                }
+              }
+              creditsUsed
+              sessionLink
+              billable @gl_introduced(version: "19.6.0")
+              skipReason @gl_introduced(version: "19.6.0")
+            }
+            pageInfo {
+              ...PageInfo
+            }
+          }
+        }
+      }
+    }
+  }
+}

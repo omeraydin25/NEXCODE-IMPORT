@@ -1,0 +1,9 @@
+---
+name: rate_limit_rules_from_file
+description: Build the application rate limiters from the contract files' default_rules instead of the Ruby definitions.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274543
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642785
+milestone: '19.7'
+group: group::Networking & Incident Management
+type: gitlab_com_derisk
+default_enabled: false

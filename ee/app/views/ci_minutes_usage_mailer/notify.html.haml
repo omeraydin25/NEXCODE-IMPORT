@@ -1,0 +1,9 @@
+- namespace_url = @namespace.group_namespace? ? group_url(@namespace) : user_url(@namespace.owner)
+- namespace_link = link_to @namespace.name, namespace_url
+- buy_minutes_url = buy_additional_minutes_url(@namespace)
+
+%p
+  = safe_format(s_("Pipelines|The %{namespace_link} namespace has reached its shared runner compute minutes quota. For more details, see %{link_start}usage statistics%{link_end}."), tag_pair(link_to('', @usage_quotas_url), :link_start, :link_end), namespace_link: namespace_link)
+
+%p
+  = safe_format(s_("Pipelines|To run new jobs and pipelines in this namespace's projects, %{link_start}buy additional compute minutes%{link_end}."), tag_pair(link_to("", buy_minutes_url), :link_start, :link_end))

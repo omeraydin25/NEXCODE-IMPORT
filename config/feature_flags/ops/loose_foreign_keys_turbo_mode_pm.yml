@@ -1,0 +1,10 @@
+---
+name: loose_foreign_keys_turbo_mode_pm
+description: Use turbo mode for loose foreign key cleanup on the pm database
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639685
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273660
+rollout_issue_url:
+milestone: '19.7'
+group: group::security foundations
+type: ops
+default_enabled: false

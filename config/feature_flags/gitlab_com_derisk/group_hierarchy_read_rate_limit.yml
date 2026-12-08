@@ -1,0 +1,9 @@
+---
+name: group_hierarchy_read_rate_limit
+description: Enforce per-user rate limits on the group hierarchy, namespace relationship and transfer location listing endpoints
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264649
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635777
+milestone: '19.7'
+type: gitlab_com_derisk
+group: group::organizations
+default_enabled: false

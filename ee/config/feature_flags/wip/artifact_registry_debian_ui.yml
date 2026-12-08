@@ -1,0 +1,10 @@
+---
+name: artifact_registry_debian_ui
+description: Offer the hosted Debian format in the Artifact Registry UI
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639756
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275886
+rollout_issue_url:
+milestone: '19.7'
+group: group::container registry
+type: wip
+default_enabled: false

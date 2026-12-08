@@ -1,0 +1,11 @@
+---
+table_name: encryption_key_rotations
+classes:
+- Cells::EncryptionKeyRotation
+feature_categories:
+- cell
+description: 'Encryption key rotations, such as a db_key_base rotation, and when each was first seen and completed.'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276331
+milestone: '19.7'
+gitlab_schema: gitlab_main_cell_local
+table_size: small

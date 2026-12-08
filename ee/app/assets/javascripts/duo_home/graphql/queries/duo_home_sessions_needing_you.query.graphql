@@ -1,0 +1,33 @@
+# @feature_category: duo_agent_platform
+query duoHomeSessionsNeedingYou(
+  $first: Int = 15
+  $excludeSourceTypes: [DuoWorkflowSourceType!]
+  $updatedAfter: ISO8601DateTime
+) {
+  duoWorkflowWorkflows(
+    first: $first
+    statusGroup: AWAITING_INPUT
+    sort: UPDATED_DESC
+    type: "non_foundational_chat_agents"
+    excludeSourceTypes: $excludeSourceTypes
+    updatedAfter: $updatedAfter
+  ) {
+    nodes {
+      id
+      title
+      goal
+      summary
+      status
+      humanStatus
+      workflowDefinition
+      agentName
+      updatedAt
+      archived
+      webPath @gl_introduced(version: "19.6.0")
+      project {
+        id
+        name
+      }
+    }
+  }
+}

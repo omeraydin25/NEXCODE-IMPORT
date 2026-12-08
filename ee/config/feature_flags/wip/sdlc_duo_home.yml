@@ -1,0 +1,11 @@
+---
+name: sdlc_duo_home
+description: Gates the Duo-first home page (new dashboard preference option and
+  /dashboard/duo_home page)
+feature_issue_url: https://gitlab.com/gitlab-org/upstream-studios/design-strategy/craft-quotient/-/issues/40
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269673
+rollout_issue_url:
+milestone: '19.7'
+group: group::engagement
+type: wip
+default_enabled: false

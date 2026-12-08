@@ -1,0 +1,10 @@
+---
+name: create_custom_dashboard
+description: Grants the ability to create custom dashboards.
+boundaries:
+  - group
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - create_custom_dashboard

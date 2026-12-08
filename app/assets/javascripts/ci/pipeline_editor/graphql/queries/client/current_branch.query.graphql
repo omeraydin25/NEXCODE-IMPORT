@@ -1,0 +1,8 @@
+# @feature_category: pipeline_composition
+query getCurrentBranch {
+  workBranches @client {
+    current {
+      name
+    }
+  }
+}

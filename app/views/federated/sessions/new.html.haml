@@ -1,0 +1,20 @@
+- page_title _("Sign in")
+- content_for :page_specific_javascripts do
+  = render "layouts/one_trust"
+- providers = federated_button_based_providers
+
+- if providers.any?
+  .gl-mt-5.gl-text-center.gl-flex.gl-flex-col.gl-gap-3.js-oauth-login
+    - providers.each do |provider|
+      = render 'devise/shared/omniauth_provider_button',
+        href: omniauth_authorize_path(:user, provider),
+        provider: provider,
+        data: { testid: test_id_for_provider(provider) }
+- else
+  %div
+    = _('No authentication methods configured.')
+
+- if Gitlab::CurrentSettings.current_application_settings.terms
+  .gl-mt-3
+    = safe_format(s_("SignUp|By signing in you accept the %{link_start}Terms of Use and acknowledge the Privacy Statement and Cookie Policy%{link_end}."),
+      tag_pair(link_to('', terms_path, target: '_blank', rel: 'noreferrer noopener'), :link_start, :link_end))

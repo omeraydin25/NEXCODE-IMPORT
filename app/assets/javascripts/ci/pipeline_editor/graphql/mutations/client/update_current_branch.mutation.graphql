@@ -1,0 +1,4 @@
+# @feature_category: pipeline_composition
+mutation updateCurrentBranch($currentBranch: String) {
+  updateCurrentBranch(currentBranch: $currentBranch) @client
+}

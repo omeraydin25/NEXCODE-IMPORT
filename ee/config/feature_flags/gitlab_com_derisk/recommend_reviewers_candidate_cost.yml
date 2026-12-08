@@ -1,0 +1,11 @@
+---
+name: recommend_reviewers_candidate_cost
+description: Send a workload cost and a recent reviews signal for each Recommend Reviewers
+  candidate, so flow 4.0.0 ranks candidates by the cost
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637908
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273846
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637918
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

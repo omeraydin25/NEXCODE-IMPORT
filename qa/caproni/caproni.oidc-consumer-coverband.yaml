@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://gitlab.com/gitlab-org/caproni/-/raw/main/schema/config.v2.schema.json
+# Coverband on the OIDC consumer, so the sign-in code it runs lands in the mapping too.
+#
+# Opt-in. scripts/write_local_config.rb extends it after caproni.oidc-consumer.yaml when
+# both the OAuth scenario and COVERBAND_ENABLED=true are set.
+
+deployers:
+  gitlab-consumer:
+    helm:
+      # Appended to the consumer's overrides, so these win over its values
+      dynamic_overrides:
+        - type: inline
+          value_map:
+            global.extraEnv.COVERBAND_ENABLED: "true"
+            global.extraEnv.GITLAB_CRON_JOBS_POLL_INTERVAL: "0"
+            # scripts/seed.rb seeds the consumer's admin token from its toolbox pod
+            gitlab.toolbox.enabled: true
+            gitlab.toolbox.image.repository: registry.gitlab.com/gitlab-org/build/cng-mirror/gitlab-toolbox-ee
+            gitlab.toolbox.image.tag: ${CNG_TOOLBOX_TAG}
+            # Coverage recording OOM-kills a 1.5Gi Sidekiq, as on the primary
+            gitlab.sidekiq.resources.requests.memory: 2Gi
+            gitlab.sidekiq.resources.limits.memory: 2304Mi

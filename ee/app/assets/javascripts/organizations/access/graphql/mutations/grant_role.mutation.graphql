@@ -1,0 +1,12 @@
+# @feature_category: organization
+mutation organizationAccessGrantRole(
+  $assigneeId: UserID!
+  $resourceId: String!
+  $role: ArtifactRegistryRole!
+) {
+  artifactRegistryRoleGrant(
+    input: { assigneeId: $assigneeId, resourceId: $resourceId, role: $role }
+  ) {
+    errors
+  }
+}

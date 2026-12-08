@@ -1,0 +1,21 @@
+---
+description: A user viewed a dashboard view on an explore analytics dashboard with the whole organization selected as the scope. The organization is in the standard context's organization_id.
+internal_events: true
+action: view_explore_analytics_dashboard_by_organization
+identifiers:
+  - user
+additional_properties:
+  label:
+    description: Dashboard slug for system dashboards (for example dap_impact), or custom for custom dashboards
+  property:
+    description: Title of the dashboard view (tab) that was shown. Empty for custom dashboards, whose titles are user-written.
+  view_id:
+    description: Random UUID generated for each view of the dashboard, used to tell separate views apart
+product_categories:
+  - custom_dashboards_foundation
+product_group: optimize
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277027
+tiers:
+  - premium
+  - ultimate

@@ -1,0 +1,20 @@
+- product_link = tag_pair(link_to('', artifact_registry_organization_index_url(@organization), target: '_blank', rel: 'noopener noreferrer'), :link_start, :link_end).merge(tag_pair(content_tag(:strong, ''), :strong_start, :strong_end))
+- organization_name = content_tag(:strong, link_to(@organization.name, organization_url(@organization), target: '_blank', rel: 'noopener noreferrer'))
+
+- if @namespace_role
+  %p
+    = safe_format(s_('ArtifactRegistry|You have been granted access to %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name} with the %{role_name} role. This role applies to all repositories across the organization.'), product_link, organization_name: organization_name, role_name: content_tag(:strong, artifact_registry_role_name(@namespace_role)))
+- if @repository_count == 1
+  %p
+    = safe_format(s_('ArtifactRegistry|You have been granted access to a repository in %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name} with the %{role_name} role.'), product_link, organization_name: organization_name, role_name: content_tag(:strong, artifact_registry_role_name(@repository_role)))
+- elsif @repository_count > 1
+  %p
+    = safe_format(ns_('ArtifactRegistry|You have been granted access to %{count} repository in %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name}.', 'ArtifactRegistry|You have been granted access to %{count} repositories in %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name}.', @repository_count), product_link, count: @repository_count, organization_name: organization_name)
+  %p
+    = link_to s_('ArtifactRegistry|View repositories'), @repositories_url, target: '_blank', rel: 'noopener noreferrer'
+
+%p
+  - if @access_url
+    = safe_format(s_('ArtifactRegistry|If this was a mistake, you can %{link_start}leave Artifact Central%{link_end}.'), tag_pair(link_to('', @access_url, target: '_blank', rel: 'noopener noreferrer'), :link_start, :link_end))
+  - else
+    = s_('ArtifactRegistry|If this was a mistake, contact an Artifact Admin.')

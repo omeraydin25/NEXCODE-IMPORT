@@ -1,0 +1,11 @@
+# @feature_category: web_chat
+
+query getDuoDefaultNamespaceCandidates {
+  duoDefaultNamespaceCandidates(first: 100) {
+    nodes {
+      id
+      name
+      avatarUrl
+    }
+  }
+}

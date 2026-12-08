@@ -1,0 +1,9 @@
+---
+name: read_artifact_registry_role_assignment
+description: Grants the ability to read Artifact Registry role assignments
+boundaries:
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_artifact_registry_role_assignment

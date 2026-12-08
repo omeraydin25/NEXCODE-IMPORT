@@ -1,0 +1,15 @@
+# @feature_category: artifact_registry
+
+mutation createArtifactRegistryRpmSigningKey($input: ArtifactRegistryRpmSigningKeyCreateInput!) {
+  createSigningKey: artifactRegistryRpmSigningKeyCreate(input: $input)
+    @gl_introduced(version: "19.7.0") {
+    signingKey {
+      id
+      name
+      algorithm
+      fingerprint
+      default
+    }
+    errors
+  }
+}

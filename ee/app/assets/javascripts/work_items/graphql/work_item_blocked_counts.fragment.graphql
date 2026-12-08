@@ -1,0 +1,5 @@
+fragment WorkItemBlockedCounts on WorkItem {
+  id
+  blockedByCount @gl_introduced(version: "19.7.0")
+  blockingCount @gl_introduced(version: "19.7.0")
+}

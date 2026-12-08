@@ -1,0 +1,69 @@
+{
+  "description": "Body of POST trials/self_managed/ultimates. Mirrors CustomersDot: trial keys permitted in app/controllers/trials/self_managed/ultimates_controller.rb; name, company and email required by app/models/trial_account.rb; country, and state for US and CA, required by app/validators/country_state_validator.rb. Also allows gitlab_version and instance_id, which GitLab sends and CustomersDot does not permit.",
+  "type": "object",
+  "required": [
+    "trial"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "trial": {
+      "type": "object",
+      "required": [
+        "name",
+        "company",
+        "email",
+        "country"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/present_string"
+        },
+        "company": {
+          "$ref": "#/$defs/present_string"
+        },
+        "email": {
+          "$ref": "#/$defs/present_string"
+        },
+        "country": {
+          "$ref": "#/$defs/present_string"
+        },
+        "state": true,
+        "consent_to_marketing": true,
+        "language": true,
+        "quantity": true,
+        "gitlab_version": true,
+        "instance_id": true
+      },
+      "if": {
+        "required": [
+          "country"
+        ],
+        "properties": {
+          "country": {
+            "enum": [
+              "US",
+              "CA"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/present_string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "present_string": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

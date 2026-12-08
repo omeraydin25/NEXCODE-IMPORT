@@ -1,0 +1,25 @@
+---
+description: |
+  Trial first-steps checklist on the group overview page. A trial group is enrolled when its
+  trial is applied, and its Owners then see either the usual group information sidebar
+  (control) or the checklist card (candidate) on the group overview page. Removing an entry
+  here stops that step of the experiment being measured.
+
+experiment: trial_first_steps_checklist
+
+variants:
+  control:
+    events:
+      - category: trial_first_steps_checklist
+        action: assignment
+
+  candidate:
+    events:
+      - category: trial_first_steps_checklist
+        action: assignment
+
+      - category: trial_first_steps_checklist
+        action: render_checklist
+
+      - category: trial_first_steps_checklist
+        action: dismiss_checklist

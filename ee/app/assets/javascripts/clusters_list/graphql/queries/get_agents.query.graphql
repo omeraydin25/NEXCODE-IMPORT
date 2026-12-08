@@ -1,0 +1,25 @@
+# @feature_category: deployment_management
+#import "~/clusters_list/graphql/fragments/cluster_agent.fragment.graphql"
+
+query getAgentsEE($fullPath: ID!, $isGroup: Boolean = false) {
+  project(fullPath: $fullPath) @skip(if: $isGroup) {
+    id
+    clusterAgents {
+      nodes {
+        ...ClusterAgentFragment
+        isReceptive
+      }
+      count
+    }
+  }
+  group(fullPath: $fullPath) @include(if: $isGroup) {
+    id
+    clusterAgents {
+      nodes {
+        ...ClusterAgentFragment
+        isReceptive
+      }
+      count
+    }
+  }
+}

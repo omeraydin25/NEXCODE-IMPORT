@@ -1,0 +1,11 @@
+---
+name: geo_repository_removal_uses_derived_location
+description: Lets Geo remove a repository using a disk path derived from the container
+  ID when the delete event data has none.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/281430
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270950
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640094
+milestone: '19.7'
+group: group::geo
+type: beta
+default_enabled: false

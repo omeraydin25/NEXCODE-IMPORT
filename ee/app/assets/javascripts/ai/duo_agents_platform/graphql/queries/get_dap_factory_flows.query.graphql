@@ -1,0 +1,18 @@
+# @feature_category: duo_agent_platform
+query getDapFactoryFlows($fullPath: ID!) {
+  project(fullPath: $fullPath) {
+    id
+    aiCatalogItems(
+      itemTypes: [FLOW, THIRD_PARTY_FLOW]
+      allAvailable: true
+      enabled: true
+      first: 100
+    ) {
+      nodes {
+        id
+        name
+        foundationalFlowReference
+      }
+    }
+  }
+}

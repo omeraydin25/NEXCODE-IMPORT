@@ -1,0 +1,8 @@
+# @feature_category: compliance_management
+mutation linkSkillRemoval($vulnerabilityId: VulnerabilityID!, $mergeRequestId: MergeRequestID!) {
+  vulnerabilityLinkMergeRequest(
+    input: { vulnerabilityId: $vulnerabilityId, mergeRequestId: $mergeRequestId }
+  ) {
+    errors
+  }
+}

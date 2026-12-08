@@ -1,0 +1,24 @@
+import { mount } from '@vue/test-utils';
+import { GlLink } from '@gitlab/ui';
+import MilestoneLink from '~/explore/analytics_dashboards/components/visualizations/data_table/milestone_link.vue';
+
+describe('MilestoneLink', () => {
+  it('renders a link to the milestone', () => {
+    const title = 'gon';
+    const webPath = 'killua.com';
+    const wrapper = mount(MilestoneLink, {
+      propsData: { title, webPath },
+    });
+
+    expect(wrapper.text()).toBe(title);
+    expect(wrapper.attributes('href')).toBe(webPath);
+  });
+
+  describe('without a milestone', () => {
+    it('renders no link', () => {
+      const wrapper = mount(MilestoneLink);
+
+      expect(wrapper.findComponent(GlLink).exists()).toBe(false);
+    });
+  });
+});

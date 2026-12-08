@@ -1,0 +1,11 @@
+---
+name: skip_dap_mcp_handshake_in_workhorse
+description: Controls whether Workhorse skips the MCP handshake with the built-in
+  MCP servers in a DAP session
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641354
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273248
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643656
+milestone: '19.7'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,5 @@
+- billing_render_label = namespace.trial_active? ? 'trial' : 'free'
+.gl-max-w-6xl.gl-mx-auto{ data: { track_action: 'render', track_label: billing_render_label, testid: 'free-trial-plan-billing-content' } }
+  #js-free-trial-plan-billing-with-dap-monthly-commit{ "data-provide": free_trial_plan_billing_attributes(namespace, plans_data, monthly_commitment_purchased: @monthly_commitment_purchased).to_json }
+
+= render 'shared/billings/expert_contact_and_trusted_by'

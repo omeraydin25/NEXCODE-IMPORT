@@ -1,0 +1,520 @@
+# Compliance Framework Control Registry
+#
+# IMPORTANT: The order and values of controls should not be changed once deployed.
+# New controls should be added at the end to preserve enum values.
+#
+# Supported control types:
+# - boolean: {=, !=}
+# - numeric: {=, !=, >, <, >=, <=}
+# - enum: {=, !=}
+
+---
+special_controls:
+  external_control: 10000
+controls:
+  scanner_sast_running:
+    name: SAST running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_sast_running?
+    enum_value: 0
+  minimum_approvals_required_2:
+    name: At least two approvals
+    type: numeric
+    field_id: minimum_approvals_required_2
+    compliant_value: 2
+    compliant_operator: '>='
+    field_method: minimum_approvals_required
+    enum_value: 1
+  merge_request_prevent_author_approval:
+    name: Author approved merge request is forbidden
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: merge_request_prevent_author_approval?
+    enum_value: 2
+  merge_request_prevent_committers_approval:
+    name: Committers approved merge request is forbidden
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: merge_requests_disable_committers_approval?
+    enum_value: 3
+  project_visibility_not_internal:
+    name: Internal visibility is forbidden
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: project_visibility_not_internal?
+    enum_value: 4
+  default_branch_protected:
+    name: Default branch protected
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: default_branch_protected?
+    enum_value: 5
+  auth_sso_enabled:
+    name: Auth SSO enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: auth_sso_enabled?
+    enum_value: 6
+  scanner_secret_detection_running:
+    name: Secret detection running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_secret_detection_running?
+    enum_value: 7
+  scanner_dep_scanning_running:
+    name: Dependency scanning running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_dep_scanning_running?
+    enum_value: 8
+  scanner_container_scanning_running:
+    name: Container scanning running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_container_scanning_running?
+    enum_value: 9
+  scanner_license_compliance_running:
+    name: License compliance running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_license_compliance_running?
+    enum_value: 10
+  scanner_dast_running:
+    name: DAST running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_dast_running?
+    enum_value: 11
+  scanner_api_security_running:
+    name: API security running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_api_security_running?
+    enum_value: 12
+  scanner_code_quality_running:
+    name: Code quality running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_code_quality_running?
+    enum_value: 14
+  scanner_iac_running:
+    name: IaC scanning running
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: scanner_iac_running?
+    enum_value: 15
+  code_changes_requires_code_owners:
+    name: Default branch requires code owner approval
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: code_changes_requires_code_owners?
+    enum_value: 16
+  reset_approvals_on_push:
+    name: Reset approvals on push
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: reset_approvals_on_push?
+    enum_value: 17
+  status_checks_required:
+    name: Status checks required
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: status_checks_required?
+    enum_value: 18
+  require_branch_up_to_date:
+    name: Require branch up to date
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: require_branch_up_to_date?
+    enum_value: 19
+  resolve_discussions_required:
+    name: Resolve discussions required
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: resolve_discussions_required?
+    enum_value: 20
+  require_linear_history:
+    name: Require linear history
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: require_linear_history?
+    enum_value: 21
+  restrict_push_merge_access:
+    name: Restrict push and merge access
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: restrict_push_merge_access?
+    enum_value: 22
+  force_push_disabled:
+    name: Force push disabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: force_push_disabled?
+    enum_value: 23
+  terraform_enabled:
+    name: Terraform enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: terraform_enabled?
+    enum_value: 24
+
+  project_repo_exists:
+    name: Project repository exists
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: project_repo_exists?
+    enum_value: 25
+
+  issue_tracking_enabled:
+    name: Issue tracking enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: issue_tracking_enabled?
+    enum_value: 26
+
+  stale_branch_cleanup_enabled:
+    name: Stale branch cleanup enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: stale_branch_cleanup_enabled?
+    enum_value: 27
+
+  branch_deletion_disabled:
+    name: Branch deletion disabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: branch_deletion_disabled?
+    enum_value: 28
+
+  review_and_archive_stale_repos:
+    name: Review and archive stale repositories
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: review_and_archive_stale_repos?
+    enum_value: 29
+
+  review_and_remove_inactive_users:
+    name: Review and remove inactive users
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: review_and_remove_inactive_users?
+    enum_value: 30
+
+  more_members_than_admins:
+    name: More members than administrators
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: more_members_than_admins?
+    enum_value: 31
+
+  require_mfa_for_contributors:
+    name: Require MFA for contributors
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: require_mfa_for_contributors?
+    enum_value: 32
+
+  require_mfa_at_org_level:
+    name: Require MFA at organization level
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: require_mfa_at_org_level?
+    enum_value: 33
+
+  ensure_2_admins_per_repo:
+    name: Ensure two administrators per repository
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: ensure_2_admins_per_repo?
+    enum_value: 34
+
+  strict_permissions_for_repo:
+    name: 'Strict Permission for Repository'
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: strict_permissions_for_repo?
+    enum_value: 35
+
+  secure_webhooks:
+    name: Secure webhooks
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: secure_webhooks?
+    enum_value: 36
+
+  restricted_build_access:
+    name: Restricted build access
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: restricted_build_access?
+    enum_value: 37
+
+  gitlab_license_level_ultimate:
+    name: GitLab license level Ultimate
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: gitlab_license_level_ultimate?
+    enum_value: 38
+
+  status_page_configured:
+    name: Status page configured
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: status_page_configured?
+    enum_value: 39
+
+  has_valid_ci_config:
+    name: Has valid CI/CD configuration
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: has_valid_ci_config?
+    enum_value: 40
+
+  error_tracking_enabled:
+    name: Error tracking enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: error_tracking_enabled?
+    enum_value: 41
+
+  default_branch_users_can_push:
+    name: Default branch users can push
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: default_branch_users_can_push?
+    enum_value: 42
+
+  default_branch_protected_from_direct_push:
+    name: Default branch protected from direct push
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: default_branch_protected_from_direct_push?
+    enum_value: 43
+  push_protection_enabled:
+    name: Push protection enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: push_protection_enabled?
+    enum_value: 44
+  project_marked_for_deletion:
+    name: Project not marked for deletion
+    type: boolean
+    compliant_value: false
+    compliant_operator: '='
+    field_method: project_marked_for_deletion?
+    enum_value: 45
+  project_archived:
+    name: Project not archived
+    type: boolean
+    compliant_value: false
+    compliant_operator: '='
+    field_method: project_archived?
+    enum_value: 46
+  default_branch_users_can_merge:
+    name: Default branch users can merge
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: default_branch_users_can_merge?
+    enum_value: 47
+  merge_request_commit_reset_approvals:
+    name: Merge request commit resets approvals
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: merge_request_commit_reset_approvals?
+    enum_value: 48
+  project_visibility_not_public:
+    name: Project visibility not public
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: project_visibility_not_public?
+    enum_value: 49
+  package_hunter_no_findings_untriaged:
+    name: Package Hunter no findings untriaged
+    type: boolean
+    compliant_value: false
+    compliant_operator: '='
+    field_method: package_hunter_no_findings_untriaged?
+    enum_value: 50
+  project_pipelines_not_public:
+    name: Project pipelines not public
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: project_pipelines_not_public?
+    enum_value: 51
+  vulnerabilities_slo_days_over_threshold:
+    name: Vulnerabilities SLO days over threshold
+    type: boolean
+    compliant_value: false
+    compliant_operator: '='
+    field_method: vulnerabilities_slo_days_over_threshold?
+    enum_value: 52
+  merge_requests_approval_rules_prevent_editing:
+    name: Merge requests approval rules prevent editing
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: merge_requests_approval_rules_prevent_editing?
+    enum_value: 53
+  project_user_defined_variables_restricted_to_maintainers:
+    name: User-defined CI/CD variables restricted to maintainers
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: project_user_defined_variables_restricted_to_maintainers?
+    enum_value: 54
+  merge_requests_require_code_owner_approval:
+    name: Any protected branch requires code owner approval
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: merge_requests_require_code_owner_approval?
+    enum_value: 55
+  cicd_job_token_scope_enabled:
+    name: CI/CD job token scope enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: cicd_job_token_scope_enabled?
+    enum_value: 56
+  minimum_approvals_required_1:
+    name: At least one approval
+    type: numeric
+    field_id: minimum_approvals_required_1
+    compliant_value: 1
+    compliant_operator: '>='
+    field_method: minimum_approvals_required
+    enum_value: 57
+  protected_branches_set:
+    name: Protected branches exist
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: protected_branches_set?
+    enum_value: 58
+  code_owner_approval_required:
+    name: CODEOWNERS file exists
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: code_owner_approval_required?
+    enum_value: 59
+  require_signed_commits:
+    name: Requires signed commits
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: require_signed_commits?
+    enum_value: 60
+  has_forks:
+    name: Forks exist for the project
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: has_forks?
+    enum_value: 63
+  model_registry_access_level_configured:
+    name: Model registry access level configured
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: model_registry_access_level_configured?
+    enum_value: 64
+  model_experiments_access_level_configured:
+    name: Model experiments access level configured
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: model_experiments_access_level_configured?
+    enum_value: 65
+  duo_agentic_flow_audit_events_streaming:
+    name: Duo Agentic Flow audit events streaming
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: duo_agentic_flow_audit_events_streaming?
+    enum_value: 66
+  duo_agentic_flow_governance_oversight_configured:
+    name: Duo agentic flow governance oversight configured
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: duo_agentic_flow_governance_oversight_configured?
+    enum_value: 67
+  mcp_server_catalog_approved:
+    name: MCP server catalog approved
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: mcp_server_catalog_approved?
+    enum_value: 68
+  default_branch_name_matches:
+    name: Default branch name matches
+    type: string
+    field_id: default_branch_name
+    compliant_value: 'main'
+    compliant_operator: '='
+    field_method: default_branch_name
+    value_format: git-branch-name
+    enum_value: 69
+  delete_tools_require_approval:
+    name: Delete tools require approval
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: delete_tools_require_approval?
+    enum_value: 70
+  prompt_injection_detection_enabled:
+    name: Prompt injection detection enabled
+    type: boolean
+    compliant_value: true
+    compliant_operator: '='
+    field_method: prompt_injection_detection_enabled?
+    enum_value: 71

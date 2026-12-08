@@ -1,0 +1,16 @@
+# @feature_category: organization
+query getOrganizationAccessMemberRepositoryGrants(
+  $assigneeId: UserID!
+  $first: Int!
+  $after: String
+) {
+  artifactRegistryRoleAssignments(assigneeIds: [$assigneeId], first: $first, after: $after) {
+    nodes {
+      resourceId
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

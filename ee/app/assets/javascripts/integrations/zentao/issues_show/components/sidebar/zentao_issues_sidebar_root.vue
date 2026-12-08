@@ -1,0 +1,48 @@
+<script>
+import Assignee from 'ee/external_issues_show/components/sidebar/assignee.vue';
+import IssueDueDate from 'ee/external_issues_show/components/sidebar/issue_due_date.vue';
+import IssueField from 'ee/external_issues_show/components/sidebar/issue_field.vue';
+import LabelsSelect from '~/sidebar/components/labels/labels_select_vue/labels_select_root.vue';
+
+export default {
+  name: 'ZentaoIssuesSidebar',
+  components: {
+    Assignee,
+    IssueDueDate,
+    IssueField,
+    LabelsSelect,
+  },
+  props: {
+    issue: {
+      type: Object,
+      required: true,
+    },
+  },
+  computed: {
+    assignee() {
+      // Zentao issues have at most 1 assignee
+      return (this.issue.assignees || [])[0];
+    },
+  },
+};
+</script>
+
+<template>
+  <div>
+    <assignee
+      class="block"
+      :assignee="assignee"
+      :avatar-sub-label="s__('ZenTaoIntegration|ZenTao user')"
+    />
+    <issue-due-date :due-date="issue.dueDate" />
+    <issue-field icon="progress" :title="__('Status')" :value="issue.status" />
+    <labels-select
+      :allow-scoped-labels="true"
+      :selected-labels="issue.labels"
+      variant="sidebar"
+      class="block labels"
+    >
+      {{ __('None') }}
+    </labels-select>
+  </div>
+</template>

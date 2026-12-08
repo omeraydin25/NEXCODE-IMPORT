@@ -1,0 +1,10 @@
+---
+name: ai_governance_session_usage
+description: Show the GitLab Credits each GitLab Duo session used on the AI Governance Audit events tab, the dashboard side panel, and session details
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629047
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270269
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643586
+milestone: '19.7'
+group: group::ai governance
+type: beta
+default_enabled: false

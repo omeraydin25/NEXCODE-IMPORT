@@ -1,0 +1,20 @@
+<% if @namespace_role %>
+<%= format(s_('ArtifactRegistry|You have been granted access to %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name} with the %{role_name} role. This role applies to all repositories across the organization.'), strong_start: '', strong_end: '', link_start: '', link_end: '', organization_name: @organization.name, role_name: artifact_registry_role_name(@namespace_role)) %>
+
+<% end %>
+<% if @repository_count == 1 %>
+<%= format(s_('ArtifactRegistry|You have been granted access to a repository in %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name} with the %{role_name} role.'), strong_start: '', strong_end: '', link_start: '', link_end: '', organization_name: @organization.name, role_name: artifact_registry_role_name(@repository_role)) %>
+
+<% elsif @repository_count > 1 %>
+<%= format(ns_('ArtifactRegistry|You have been granted access to %{count} repository in %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name}.', 'ArtifactRegistry|You have been granted access to %{count} repositories in %{strong_start}%{link_start}Artifact Central%{link_end}%{strong_end} for %{organization_name}.', @repository_count), count: @repository_count, strong_start: '', strong_end: '', link_start: '', link_end: '', organization_name: @organization.name) %>
+
+<%= s_('ArtifactRegistry|View repositories') %>: <%= @repositories_url %>
+
+<% end %>
+<% if @access_url %>
+<%= format(s_('ArtifactRegistry|If this was a mistake, you can %{link_start}leave Artifact Central%{link_end}.'), link_start: '', link_end: '') %>
+
+<%= @access_url %>
+<% else %>
+<%= s_('ArtifactRegistry|If this was a mistake, contact an Artifact Admin.') %>
+<% end %>

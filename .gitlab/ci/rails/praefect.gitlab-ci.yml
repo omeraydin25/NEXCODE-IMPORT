@@ -1,0 +1,68 @@
+# Included from rails.gitlab-ci.yml only when these jobs can run. Keep that include rule in sync
+# with .rails:rules:praefect-with-db.
+
+rspec migration pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec migration pg17
+    - .praefect-with-db
+    - .rspec-migration-parallel
+    - .rails:rules:praefect-with-db
+
+rspec background_migration pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec background_migration pg17
+    - .praefect-with-db
+    - .rspec-background-migration-parallel
+    - .rails:rules:praefect-with-db
+
+rspec unit-a pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec unit-a pg17
+    - .praefect-with-db
+    - .rspec-unit-a-parallel
+    - .rails:rules:praefect-with-db
+
+rspec unit-b pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec unit-b pg17
+    - .praefect-with-db
+    - .rspec-unit-b-parallel
+    - .rails:rules:praefect-with-db
+
+rspec integration pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec integration pg17
+    - .praefect-with-db
+    - .rspec-integration-parallel
+    - .rails:rules:praefect-with-db
+
+rspec system pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec system pg17
+    - .praefect-with-db
+    - .rspec-system-parallel
+  rules:
+    - !reference [".rails:rules:only-run-system-if-medium-runners-available", rules]
+    - !reference [".rails:rules:praefect-with-db", rules]
+
+rspec-ee migration pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec-ee migration pg17
+    - .praefect-with-db
+    - .rspec-ee-migration-parallel
+    - .rails:rules:praefect-with-db-ee
+
+rspec-ee background_migration pg17 praefect:
+  description: "Catches specs that fail when Gitaly runs behind Praefect with a database; label-gated and allowed to fail"
+  extends:
+    - rspec-ee background_migration pg17
+    - .praefect-with-db
+    - .rspec-ee-background-migration-parallel
+    - .rails:rules:praefect-with-db-ee

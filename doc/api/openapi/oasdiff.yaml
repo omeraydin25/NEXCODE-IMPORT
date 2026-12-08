@@ -1,0 +1,31 @@
+# oasdiff policy for doc/api/openapi/openapi_v3.yaml. Written for oasdiff 1.35.0
+# and calibrated on the spec's history in
+# https://gitlab.com/gitlab-org/gitlab/-/work_items/636461.
+#
+# Map the lifecycle on both specs, then diff them:
+#
+#   yq --from-file doc/api/openapi/oasdiff_stability_level.yq base.yaml > base_mapped.yaml
+#   yq --from-file doc/api/openapi/oasdiff_stability_level.yq rev.yaml > rev_mapped.yaml
+#   oasdiff breaking base_mapped.yaml rev_mapped.yaml --config doc/api/openapi/oasdiff.yaml
+#
+# Keep the policy free of Ruby, so components outside Rails can reuse it.
+# Changes need an API Team review, through the [API Team] section of .gitlab/CODEOWNERS.
+
+# Exit non-zero when any finding is at err. The CI job that runs the policy decides
+# whether that blocks the merge request.
+fail-on: ERR
+
+# oasdiff ignores the level for api-security-component-oauth-*-url-changed and
+# always reports them as warnings, up to at least 1.37.0.
+severity-levels: oasdiff_severity_levels.txt
+
+# Skip experiment and beta operations, which may change at any time:
+# https://docs.gitlab.com/development/api_styleguide/#breaking-changes.
+# oasdiff_stability_level.yq maps `x-gitlab-lifecycle` to oasdiff's `x-stability-level`.
+# Run it on both specs: if only one is mapped, every lifecycle-marked operation reports
+# api-stability-decreased. Unlike `--filter-extension`, this also skips the removal of
+# an experiment or beta path.
+stability-level: stable
+
+# Internal APIs serve other GitLab components, not API consumers.
+unmatch-path: ^/api/v4/internal/

@@ -1,0 +1,27 @@
+mutation revertFindingToDetected($uuid: String!, $comment: String) {
+  securityFindingRevertToDetected(input: { uuid: $uuid, comment: $comment }) {
+    errors
+    securityFinding {
+      id: uuid
+      state
+      dismissalReason
+      vulnerability {
+        id
+        stateTransitions(last: 1) {
+          nodes {
+            id
+            author {
+              id
+              name
+              username
+              webUrl
+            }
+            comment
+            createdAt
+            toState
+          }
+        }
+      }
+    }
+  }
+}

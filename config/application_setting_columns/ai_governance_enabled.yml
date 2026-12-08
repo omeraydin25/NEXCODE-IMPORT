@@ -1,0 +1,15 @@
+---
+api_type: boolean
+attr: ai_governance_enabled
+clusterwide: true
+column: ai_governance_enabled
+db_type: boolean
+default: 'false'
+description: 'Indicates whether AI Governance is turned on for all groups and projects.
+  Default: `false`. Changing the value updates all groups and projects.
+  Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+  in GitLab 19.7.'
+encrypted: false
+gitlab_com_different_than_default: false
+jihu: false
+not_null: true

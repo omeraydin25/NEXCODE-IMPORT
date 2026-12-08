@@ -1,0 +1,10 @@
+---
+name: apply_security_scan_profiles
+description: Grants the ability to attach and detach security scan profiles
+boundaries:
+  - project
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - apply_security_scan_profiles

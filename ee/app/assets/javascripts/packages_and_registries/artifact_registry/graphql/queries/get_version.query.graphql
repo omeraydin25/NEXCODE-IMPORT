@@ -1,0 +1,64 @@
+# @feature_category: artifact_registry
+
+query getArtifactRegistryVersion(
+  $organizationId: OrganizationsOrganizationID!
+  $name: String!
+  $artifactId: ID!
+  $versionId: ID!
+) {
+  organization(id: $organizationId) {
+    id
+    artifactRegistryRepository(name: $name) {
+      id @gl_introduced(version: "19.5.0")
+      name
+      format
+      kind
+      package(id: $artifactId) {
+        ... on ArtifactRegistryMavenPackageDetails {
+          id
+          groupId
+          artifactId
+        }
+        ... on ArtifactRegistryNpmPackageDetails {
+          id
+          name
+          scope
+        }
+        ... on ArtifactRegistryGoPackageDetails @gl_introduced(version: "19.7.0") {
+          id
+          path
+        }
+      }
+      version(id: $versionId, artifactId: $artifactId) {
+        id
+        version
+        distTags
+        zipH1 @gl_introduced(version: "19.7.0")
+        modH1 @gl_introduced(version: "19.7.0")
+        createdAt
+        sizeBytes
+        createdBy {
+          id
+          name
+          avatarUrl
+        }
+        project {
+          id
+          name
+          fullPath
+          webPath
+        }
+        gitCommitSha: commitSha
+        job @gl_introduced(version: "19.7.0") {
+          id
+          webPath
+          refName
+          refPath
+        }
+        statistics {
+          filesCount
+        }
+      }
+    }
+  }
+}

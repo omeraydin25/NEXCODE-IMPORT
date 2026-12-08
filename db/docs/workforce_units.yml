@@ -1,0 +1,16 @@
+---
+table_name: workforce_units
+classes:
+- Workforce::Unit
+feature_categories:
+- value_stream_management
+description: One row per workforce unit (for example a supervisory organization) in
+  a tenant's workforce hierarchy, holding the external identifier, name, type, external
+  parent and manager identifiers and a precomputed ancestry path within the type.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270006
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  group_id: namespaces
+  organization_id: organizations
+table_size: small

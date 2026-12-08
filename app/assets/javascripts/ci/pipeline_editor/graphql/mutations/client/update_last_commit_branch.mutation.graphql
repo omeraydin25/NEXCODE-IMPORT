@@ -1,0 +1,4 @@
+# @feature_category: pipeline_composition
+mutation updateLastCommitBranch($lastCommitBranch: String) {
+  updateLastCommitBranch(lastCommitBranch: $lastCommitBranch) @client
+}

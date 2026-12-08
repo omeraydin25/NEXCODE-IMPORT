@@ -1,0 +1,58 @@
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+fragment ComplianceFrameworkConnectionDetails on ComplianceFrameworkConnection {
+  nodes {
+    id
+    name
+    default
+    description
+    color
+    updatedAt
+    namespaceId
+    namespace @gl_introduced(version: "19.7.0") {
+      id
+      name
+    }
+    pipelineConfigurationFullPath
+    securityPolicies {
+      nodes {
+        name
+        type
+        hasActiveProjects
+        source {
+          ... on GroupSecurityPolicySource {
+            namespace {
+              id
+              fullPath
+            }
+          }
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+    complianceRequirements {
+      nodes {
+        id
+        name
+        description
+        complianceRequirementsControls {
+          nodes {
+            id
+            name
+            controlType
+            expression
+            externalControlName
+            externalUrl
+            pingEnabled
+          }
+        }
+      }
+    }
+  }
+  pageInfo {
+    ...PageInfo
+  }
+}

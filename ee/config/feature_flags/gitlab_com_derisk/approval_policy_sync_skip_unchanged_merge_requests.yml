@@ -1,0 +1,11 @@
+---
+name: approval_policy_sync_skip_unchanged_merge_requests
+description: Skip rewriting and re-evaluating merge requests that an approval policy
+  sync left unchanged
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/607604
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277046
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644328
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

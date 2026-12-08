@@ -1,0 +1,4 @@
+---
+name: read_ai_catalog_item_consumer_variable
+description: Grants the ability to read the variables set on an AI catalog flow configuration,
+  including the values of unmasked variables

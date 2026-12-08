@@ -1,0 +1,18 @@
+# @feature_category: code_review_workflow
+mutation mergeRequestRequestRereviewWithLevel(
+  $projectPath: ID!
+  $iid: String!
+  $userId: UserID!
+  $duoCodeReviewLevel: DuoCodeReviewLevel
+) {
+  mergeRequestReviewerRereview(
+    input: {
+      projectPath: $projectPath
+      iid: $iid
+      userId: $userId
+      duoCodeReviewLevel: $duoCodeReviewLevel
+    }
+  ) {
+    errors
+  }
+}

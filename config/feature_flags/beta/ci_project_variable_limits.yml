@@ -1,0 +1,10 @@
+---
+name: ci_project_variable_limits
+description: Checks project CI/CD variables against the plan limits for top-level namespaces.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/613420
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267953
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639852
+milestone: '19.7'
+group: group::pipeline authoring
+type: beta
+default_enabled: true

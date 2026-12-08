@@ -1,0 +1,8 @@
+---
+Lint/MissingCopEnableDirective:
+  Exclude:
+    - 'lib/gitlab/auth/ldap/dn.rb'
+    - 'lib/gitlab/data_builder/push.rb'
+    - 'lib/gitlab/database/load_balancing/connection_proxy.rb'
+    - 'lib/gitlab/database/migration_helpers.rb'
+    - 'lib/gitlab/database/postgresql_adapter/type_map_cache.rb'

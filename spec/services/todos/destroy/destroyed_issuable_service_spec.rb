@@ -1,0 +1,75 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe Todos::Destroy::DestroyedIssuableService, feature_category: :team_planning do
+  describe '#execute' do
+    let_it_be(:user, freeze: false) { create(:user) }
+
+    subject { described_class.new(target.id, target.class.name).execute }
+
+    context 'when target is merge request' do
+      let_it_be(:target, freeze: false) { create(:merge_request) }
+      let_it_be(:pending_todo) { create(:todo, :pending, project: target.project, target: target, user: user) }
+      let_it_be(:done_todo) { create(:todo, :done, project: target.project, target: target, user: user) }
+
+      it 'deletes todos for specified target ID and type' do
+        control = ActiveRecord::QueryRecorder.new { subject }
+
+        # Create more todos for the target
+        create(:todo, :pending, project: target.project, target: target, user: user)
+        create(:todo, :pending, project: target.project, target: target, user: user)
+        create(:todo, :done, project: target.project, target: target, user: user)
+        create(:todo, :done, project: target.project, target: target, user: user)
+
+        expect { described_class.new(target.id, target.class.name).execute }.not_to exceed_query_limit(control)
+      end
+
+      it 'invalidates todos cache counts of todo users', :use_clean_rails_redis_caching do
+        expect { subject }
+          .to change { pending_todo.user.todos_pending_count }.from(1).to(0)
+      end
+
+      it 'invalidates both todos cache count keys of todo users regardless of the data_isolation feature flag',
+        :use_clean_rails_memory_store_caching, :aggregate_failures do
+        legacy_key = ['users', user.id, 'todos_pending_count']
+        isolated_key = ['users', user.id, 'todos_pending_count', user.organization_id]
+        stub_feature_flags(data_isolation: false)
+        Rails.cache.write(legacy_key, 1)
+        Rails.cache.write(isolated_key, 1)
+
+        subject
+
+        expect(Rails.cache.read(legacy_key)).to be_nil
+        expect(Rails.cache.read(isolated_key)).to be_nil
+      end
+
+      it 'schedules a badge sync for todo users with a registered device' do
+        create(:mobile_device_push_subscription, user: user)
+        allow(::Todos::BadgeSyncWorker).to receive(:perform_in)
+
+        subject
+
+        expect(::Todos::BadgeSyncWorker)
+          .to have_received(:perform_in).with(::Todos::BadgeSyncWorker::DELAY, user.id).once
+      end
+    end
+
+    context 'when target is an work item' do
+      let_it_be(:target, freeze: false) { create(:work_item) }
+      let_it_be(:todo1) { create(:todo, :pending, project: target.project, target: target, user: user) }
+      let_it_be(:todo2) { create(:todo, :done, project: target.project, target: target, user: user) }
+      # rubocop: disable Cop/AvoidBecomes
+      let_it_be(:todo3, freeze: false) do
+        create(:todo, :pending, project: target.project, target: target.becomes(Issue), user: user)
+      end
+
+      let_it_be(:todo4) { create(:todo, :done, project: target.project, target: target.becomes(Issue), user: user) }
+      # rubocop: enable Cop/AvoidBecomes
+
+      it 'deletes todos' do
+        expect { subject }.to change { Todo.count }.by(-4)
+      end
+    end
+  end
+end

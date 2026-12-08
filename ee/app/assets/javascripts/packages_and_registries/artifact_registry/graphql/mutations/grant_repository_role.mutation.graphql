@@ -1,0 +1,7 @@
+# @feature_category: artifact_registry
+
+mutation grantArtifactRegistryRepositoryRole($input: ArtifactRegistryRoleGrantInput!) {
+  grantRole: artifactRegistryRoleGrant(input: $input) {
+    errors
+  }
+}

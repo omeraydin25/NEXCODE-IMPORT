@@ -1,0 +1,14 @@
+---
+table: banned_users
+database: main
+replication_targets:
+- name: clickhouse_main
+  target: siphon_banned_users
+  consistency_checks:
+    - identifier: banned_users
+      columns:
+        - updated_at
+        - user_id
+- name: gcs_parquet_consumer
+  dedup_by:
+  - user_id

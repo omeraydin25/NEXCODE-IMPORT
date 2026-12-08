@@ -1,0 +1,12 @@
+---
+name: ReindexGroupsMissedByInitialIndexing
+version: '20261202120000'
+description: Reindex all groups from the database on instances whose initial indexing skipped groups
+group: group::global search
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275829
+obsolete: false
+marked_obsolete_by_url:
+marked_obsolete_in_milestone:
+skippable: true
+skip_condition: Must not be on GitLab.com, which ReindexAllGroupsFromDatabase already reindexed

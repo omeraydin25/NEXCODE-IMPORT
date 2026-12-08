@@ -1,0 +1,10 @@
+---
+name: ai_governance_connected_agents
+description: Show the Connected agents tab, which lists each external agent connection, on the AI Governance page
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633495
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277077
+rollout_issue_url:
+milestone: '19.7'
+group: group::ai governance
+type: wip
+default_enabled: false

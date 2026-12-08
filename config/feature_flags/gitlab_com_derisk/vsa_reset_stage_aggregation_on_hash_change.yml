@@ -1,0 +1,10 @@
+---
+name: vsa_reset_stage_aggregation_on_hash_change
+description: Restart the backfill of a Value Stream Analytics stage when editing it changes its stage event hash
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641405
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272959
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641411
+milestone: '19.7'
+group: group::optimize
+type: gitlab_com_derisk
+default_enabled: false

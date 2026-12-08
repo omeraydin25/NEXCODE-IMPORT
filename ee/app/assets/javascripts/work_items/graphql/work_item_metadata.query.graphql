@@ -1,0 +1,36 @@
+#import "~/work_items/graphql/work_item_metadata.fragment.graphql"
+
+# @feature_category: team_planning
+query workItemMetadataEE($fullPath: ID!) {
+  namespace(fullPath: $fullPath) {
+    id
+    name
+    availableFeatures {
+      ...WorkItemAvailableFeatures
+      hasWorkItemStatusFeature
+    }
+    linkPaths {
+      ...WorkItemLinkPaths
+      epicsList
+      labelsFetch
+      issuesSettings
+      epicsListPath
+    }
+    userPermissions {
+      createTestCase @gl_introduced(version: "19.7.0")
+      createWorkItem
+      createLabel @gl_introduced(version: "19.5.0")
+      createProjects
+      adminIssue
+      adminProject
+      importWorkItems
+      readCrmContact
+      readCrmOrganization
+      createSavedView
+    }
+    metadata {
+      ...WorkItemMetadata
+    }
+    subscribedSavedViewLimit
+  }
+}

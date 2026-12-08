@@ -1,0 +1,11 @@
+---
+name: organization_members_read_users
+description: Lets organization members, not only owners and admins, read the users
+  of their organization.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/603284
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274995
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643978
+milestone: '19.7'
+group: group::organizations
+type: beta
+default_enabled: false

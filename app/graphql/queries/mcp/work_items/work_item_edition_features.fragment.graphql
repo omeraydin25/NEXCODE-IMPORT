@@ -1,0 +1,5 @@
+# @feature_category: mcp_server
+# CE has no extra features. EE overrides this file.
+fragment WorkItemEditionFeatures on WorkItemFeatures {
+  __typename
+}

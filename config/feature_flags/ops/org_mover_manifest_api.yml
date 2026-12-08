@@ -1,0 +1,10 @@
+---
+name: org_mover_manifest_api
+description: Kill switch for the internal org_mover manifest endpoint, which serves the databases, tables and asset sources that moving an organization off this cell must carry. On by default, so every cell serves its manifest without a manual step. Disable it on a cell to stop serving the manifest.
+feature_issue_url: https://gitlab.com/gitlab-com/gl-infra/tenant-scale/transport/team/-/work_items/126
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268597
+rollout_issue_url: https://gitlab.com/gitlab-com/gl-infra/tenant-scale/transport/team/-/work_items/126
+milestone: '19.7'
+group: group::organizations
+type: ops
+default_enabled: true

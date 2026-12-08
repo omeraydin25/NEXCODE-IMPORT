@@ -1,0 +1,5 @@
+---
+name: arcade
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267814
+milestone: '19.7'
+group: group::design system

@@ -1,0 +1,10 @@
+---
+name: sidekiq_status_unset_tracked_jobs_only
+description: Skip the Sidekiq status key deletion for jobs that never had one
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640053
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271166
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640722
+milestone: '19.7'
+group: group::async
+type: beta
+default_enabled: true

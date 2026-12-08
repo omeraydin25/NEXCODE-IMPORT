@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+GITLAB_DIR="$(cd "$(dirname "$0")/.." || exit ; pwd -P)"
+DOCKER_IMAGE="registry.gitlab.com/gitlab-org/gitlab-build-images:apollo"
+CONFIG_FILE="config/apollo.config.js"
+RAILS_SCHEMA_PATH="tmp/tests/graphql/gitlab_schema.graphql"
+SCHEMA_DUMP_PATH="tmp/tests/graphql/gitlab_schema_apollo.graphql"
+
+if [ "$CI" = true ]; then
+  echo "Not dumping the GraphQL schema in CI"
+else
+  echo "Dumping GraphQL schema"
+  cd "$GITLAB_DIR" || exit 1
+  bundle exec rake gitlab:graphql:schema:dump || exit 1
+
+  if command -v docker >/dev/null && docker info >/dev/null 2>&1; then
+    docker run --rm \
+      -v "$GITLAB_DIR/config":/config \
+      -v "$GITLAB_DIR/tmp":/tmp \
+      -v "$GITLAB_DIR/app":/app \
+      -v "$GITLAB_DIR/ee":/ee \
+      "$DOCKER_IMAGE" client:download-schema --config="$CONFIG_FILE" "$SCHEMA_DUMP_PATH" || exit 1
+  else
+    echo "Docker is not running. Copying $RAILS_SCHEMA_PATH to $SCHEMA_DUMP_PATH instead."
+    cp "$RAILS_SCHEMA_PATH" "$SCHEMA_DUMP_PATH" || exit 1
+  fi
+
+  rm -f .eslintcache
+fi

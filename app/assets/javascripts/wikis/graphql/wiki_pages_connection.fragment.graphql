@@ -1,0 +1,12 @@
+# @feature_category: wiki
+fragment WikiPagesConnection on WikiPageConnection {
+  nodes {
+    id
+    slug
+    title
+  }
+  pageInfo {
+    hasNextPage
+    endCursor
+  }
+}

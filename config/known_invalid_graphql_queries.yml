@@ -1,0 +1,20 @@
+---
+filenames:
+  - app/assets/javascripts/integrations/beyond_identity/graphql/mutations/create_beyond_identity_exclusion.mutation.graphql
+  - app/assets/javascripts/integrations/beyond_identity/graphql/mutations/delete_beyond_identity_exclusion.mutation.graphql
+  - app/assets/javascripts/integrations/beyond_identity/graphql/queries/beyond_identity_exclusions.query.graphql
+  - ee/app/assets/javascripts/oncall_schedules/graphql/mutations/update_oncall_schedule_rotation.mutation.graphql
+  # Audit events filter arguments not on master yet: agentType lands in
+  # https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261754 and toolName in
+  # https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263154. Remove these once every
+  # argument they use is merged (https://gitlab.com/gitlab-org/gitlab/-/work_items/637206).
+  - ee/app/assets/javascripts/agent_artifacts/graphql/queries/get_agent_artifacts_ai_governance_sessions_filtered.query.graphql
+  - ee/app/assets/javascripts/agent_artifacts/graphql/queries/get_project_agent_artifacts_ai_governance_sessions_filtered.query.graphql
+  # Violations on the Audit log and dashboard: hasViolation and violationsCount land with
+  # https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278464. Static validation ignores
+  # @gl_introduced, so keep these listed until it merges.
+  - ee/app/assets/javascripts/agent_artifacts/graphql/queries/get_agent_artifacts_ai_governance_sessions_violations.query.graphql
+  - ee/app/assets/javascripts/agent_artifacts/graphql/queries/get_agent_artifacts_ai_governance_sessions_violations_tool_risk.query.graphql
+  - ee/app/assets/javascripts/agent_artifacts/graphql/queries/get_project_agent_artifacts_ai_governance_sessions_violations.query.graphql
+  - ee/app/assets/javascripts/agent_artifacts/graphql/queries/get_project_agent_artifacts_ai_governance_sessions_violations_tool_risk.query.graphql
+  - ee/app/assets/javascripts/ai/governance/graphql/queries/get_ai_governance_violations_count.query.graphql

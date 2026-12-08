@@ -1,0 +1,11 @@
+---
+name: dap_software_factory_side_panel
+description: Shows the Software Factory side panel on the work item page. The panel is still
+  being built, so it stays off for projects that only have dap_software_factory enabled.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644682
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278758
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645358
+milestone: '19.7'
+group: group::dap events
+type: wip
+default_enabled: false

@@ -1,0 +1,13 @@
+# @feature_category: security_testing_configuration
+query groupSecurityPostureCounters($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    securityPostureCounters {
+      total
+      withScanners
+      withFailures
+      withStale
+      withTriageCoverage
+    }
+  }
+}

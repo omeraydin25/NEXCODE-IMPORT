@@ -1,0 +1,11 @@
+---
+name: ml_delete_expired_experiment_runs
+description: Delete ML experiment tracking runs that are older than the retention
+  period
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636997
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273549
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642016
+milestone: '19.7'
+group: group::mlops
+type: gitlab_com_derisk
+default_enabled: false

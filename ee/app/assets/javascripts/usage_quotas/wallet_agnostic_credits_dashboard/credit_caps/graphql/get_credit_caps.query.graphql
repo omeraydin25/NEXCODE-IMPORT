@@ -1,0 +1,11 @@
+# @feature_category: consumables_cost_management
+query getCreditCaps($namespacePath: ID, $organizationId: OrganizationsOrganizationID) {
+  subscriptionUsage(namespacePath: $namespacePath, organizationId: $organizationId) {
+    budgetCaps {
+      flatUserCap
+      flatUserCapEnabled
+      dailyCap @gl_introduced(version: "19.7.0")
+      dailyCapEnabled @gl_introduced(version: "19.7.0")
+    }
+  }
+}

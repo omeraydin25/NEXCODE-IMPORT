@@ -1,0 +1,10 @@
+---
+name: ai_governance_revoke_user_access_ui
+description: Show the Revoke user access action in AI Governance session details, before its backend is available
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642468
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276785
+rollout_issue_url:
+milestone: '19.7'
+group: group::ai governance
+type: wip
+default_enabled: false

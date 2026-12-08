@@ -1,0 +1,21 @@
+# @feature_category: mlops
+query getCandidateLatestMetrics($id: MlCandidateID!, $after: String) {
+  mlCandidate(id: $id) @gl_introduced(version: "19.7.0") {
+    id
+    latestMetrics(first: 50, after: $after) {
+      nodes {
+        id
+        name
+        history(first: 100) {
+          id
+          step
+          value
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}

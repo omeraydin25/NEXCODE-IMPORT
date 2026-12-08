@@ -1,0 +1,15 @@
+---
+table_name: workforce_unit_memberships
+classes:
+- Workforce::UnitMembership
+feature_categories:
+- value_stream_management
+description: Links a person to a workforce unit in a tenant's workforce hierarchy.
+  A person has at most one membership per workforce unit type.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270006
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  group_id: namespaces
+  organization_id: organizations
+table_size: small

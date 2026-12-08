@@ -1,0 +1,71 @@
+#import "ee/graphql_shared/fragments/vulnerability_detail.fragment.graphql"
+
+# @feature_category: code_review_workflow
+query getMRCodequalityAndSecurityReportsEE($fullPath: ID!, $iid: String!) {
+  project(fullPath: $fullPath) {
+    id
+    mergeRequest(iid: $iid) {
+      id
+      diffHeadSha
+      title
+      project {
+        id
+        nameWithNamespace
+        fullPath
+      }
+      hasSecurityReports
+      codequalityReportsComparer {
+        status
+        report {
+          status
+          newErrors {
+            description
+            fingerprint
+            severity
+            filePath
+            line
+            webUrl
+            engineName
+          }
+        }
+      }
+      sastReport: findingReportsComparer(reportType: SAST) {
+        status
+        report {
+          added {
+            identifiers {
+              externalId
+              externalType
+              name
+              url
+            }
+            uuid
+            title
+            unverified
+            description
+            state
+            severity
+            foundByPipelineIid
+            location {
+              ... on VulnerabilityLocationSast {
+                file
+                startLine
+                endLine
+                vulnerableClass
+                vulnerableMethod
+                blobPath
+              }
+            }
+            details {
+              ...NonNestedReportTypes
+              ...List
+              ...Table
+              ...NamedList
+              ...CodeFlows
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+---
+name: scan_profile_namespace_project_counts
+description: Expose a project count for a scan profile scoped to the namespace being
+  viewed, rather than to the whole top-level group.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634870
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265612
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634870
+milestone: '19.7'
+group: group::security controls
+type: wip
+default_enabled: false

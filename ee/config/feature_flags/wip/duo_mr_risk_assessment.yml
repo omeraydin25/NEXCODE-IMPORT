@@ -1,0 +1,11 @@
+---
+name: duo_mr_risk_assessment
+description: Assess merge request risk in each area of the customer-defined criteria
+  with a Duo Agent Platform flow
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24660
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273976
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642342
+milestone: '19.7'
+group: group::code review
+type: wip
+default_enabled: false

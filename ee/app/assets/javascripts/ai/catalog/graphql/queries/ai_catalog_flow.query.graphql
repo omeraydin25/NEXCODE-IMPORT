@@ -1,0 +1,106 @@
+# @feature_category: workflow_catalog
+#import "../fragments/ai_catalog_item.fragment.graphql"
+#import "../fragments/ai_catalog_flow_version.fragment.graphql"
+#import "../fragments/service_account.fragment.graphql"
+
+query aiCatalogFlow(
+  $id: AiCatalogItemID!
+  $showSoftDeleted: Boolean
+  $projectId: ProjectID!
+  $hasProject: Boolean = false
+  $groupId: GroupID!
+  $hasGroup: Boolean = false
+  $versionForProjectId: ProjectID
+  $versionForGroupId: GroupID
+) {
+  aiCatalogItem(id: $id, showSoftDeleted: $showSoftDeleted) {
+    ...BaseAiCatalogItem
+    isEnabledInManagedByProject
+    hasDirectProjectConfigurationsInGroup(groupId: $groupId) @gl_introduced(version: "19.6.0")
+    project {
+      id
+      name
+      nameWithNamespace
+      webPath
+      rootGroup {
+        id
+        fullName
+        fullPath
+      }
+      userPermissions {
+        createAiCatalogItemConsumer
+      }
+    }
+    latestVersion {
+      ...BaseAiCatalogFlowVersion
+    }
+    effectiveVersion(projectId: $versionForProjectId, groupId: $versionForGroupId) {
+      ...BaseAiCatalogFlowVersion
+    }
+    configurationForProject(projectId: $projectId) @include(if: $hasProject) {
+      id
+      enabled
+      flowTriggers {
+        id
+        active
+        eventTypes
+        filter
+        description
+        goals
+        statusOnFinish
+        readyMergeRequestsOnFinish
+        configPath
+        aiCatalogItemConsumer {
+          id
+          item {
+            id
+            name
+          }
+        }
+        user {
+          ...BaseServiceAccount
+        }
+      }
+      pinnedItemVersion {
+        ...BaseAiCatalogFlowVersion
+      }
+      userPermissions {
+        adminAiCatalogItemConsumer
+      }
+    }
+    configurationForGroup(groupId: $groupId) @include(if: $hasGroup) {
+      id
+      enabled
+      consumerKind @gl_introduced(version: "19.5.0")
+      group {
+        id
+        duoSettingsPath
+        fullName
+        webPath
+      }
+      flowTriggers {
+        id
+        active
+        description
+        eventTypes
+        filter
+        goals
+        statusOnFinish
+        readyMergeRequestsOnFinish
+        configPath
+        user {
+          ...BaseServiceAccount
+        }
+      }
+      serviceAccount {
+        ...BaseServiceAccount
+      }
+      pinnedItemVersion {
+        ...BaseAiCatalogFlowVersion
+      }
+      userPermissions {
+        adminAiCatalogItemConsumer
+      }
+    }
+  }
+}

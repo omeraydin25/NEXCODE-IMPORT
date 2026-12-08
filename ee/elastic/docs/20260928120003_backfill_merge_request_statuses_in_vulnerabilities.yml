@@ -1,0 +1,13 @@
+---
+name: BackfillMergeRequestStatusesInVulnerabilities
+version: '20260928120003'
+description: Reindexes vulnerabilities that have merge request links, so the merge_request_statuses
+  field is populated for links created before the field was added to the index
+group: group::vulnerability management
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271325
+obsolete: false
+marked_obsolete_by_url:
+marked_obsolete_in_milestone:
+skippable: false
+skip_condition:

@@ -1,0 +1,21 @@
+---
+description: User resized the GitLab Duo Chat panel using the drag or keyboard resize control
+internal_events: true
+status: active
+action: resize_duo_chat_panel
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  value:
+    description: Final width of the Duo Chat panel in pixels after resizing
+product_group: duo_chat
+product_categories:
+- chat_engine
+milestone: '19.3'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/243564
+tiers:
+- premium
+- ultimate
+classification: duo

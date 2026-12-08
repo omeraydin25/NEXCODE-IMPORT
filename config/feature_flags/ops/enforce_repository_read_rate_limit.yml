@@ -1,0 +1,8 @@
+---
+name: enforce_repository_read_rate_limit
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268940
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645314
+milestone: '19.7'
+group: group::source code
+type: ops
+default_enabled: false

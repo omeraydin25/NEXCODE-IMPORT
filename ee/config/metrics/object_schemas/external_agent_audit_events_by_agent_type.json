@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "description": "Hash of external agent type to count of stored AI audit events from that agent's sessions",
+  "additionalProperties": {
+    "type": "integer",
+    "description": "Count of stored AI audit events from sessions of this agent type"
+  }
+}

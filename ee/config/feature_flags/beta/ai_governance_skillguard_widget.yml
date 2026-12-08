@@ -1,0 +1,10 @@
+---
+name: ai_governance_skillguard_widget
+description: Show the SkillGuard risky-skills card on the AI Governance dashboard
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629070
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642569
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/255588
+milestone: '19.5'
+group: group::ai governance
+type: beta
+default_enabled: false

@@ -1,0 +1,13 @@
+- page_title _('Bitbucket import')
+- header_title _('Projects'), root_path
+
+%h1.page-title.gl-text-size-h-display.gl-flex.gl-items-center
+  .gl-flex.gl-items-center.gl-justify-center
+    = sprite_icon('bitbucket', css_class: 'gl-mr-3', size: 48)
+  = _('Import projects from Bitbucket')
+
+- json_params = { namespace_id: @namespace&.id, format: :json }.compact
+= render 'import/githubish_status', provider: 'bitbucket', default_namespace: @namespace, paginatable: true,
+  extra_data: { repos_path: status_import_bitbucket_path(json_params),
+                jobs_path: realtime_changes_import_bitbucket_path(json_params),
+                import_path: import_bitbucket_path(json_params) }

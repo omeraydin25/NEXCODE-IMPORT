@@ -1,0 +1,3 @@
+---
+name: create_agent_transcript
+description: Grants the ability to record an AI agent transcript for a project's commits

@@ -1,0 +1,10 @@
+---
+name: ai_agent_session_resumed
+description: An ended AI agent session has received new activity and is running again.
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/640561
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276073
+feature_category: duo_agent_platform
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Project]

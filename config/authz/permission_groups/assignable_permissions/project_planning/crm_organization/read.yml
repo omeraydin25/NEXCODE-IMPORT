@@ -1,0 +1,9 @@
+---
+name: read_crm_organization
+description: Grants the ability to read customer relations organizations
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - read_crm_organization

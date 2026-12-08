@@ -1,0 +1,20 @@
+@import 'page_bundles/mixins_and_variables_and_functions';
+
+// Let the app iframe fill the panel's remaining height instead of sizing to the window.
+.gitlab-app-panel .panel-content-inner,
+.gitlab-app-panel-body,
+.gitlab-app-panel-body > #content-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.gitlab-app-panel-body,
+.gitlab-app-panel-body > #content-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.gitlab-app-iframe {
+  flex: 1 1 auto;
+  min-height: 600px;
+}

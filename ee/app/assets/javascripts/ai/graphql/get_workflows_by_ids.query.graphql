@@ -1,0 +1,14 @@
+# @feature_category: web_chat
+
+query getWorkflowsByIds($ids: [AiDuoWorkflowsWorkflowID!]!) {
+  duoWorkflowWorkflows(ids: $ids) {
+    edges {
+      node {
+        id
+        status
+        title
+        workflowDefinition
+      }
+    }
+  }
+}

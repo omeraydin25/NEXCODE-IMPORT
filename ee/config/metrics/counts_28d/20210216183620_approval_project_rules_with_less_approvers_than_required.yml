@@ -1,0 +1,17 @@
+---
+data_category: optional
+key_path: usage_activity_by_stage_monthly.create.approval_project_rules_with_less_approvers_than_required
+description: Number of approval rules with fewer approvers than required.
+product_group: repository_services
+product_categories:
+- repository_services
+value_type: number
+status: active
+time_frame: 28d
+data_source: database
+tiers:
+- premium
+- ultimate
+performance_indicator_type: []
+milestone: "<13.9"
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/54332

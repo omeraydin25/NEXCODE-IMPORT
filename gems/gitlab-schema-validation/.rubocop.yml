@@ -1,0 +1,9 @@
+inherit_from:
+  - ../config/rubocop.yml
+  - .rubocop_todo.yml
+
+AllCops:
+  NewCops: enable
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 25

@@ -1,0 +1,122 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe ContainerRegistry::TagPolicy, feature_category: :container_registry do
+  let_it_be(:user) { create(:user) }
+  let_it_be(:project) { create(:project, creator: user) }
+  let_it_be(:repository) { create(:container_repository, project: project) }
+
+  let(:tag) { ContainerRegistry::Tag.new(repository, 'tag') }
+
+  subject { described_class.new(user, tag) }
+
+  it { is_expected.to delegate_to(ContainerRepositoryPolicy) }
+
+  describe 'delete_container_repository_tag' do
+    using RSpec::Parameterized::TableSyntax
+
+    shared_examples 'matching expected result with protection rules' do
+      let(:protection_rule) do
+        build(:container_registry_protection_tag_rule, minimum_access_level_for_delete: minimum_access_level)
+      end
+
+      before do
+        allow(tag).to receive(:protection_rule).and_return(protection_rule)
+      end
+
+      it 'matches the expected delete_container_repository_tag result' do
+        if allowed
+          expect_allowed(:delete_container_repository_tag)
+        else
+          expect_disallowed(:delete_container_repository_tag)
+        end
+      end
+    end
+
+    context 'for admin', :enable_admin_mode do
+      let(:user) { build_stubbed(:admin) }
+
+      it { expect_allowed(:delete_container_repository_tag) }
+    end
+
+    context 'for owner' do
+      before_all do
+        project.add_owner(user)
+      end
+
+      context 'when tag has no protection rule' do
+        it { expect_allowed(:delete_container_repository_tag) }
+      end
+
+      context 'when tag has protection rule' do
+        where(:minimum_access_level, :allowed) do
+          Gitlab::Access::ADMIN      | false
+          Gitlab::Access::OWNER      | true
+          Gitlab::Access::MAINTAINER | true
+        end
+
+        with_them do
+          it_behaves_like 'matching expected result with protection rules'
+        end
+      end
+    end
+
+    context 'for maintainer' do
+      before_all do
+        project.add_maintainer(user)
+      end
+
+      context 'when tag has no protection rule' do
+        it { expect_allowed(:delete_container_repository_tag) }
+      end
+
+      context 'when tag has protection rule' do
+        where(:minimum_access_level, :allowed) do
+          Gitlab::Access::ADMIN      | false
+          Gitlab::Access::OWNER      | false
+          Gitlab::Access::MAINTAINER | true
+        end
+
+        with_them do
+          it_behaves_like 'matching expected result with protection rules'
+        end
+      end
+    end
+
+    context 'for developer' do
+      before_all do
+        project.add_developer(user)
+      end
+
+      context 'when tag has no protection rule' do
+        it { expect_allowed(:delete_container_repository_tag) }
+      end
+
+      context 'when tag has protection rule' do
+        where(:minimum_access_level, :allowed) do
+          Gitlab::Access::ADMIN      | false
+          Gitlab::Access::OWNER      | false
+          Gitlab::Access::MAINTAINER | false
+        end
+
+        with_them do
+          it_behaves_like 'matching expected result with protection rules'
+        end
+      end
+    end
+  end
+
+  context 'when the project is archived' do
+    let_it_be(:archived_project) { create(:project, :archived) }
+    let_it_be(:archived_repository) { create(:container_repository, project: archived_project) }
+
+    let(:tag) { ContainerRegistry::Tag.new(archived_repository, 'tag') }
+
+    before_all do
+      archived_project.add_owner(user)
+    end
+
+    it { expect_disallowed(:delete_container_repository_tag) }
+  end
+end

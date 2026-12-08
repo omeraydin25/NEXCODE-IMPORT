@@ -1,0 +1,181 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe 'Query.project(fullPath).dastProfiles', feature_category: :dynamic_application_security_testing do
+  include GraphqlHelpers
+
+  let_it_be(:project) { create(:project, :small_repo) }
+  let_it_be(:current_user) { create(:user) }
+  let_it_be(:dast_profile1) { create(:dast_profile, project: project, branch_name: project.default_branch) }
+  let_it_be(:dast_profile2) { create(:dast_profile, project: project, branch_name: project.default_branch) }
+  let_it_be(:dast_profile3) { create(:dast_profile, project: project, branch_name: project.default_branch) }
+  let_it_be(:dast_profile4) { create(:dast_profile, project: project, branch_name: project.default_branch) }
+  let_it_be(:dast_profile5) { create(:dast_profile, project: project, branch_name: project.default_branch) }
+  let_it_be(:dast_profile_schedule) { create(:dast_profile_schedule, project: project, dast_profile: dast_profile5) }
+
+  let(:all_records) do
+    [dast_profile5, dast_profile4, dast_profile3, dast_profile2, dast_profile1].map { |validation| global_id_of(validation) }.map(&:to_s)
+  end
+
+  let(:query_args) { {} }
+
+  let(:query) do
+    fields = all_graphql_fields_for('DastProfile')
+
+    graphql_query_for(
+      :project,
+      { full_path: project.full_path },
+      query_nodes(:dast_profiles, fields, args: query_args)
+    )
+  end
+
+  subject(:request) do
+    post_graphql(
+      query,
+      current_user: current_user,
+      variables: {
+        fullPath: project.full_path
+      }
+    )
+  end
+
+  before do
+    stub_licensed_features(security_on_demand_scans: true)
+  end
+
+  context 'when a user does not have access to the project' do
+    it 'returns a null project' do
+      request
+
+      expect(graphql_data_at(:project)).to be_nil
+    end
+  end
+
+  context 'when a user does not have access to dast_profiles' do
+    it 'returns an empty nodes array' do
+      project.add_guest(current_user)
+
+      request
+
+      expect(graphql_data_at(:project, :dast_profiles, :nodes)).to be_empty
+    end
+  end
+
+  context 'when a user has access to dast_profiles' do
+    before_all do
+      project.add_developer(current_user)
+    end
+
+    let(:data_path) { [:project, :dast_profiles] }
+
+    def pagination_results_data(dast_profiles)
+      dast_profiles.map { |dast_profile| dast_profile['id'] }
+    end
+
+    shared_examples 'returns all dastProfiles' do
+      it 'returns all dastProfiles', :aggregate_failures do
+        request
+
+        expect(graphql_data_at(:project, :dast_profiles, :nodes).count).to eq(5)
+        expect(graphql_data_at(:project, :dast_profiles, :nodes, :id)).to match_array(all_records)
+      end
+    end
+
+    it_behaves_like 'sorted paginated query' do
+      include_context 'no sort argument'
+
+      let(:first_param) { 3 }
+    end
+
+    it 'includes branch information' do
+      request
+
+      expect(graphql_data_at(:project, :dast_profiles, :nodes, 0, 'branch')).to eq('name' => 'master', 'exists' => true)
+    end
+
+    it 'avoids N+1 queries' do
+      # Warm up so one-off queries do not inflate the control and mask an N+1
+      post_graphql(query, current_user: current_user)
+
+      control = ActiveRecord::QueryRecorder.new do
+        post_graphql(
+          query,
+          current_user: current_user,
+          variables: {
+            fullPath: project.full_path
+          }
+        )
+      end
+
+      create_list(:dast_profile, 2, project: project)
+
+      expect { request }.not_to exceed_query_limit(control)
+    end
+
+    context 'when the profiles have associated records' do
+      where(:fields) do
+        [
+          'tagList',
+          'dastPreScanVerification { status }',
+          'dastPreScanVerification { valid }',
+          'dastPreScanVerification { preScanVerificationSteps { checkType } }',
+          'dastSiteProfile { validationStatus }',
+          'dastSiteProfile { validationStartedAt }',
+          'dastSiteProfile { userPermissions { createOnDemandDastScan } }'
+        ]
+      end
+
+      with_them do
+        let(:query) do
+          graphql_query_for(:project, { full_path: project.full_path }, query_nodes(:dast_profiles, "id #{fields}"))
+        end
+
+        it 'avoids N+1 queries', :aggregate_failures do
+          create_dast_profile_with_associated_records
+
+          # Warm up so one-off queries do not inflate the control and mask an N+1
+          post_graphql(query, current_user: current_user)
+
+          control = ActiveRecord::QueryRecorder.new { post_graphql(query, current_user: current_user) }
+
+          2.times { create_dast_profile_with_associated_records }
+
+          expect { request }.not_to exceed_query_limit(control)
+          expect_graphql_errors_to_be_empty
+          expect(graphql_data_at(:project, :dast_profiles, :nodes).count).to eq(8)
+        end
+      end
+
+      def create_dast_profile_with_associated_records
+        dast_site = create(:dast_site, :with_dast_site_validation, project: project)
+        dast_site_profile = create(:dast_site_profile, project: project, dast_site: dast_site)
+        create(:dast_site_profile_secret_variable, dast_site_profile: dast_site_profile)
+
+        dast_profile = create(
+          :dast_profile, project: project, dast_site_profile: dast_site_profile, tags: [create(:ci_tag)]
+        )
+        verification = create(:dast_pre_scan_verification, dast_profile: dast_profile)
+        create(:dast_pre_scan_verification_step, dast_pre_scan_verification: verification)
+      end
+    end
+
+    context 'when hasDastProfileSchedule is true' do
+      let(:query_args) { { hasDastProfileSchedule: true } }
+
+      it 'returns all dastProfiles with a schedule' do
+        request
+
+        expect(graphql_data_at(:project, :dast_profiles, :nodes, :id)).to contain_exactly(dast_profile5.to_global_id.to_s)
+      end
+    end
+  end
+
+  def pagination_query(arguments)
+    graphql_query_for(
+      :project,
+      { full_path: project.full_path },
+      query_nodes(:dast_profiles, 'id', include_pagination_info: true, args: arguments)
+    )
+  end
+end

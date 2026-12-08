@@ -1,0 +1,11 @@
+---
+name: duo_workflow_target_tool_governance
+description: Checks a Duo Agent Platform GitLab write tool call against the rules
+  of the project or group it targets
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24114
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273922
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642332
+milestone: '19.7'
+group: group::ai control plane
+type: beta
+default_enabled: false

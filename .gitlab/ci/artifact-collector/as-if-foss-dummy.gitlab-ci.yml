@@ -1,0 +1,6 @@
+rspec:artifact-collector as-if-foss:
+  description: "Stands in for the FOSS coverage collector when cross-project pipelines are unavailable"
+  rules:
+    - when: never
+  script:
+    - echo OK

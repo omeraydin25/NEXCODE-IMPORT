@@ -1,0 +1,9 @@
+# @feature_category: repository_services
+mutation updateProjectWebBasedCommitSigning($input: ProjectSettingsUpdateInput!) {
+  projectSettingsUpdate(input: $input) {
+    projectSettings {
+      webBasedCommitSigningEnabled
+    }
+    errors
+  }
+}

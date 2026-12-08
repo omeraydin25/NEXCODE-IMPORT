@@ -1,0 +1,10 @@
+# @feature_category: knowledge_graph
+query getOrbitQueryTemplates {
+  orbit {
+    queryTemplates {
+      name
+      description
+      query
+    }
+  }
+}

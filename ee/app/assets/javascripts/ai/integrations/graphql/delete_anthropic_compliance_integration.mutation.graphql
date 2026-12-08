@@ -1,0 +1,7 @@
+# @feature_category: ai_governance
+mutation deleteAnthropicComplianceIntegration($groupPath: ID!) {
+  anthropicComplianceIntegrationDelete(input: { groupPath: $groupPath }) {
+    errors
+    errorReason
+  }
+}

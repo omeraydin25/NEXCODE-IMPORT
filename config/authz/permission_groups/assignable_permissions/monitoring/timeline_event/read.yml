@@ -1,0 +1,10 @@
+---
+name: read_timeline_event
+description: Grants the ability to read timeline events and their tags
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_timeline_event
+  - read_timeline_event_tag

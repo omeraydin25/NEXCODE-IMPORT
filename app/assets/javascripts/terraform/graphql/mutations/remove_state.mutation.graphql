@@ -1,0 +1,6 @@
+# @feature_category: infrastructure_as_code
+mutation removeState($stateID: TerraformStateID!) {
+  terraformStateDelete(input: { id: $stateID }) {
+    errors
+  }
+}

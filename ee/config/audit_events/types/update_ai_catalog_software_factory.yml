@@ -1,0 +1,10 @@
+---
+name: update_ai_catalog_software_factory
+description: A new version of a Software Factory is published to the AI Catalog.
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/641245
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277283
+feature_category: dap_triggers
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Project]

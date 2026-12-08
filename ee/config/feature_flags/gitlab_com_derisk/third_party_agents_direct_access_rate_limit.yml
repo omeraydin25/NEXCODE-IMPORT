@@ -1,0 +1,11 @@
+---
+name: third_party_agents_direct_access_rate_limit
+description: Reject requests for a third-party agents direct access token when the
+  user is over the rate limit
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629217
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276989
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644600
+milestone: '19.7'
+group: group::ai catalog
+type: gitlab_com_derisk
+default_enabled: false

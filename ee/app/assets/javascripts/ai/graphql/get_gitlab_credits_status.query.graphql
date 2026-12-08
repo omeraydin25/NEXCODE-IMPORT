@@ -1,0 +1,5 @@
+# @feature_category: web_chat
+query getGitlabCreditsStatus($namespaceId: NamespaceID) {
+  gitlabCreditsAvailable(namespaceId: $namespaceId)
+  gitlabCreditsUnavailableReason(namespaceId: $namespaceId)
+}

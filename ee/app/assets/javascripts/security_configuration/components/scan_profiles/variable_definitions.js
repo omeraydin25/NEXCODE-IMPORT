@@ -1,0 +1,6 @@
+export const VALUE_TYPE_BOOLEAN = 'BOOLEAN';
+export const VALUE_TYPE_ENUM = 'ENUM';
+export const VALUE_TYPE_INTEGER = 'INTEGER';
+export const VALUE_TYPE_MULTI_SELECT = 'MULTI_SELECT';
+export const VALUE_TYPE_STRING = 'STRING';
+export const VALUE_TYPE_STRING_LIST = 'STRING_LIST';

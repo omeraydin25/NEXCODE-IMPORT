@@ -1,0 +1,3 @@
+---
+name: delete_group_member
+description: Grants the ability to remove members from a group and delete their invitations

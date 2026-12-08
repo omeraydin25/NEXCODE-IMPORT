@@ -1,0 +1,10 @@
+---
+name: preview_billable_user_change_rate_limit
+description: Reject calls that preview billable user changes when they are over the rate limit
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637060
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640528
+milestone: '19.7'
+group: group::seat management
+type: gitlab_com_derisk
+default_enabled: false

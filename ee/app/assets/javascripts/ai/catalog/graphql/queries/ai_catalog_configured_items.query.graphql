@@ -1,0 +1,65 @@
+# @feature_category: ai_catalog_curation
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+#import "../fragments/ai_catalog_item_consumer.fragment.graphql"
+
+query aiCatalogConfiguredItems(
+  $itemTypes: [AiCatalogItemType!]
+  $groupId: GroupID
+  $projectId: ProjectID
+  $configurableForProjectId: ProjectID
+  $includeFoundationalConsumers: Boolean
+  $before: String
+  $after: String
+  $first: Int
+  $last: Int
+) {
+  aiCatalogConfiguredItems(
+    itemTypes: $itemTypes
+    groupId: $groupId
+    projectId: $projectId
+    configurableForProjectId: $configurableForProjectId
+    includeFoundationalConsumers: $includeFoundationalConsumers
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+  ) {
+    nodes {
+      ...BaseAiCatalogItemConsumer
+      item {
+        id
+        project {
+          id
+          nameWithNamespace
+        }
+        latestVersion(released: true) {
+          id
+          humanVersionName
+        }
+        effectiveVersion(projectId: $projectId, groupId: $groupId) {
+          id
+          humanVersionName
+          createdAt
+          createdBy {
+            id
+            name
+            username
+            webPath
+          }
+        }
+      }
+      pinnedItemVersion {
+        id
+        humanVersionName
+      }
+      group {
+        id
+        fullName
+      }
+      consumerKind @gl_introduced(version: "19.5.0")
+    }
+    pageInfo {
+      ...PageInfo
+    }
+  }
+}

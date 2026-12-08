@@ -1,0 +1,11 @@
+# @feature_category: mcp_server
+mutation validateCiFile($input: CiLintInput!) {
+  ciLint(input: $input) {
+    config {
+      status
+      errors
+      warnings
+    }
+    errors
+  }
+}

@@ -1,0 +1,45 @@
+# @feature_category: duo_agent_platform
+
+query workItemSoftwareFactoryClosingMergeRequests($id: WorkItemID!) {
+  workItem(id: $id) {
+    id
+    features {
+      development {
+        type
+        closingMergeRequests {
+          count
+          nodes {
+            id
+            mergeRequest {
+              id
+              iid
+              reference
+              state
+              draft
+              webPath
+              headPipeline {
+                id
+                status
+              }
+              # Only whether any reviewer is assigned, or anyone approved, matters.
+              reviewers(first: 1) {
+                nodes {
+                  id
+                }
+              }
+              approvedBy(first: 1) {
+                nodes {
+                  id
+                }
+              }
+              project {
+                id
+                fullPath
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

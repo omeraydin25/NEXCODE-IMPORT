@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
+      - name: Install Storybook dependencies
+        run: yarn storybook:install
+
       - name: Build Storybook
         run: yarn storybook:build
 
